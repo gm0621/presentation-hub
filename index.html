@@ -266,6 +266,15 @@
     #thu-startup-magic-advanced .date { margin-inline-start: auto; white-space: nowrap; }
     .card-tags { display:flex; flex-wrap:wrap; gap:6px; }
     .draft-tag { border:1px dashed #8da287; background:#f3f6ed; }
+    .cover-moving { background:#faf8f1; color:#282722; justify-content:center; gap:13px; }
+    .cover-moving small { font-weight:600; color:#665b50; }
+    .cover-moving strong { color:#ce410c; font-family:inherit; font-weight:800; line-height:1.25; letter-spacing:0; }
+    .cover-moving img { position:absolute; right:4%; top:5%; height:90%; width:auto; mix-blend-mode:multiply; }
+    @media(max-width:600px) {
+      .cover-moving small,.cover-moving strong { max-width:63%; }
+      .cover-moving strong { font-size:clamp(21px,5.8vw,30px); }
+      .cover-moving img { width:33%; height:auto; max-height:90%; object-fit:contain; right:4%; top:50%; transform:translateY(-50%); }
+    }
     .draft-intro { margin:0 0 24px; }
     #drafts .date { max-width:45%; }
     @media(max-width:520px) {
@@ -316,7 +325,7 @@
       </div>
       <div class="hero-aside"><span class="aside-label">分享知識，收藏靈感<br>持續分享，持續累積。</span><div class="stats" aria-label="簡報統計">
         <div class="stat"><strong>19</strong><span>網頁簡報／課程</span></div>
-        <div class="stat"><strong>2</strong><span>草稿與構想</span></div>
+        <div class="stat"><strong>3</strong><span>草稿與構想</span></div>
       </div>
       </div>
     </section>
@@ -324,7 +333,7 @@
     <div class="toolbar" role="search">
       <label class="search-label" for="search" aria-hidden="true">⌕</label>
       <input class="search" id="search" type="search" autocomplete="off" placeholder="搜尋簡報、課程、草稿或主題…" aria-label="搜尋簡報">
-      <span class="result-count" id="resultCount" aria-live="polite">19 份簡報／課程・2 份草稿</span>
+      <span class="result-count" id="resultCount" aria-live="polite">19 份簡報／課程・3 份草稿</span>
       <div class="group-actions" aria-label="群組顯示控制">
         <button class="text-button" id="expandAll" type="button">全部展開</button>
         <button class="text-button" id="collapseAll" type="button">全部收合</button>
@@ -462,9 +471,21 @@
     </details>
 
     <details class="group" id="drafts" data-group="drafts">
-      <summary class="group-head"><span class="group-no">04</span><h2>草稿與構想</h2><span class="group-meta">2 份草稿・尚未分享</span></summary>
+      <summary class="group-head"><span class="group-no">04</span><h2>草稿與構想</h2><span class="group-meta">3 份草稿・尚未分享</span></summary>
       <p class="description draft-intro">收藏尚未正式分享的講稿與課程構想，內容持續整理中。</p>
       <div class="cards">
+          <article class="presentation wide" id="moving-company-six-ways" data-status="draft" data-search="搬家 生意筆記 六種賺錢方式 收入 工資 日薪 介紹費 營收 淨利 生存 謀生 人脈 頭腦 富人 管理 體力 技能 資源 訊息 資訊 認知 團隊 創業 回程接單">
+            <div class="cover cover-topic cover-moving" aria-hidden="true">
+              <small>一家搬家公司</small>
+              <strong>六種賺錢方式</strong>
+              <img src="https://gm0621.github.io/ppt_shared/moving-company-six-ways/cover.webp" width="400" height="400" loading="lazy" alt="">
+            </div>
+            <div class="card-top"><span class="card-tags"><span class="tag draft-tag">草稿・尚未分享</span><span class="tag">生意筆記</span></span><span class="date">9 頁互動簡報</span></div>
+            <p class="host"><span>草稿備註</span>含逐頁講稿與互動試算</p>
+            <h3>一家搬家公司，六種賺錢方式</h3>
+            <p class="description">搬一趟家，除了出力，還能靠什麼賺錢？從搬鋼琴、媒合車隊到回程接單，看看六種賺錢方式如何搭配，動手試算個人工資、車隊營收與公司淨利。</p>
+            <div class="actions"><a class="button primary" href="https://gm0621.github.io/ppt_shared/moving-company-six-ways/" target="_blank" rel="noopener">預覽草稿 ↗</a><a class="button" href="https://github.com/gm0621/ppt_shared/tree/main/moving-company-six-ways" target="_blank" rel="noopener">GitHub</a></div>
+          </article>
           <article class="presentation wide" data-status="draft" data-search="東海大學 講座 課程 從0到1的魔法II 從 0 到 1 創業 進階 個人練習 七天實驗卡 履歷健檢 Buffer Superhuman Slack 證據 客群 決策">
             <div class="cover cover-topic cover-magic" aria-hidden="true"><small>想法 / 實驗 / 發現</small><strong>從零到一，讓想法成真</strong><svg class="topic-art" viewBox="0 0 220 165" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="86" r="39"/><path d="M138 48l24-15v105m-21 0h43M100 29h20m-10-10v20M195 69h16m-8-8v16"/><path d="M22 141h176" opacity=".45"/></svg></div>
             <div class="card-top"><span class="card-tags"><span class="tag draft-tag">草稿・尚未分享</span><span class="tag">創業進階／案例實作</span></span><span class="date">預計時長：90 分鐘課程＋30 分鐘問答</span></div>
