@@ -95,6 +95,14 @@ dialog .box{padding:20px}dialog p{font-size:17px}dialog h2{font-size:19px}dialog
  width:50%;text-align:left;padding:36px 35px;border-radius:27px;background:#fff;color:#382555;
  border:4px solid #fff;box-shadow:0 16px 42px #200d492b;
 }
+/* Keep the unrevealed route out of keyboard navigation and the accessibility tree. */
+.route-card.waiting{visibility:hidden}
+.route-card.current{border-color:#ffdd55}
+.route-card:not(.waiting){animation:reveal-point .35s ease-out both}
+@media(min-aspect-ratio:11/10){
+ .route-card:first-child{transition:translate .35s ease-out}
+ .route-card:first-child:has(+ .waiting){translate:calc(50% + 17px) 0}
+}
 .route-card:hover,.route-card:focus-visible{border-color:#ffdd55;background:#fffaf0;filter:none}
 .route-card svg{width:100%;color:#634396}
 .route-card strong,.route-card span,.route-card b{display:block}
@@ -108,6 +116,7 @@ dialog .box{padding:20px}dialog p{font-size:17px}dialog h2{font-size:19px}dialog
  .handoff.practice .intro{font-size:clamp(16px,4.5vw,25px);text-wrap:balance}
  .choice-question{display:block}
  .handoff.practice .visual{flex-direction:column;gap:14px}
+ .handoff.practice .route-card:first-child{translate:none}
  .route-card{width:min(100%,600px);padding:18px 12px;grid-template-columns:21% 1fr;gap:14px;border-radius:18px}
  .route-card strong{font-size:clamp(21px,5.8vw,32px)}
  .route-card span{font-size:clamp(15px,3.9vw,20px);margin-top:5px}
@@ -365,7 +374,7 @@ const slides=[
 {group:2,key:'editor',label:'編輯活動',title:'時間、地點，<br><em>都放在同一頁。</em>',intro:'填好主題、講者和時間，再到「場地與說明」補上地址。',extra:'「海報」上傳一張就好，網站會自動產生縮圖。',rect:[6,144,528,336],mark:[390,226,129,30],action:'報名設定',cueTitle:"資料填一次，海報傳一張",note:"這邊填主題、講者跟時間。教室在哪裡、怎麼走，就寫在「場地與說明」。\n海報呢？傳一張就夠了。網站會自己做縮圖，想看清楚的人點一下，就能看大圖。",tip:"指著上方分頁從左往右帶過，最後點「報名設定」。"},
 {group:2,key:'enable',label:'報名設定',title:'準備好了，<br><em>就按「發布」。</em>',intro:'開放線上報名，依需要設定人數上限、截止時間與候補。',extra:'還在等講師回覆？先按「儲存活動草稿」，確認後再發布。',rect:[5,143,530,321],mark:[159,427,41,28],action:'發布',cueTitle:"準備好就發布",note:"假設教室只能坐三十個人，這裡就填三十。額滿了要不要開候補，也可以自己決定。\n都確定了，就按「發布」。如果還在等講師回覆，先存草稿，明天再回來改。",tip:"「三十人」是舉例。按右下角「發布」只會推進簡報。"},
 {group:2,key:'roster',label:'報名名單',title:'準備座位，<br><em>看「預計人數」。</em>',intro:'林小晴替三人填了一張表。名單上有 1 筆報名，要留 3 個位子。',extra:'幹部可以依狀態篩選名單，確認名額或匯出資料。',rect:[5,371,429,202],mark:[149,374,139,47],action:'進入報到練習',cueTitle:"三張椅子的答案",note:"剛剛那三張椅子，答案就在這裡。\n左邊是一筆報名，中間是預計三人。準備座位要看中間這一格。那當天到底來了幾個人？我們到門口看看。",tip:"依序指「有效報名」「預計人數」「已報到人數」，再換頁。",focus:true},
-{group:3,handoff:true,label:'分會後台',title:'<em>報到模擬練習</em>',intro:'兩種報到方式，共用一份名單。<span class="choice-question">你會選哪一種？</span>',action:'先看會員自助',cueTitle:"到門口，你會選哪一種？",note:"來，做個小調查。到門口喜歡自己拿手機掃碼的，舉個手好不好？\n那喜歡直接跟幹部說「早安，我來了」的呢？\n兩種都可以，而且用的是同一份名單。我們先看自己掃碼。",tip:"兩次提問各停一下。照順序講就按右方向鍵，先示範會員自助。"},
+{group:3,handoff:true,routes:true,label:'分會後台',title:'<em>報到模擬練習</em>',intro:'兩種報到方式，共用一份名單。<span class="choice-question">你會選哪一種？</span>',action:'看自助示範',cueTitle:"到門口，你會選哪一種？",note:"第一種，會員自己掃碼。到了門口，報名代表用手機掃一下，選好今天來了幾個人，按確認就完成了。喜歡自己來的，舉個手好不好？\n第二種，請幹部幫忙。手機沒電也沒關係，跟幹部說一聲，幹部就能查名單、幫你報到。兩種方式用的都是同一份名單。",tip:"講完第一段，按「下一種方式」顯示幹部協助報到。兩種都介紹完，按「看自助示範」，或直接點想示範的卡片。"},
 {group:3,key:'memberin',label:'會員自助報到',title:'自己掃碼，<br><em>確認實到人數。</em>',intro:'報名代表掃入場報到碼。<br>原本報名 3 人，當天來了 2 人，就選 2 人，按「確認報到」。',extra:'若畫面要求驗證，請用報名時的 Email 收取連結。',rect:[0,16,540,350],mark:[391,270,117,64],action:'確認報到',cueTitle:"會員自己報到",note:"還記得我約了兩個朋友嗎？結果有一位臨時有事，今天只來兩個人。\n我是報名代表，掃一下入口的報到碼，把三人改成兩人，按「確認報到」就好了。",tip:"指著「2 人」。若有人問驗證，提醒用報名時的 Email 收取連結。"},
 {group:3,key:'memberout',label:'會員自助簽退',title:'散場時，<br><em>換掃簽退碼。</em>',intro:'兩人都要離開時，由報名代表掃簽退碼，核對人數，按「整筆簽退」。',extra:'若同行朋友先走一位，等另一位也要離開再簽退。',rect:[0,16,540,387],mark:[386,304,123,63],action:'換幹部示範',cueTitle:"散場換一張碼",note:"散場的時候，請幹部換上簽退碼。\n假如朋友先走，我還想留下來聊一下，先別急著按。等我也要走了，再由我掃碼，按一次「整筆簽退」，兩個人就一起簽退了。",tip:"強調入場和散場用不同的碼。換頁後，示範另一種做法。"},
 {group:3,key:'today',label:'幹部協助報到',title:'不方便掃碼？<br><em>幹部來幫忙。</em>',intro:'幹部可以提前練習。從「今日報到」點紫色的「報到模擬練習」。',extra:'練習使用範例名單。試幾次都不會改到正式報名紀錄。',rect:[5,94,530,191],mark:[71,209,73,29],action:'報到模擬練習',cueTitle:"幹部也能先練習",note:"如果我一到門口，手機就沒電了呢？那我就直接找幹部。\n幹部也可以先練習。在「今日報到」點這顆紫色按鈕，裡面都是練習用的名字，按錯了也沒關係。",tip:"點「報到模擬練習」。以下示範同一組人改由幹部幫忙。"},
@@ -426,21 +435,23 @@ function shot(s,big=false){
 const [x,y,w,h]=s.rect,[mx,my,mw,mh]=s.mark;
 const src=shots[s.key],pct=v=>v*100+'%';
 return '<div class="shot" style="aspect-ratio:'+w+'/'+h+'"><img draggable="false" alt="'+s.label+'操作畫面" src="'+src+'" style="width:'+pct((s.sourceWidth||(s.key==='roster'?438:s.key==='join'?512:540))/w)+';left:'+pct(-x/w)+';top:'+pct(-y/h)+'"><button class="focus '+(s.focus?'':'pointer')+'" aria-label="'+s.action+'，示範下一步" style="left:'+pct((mx-x)/w)+';top:'+pct((my-y)/h)+';width:'+pct(mw/w)+';height:'+pct(mh/h)+'">'+(s.focus?'':pointer)+'</button></div>'}
-// Both the recap and the final message advance one item per deliberate step.
+// Practice routes, highlights and closing lines advance one item per deliberate step.
 function revealItems(count){
- const recap=slides[index].recap;
- const items=main.querySelectorAll(recap?'.points article':'h1 > *');
+ const {recap,routes,action}=slides[index];
+ const items=main.querySelectorAll(routes?'.route-card':recap?'.points article':'h1 > *');
  visibleItems=count ?? items.length;
  const complete=visibleItems===items.length;
  items.forEach((item,i)=>{
   item.classList.toggle('waiting',i>=visibleItems);
-  if(recap)item.classList.toggle('current',i===visibleItems-1);
+  if(routes || recap)item.classList.toggle('current',i===visibleItems-1);
   else item.classList.toggle('spoken-line',i<visibleItems);
  });
- $('#prev').setAttribute('aria-label',visibleItems===1?'上一頁':recap?'上一個亮點':'上一句');
- if(recap){
-  $('#point-count').textContent=visibleItems+' / '+items.length;
-  $('#next').innerHTML=(complete?slides[index].action:'下一個亮點')+icon('right',26);
+ const previous=routes?'上一種方式':recap?'上一個亮點':'上一句';
+ $('#prev').setAttribute('aria-label',visibleItems===1?'上一頁':previous);
+ if(routes || recap){
+  if(recap)$('#point-count').textContent=visibleItems+' / '+items.length;
+  const advance=routes?'下一種方式':'下一個亮點';
+  $('#next').innerHTML=(complete?action:advance)+icon('right',26);
   if(count>1 && matchMedia('(max-aspect-ratio:11/10)').matches){
    const item=items[visibleItems-1];
    if(item.getBoundingClientRect().bottom>document.querySelector('footer').getBoundingClientRect().top)
@@ -487,7 +498,7 @@ function go(n,backward=false){
  if(s.key){
  const [, ,w,h]=s.rect,width=Math.min(805,530*w/h);
  visual='<div class="screen" style="width:'+(width+20)+'px"><div class="caption"><div class="row">'+(s.group===1&&s.key!=='join'?'網站實景':'範例資料')+'　·　'+s.label+'</div><button id="magnify" title="放大（Z）">'+icon('zoom',20)+'放大</button></div>'+shot(s)+'</div>';
- }else if(s.handoff)visual=$(s.group===5?'#benefit-light':s.group===6?'#invitation':s.group===4?'#attendance-calendar':s.group===3?'#routes':'#ticket').innerHTML;
+ }else if(s.handoff)visual=$(s.group===5?'#benefit-light':s.group===6?'#invitation':s.group===4?'#attendance-calendar':s.routes?'#routes':'#ticket').innerHTML;
  else if(last||index===0)visual='<a class="qrcard" target="_blank" rel="noopener" href="https://givemebook.club/snowball/"><img alt="雪球首頁 QR Code" src="'+shots.qr+'"><strong>掃碼開啟雪球首頁</strong><small>givemebook.club/snowball/</small></a>';
  main.innerHTML=s.recap?$('#highlights').innerHTML:'<div class="copy flip"><div class="eyebrow">'+(s.key?groups[s.group]+'　/　':'')+s.label+(s.handoff?icon('right'):'')+'</div><h1>'+s.title+'</h1><p class="intro">'+s.intro+'</p><p class="extra">'+(s.extra||'')+'</p></div><div class="visual flip">'+visual+'</div>';
  if(s.key){
@@ -500,7 +511,7 @@ function go(n,backward=false){
  $('#count').innerHTML='<b>'+num(index+1)+'</b> / '+slides.length;
  $('#bar').querySelectorAll('button').forEach((btn,i)=>btn.className=i===index?'here':i<index?'past':'');
  visibleItems=0;
- if(s.recap || last)revealItems(s.recap && backward?null:1);
+ if(s.routes || s.recap || last)revealItems(!last && backward?null:1);
  else{
   $('#prev').setAttribute('aria-label','上一頁');
   $('#next').innerHTML=(index===0?'開始介紹':s.action||'下一頁')+icon('right',26);
