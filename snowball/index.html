@@ -30,7 +30,7 @@ h1{font-size:58px;letter-spacing:-1.5px;line-height:1.33;font-weight:850;text-wr
 .focus{display:block;position:absolute;z-index:1;border:4px solid #ffb317;border-radius:11px;box-shadow:0 0 0 2px #fff,0 0 0 4px #78430040,0 4px 16px #7a4d1240;cursor:pointer;min-height:26px;transition:box-shadow .16s}.focus:hover{box-shadow:0 0 0 4px #fff,0 0 0 9px #ffbe427d}.focus.pointer svg{position:absolute;bottom:-18px;right:-11px;filter:drop-shadow(0 2px 3px #17384755);pointer-events:none}
 .qrcard{width:504px;display:block;background:#fff;padding:16px 16px 30px;text-align:center;border-radius:36px;color:#0b344d;box-shadow:0 26px 76px -20px #0323388c;position:relative}.qrcard img{display:block;width:100%;image-rendering:pixelated;border-radius:24px}.qrcard strong{font-size:32px;display:block;letter-spacing:2px;line-height:1.2}.qrcard small{font:500 22px/1.55 Arial;letter-spacing:.2px;color:#436880;display:block;margin-top:4px}
 .orbits{display:none;position:absolute;z-index:-1;right:-256px;top:-122px}.dark .orbits{display:block}
-footer{border-top:1px solid var(--line)}.step{gap:20px}.count{color:var(--muted);font:600 20px Arial;letter-spacing:1px}.count b{font-size:28px;color:var(--ink)}#bar{display:flex;align-items:center;gap:6px}#bar button{height:45px;width:21px;position:relative}#bar button:before{content:"";width:100%;height:6px;background:var(--line);position:absolute;left:0;top:19px;border-radius:5px}#bar .past:before{background:var(--accent);opacity:.6}#bar button.here:before,#bar button:hover:before{background:var(--accent);opacity:1;height:10px;top:17px}
+footer{border-top:1px solid var(--line)}.step{gap:20px}.count{color:var(--muted);font:600 20px Arial;letter-spacing:1px}.count b{font-size:28px;color:var(--ink)}#bar{display:flex;align-items:center;gap:6px}#bar button{height:45px;width:20px;position:relative}#bar button:before{content:"";width:100%;height:6px;background:var(--line);position:absolute;left:0;top:19px;border-radius:5px}#bar .past:before{background:var(--accent);opacity:.6}#bar button.here:before,#bar button:hover:before{background:var(--accent);opacity:1;height:10px;top:17px}
 .arrow{height:60px;width:66px}.next{height:60px;justify-content:center;gap:19px;font-size:22px;font-weight:750;color:white;background:#075c87;min-width:183px;padding:0 26px;border-radius:15px}.dark .next{background:var(--yellow);color:#092f49}.shortcut{font-size:18px;color:var(--muted);margin-right:19px}.flip{animation:slide .28s ease-out}
 @keyframes slide{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 dialog{border:0;max-width:94vw;max-height:94vh;padding:0;border-radius:20px;background:white;color:#113752;box-shadow:0 18px 80px #001a3466}dialog::backdrop{background:#031e35d9}dialog .box{padding:30px;max-width:760px}dialog .row{justify-content:space-between;gap:14px}dialog h2{font-size:23px}dialog p{line-height:1.7;font-size:21px;margin-top:18px}dialog .tip{background:#ecf5fa;border-radius:11px;padding:15px;font-size:18px;color:#265776}dialog .close{font-size:17px;background:#e4eff5;color:#0e405a;border-radius:10px;padding:10px 16px;font-weight:600;white-space:nowrap}
@@ -177,6 +177,23 @@ dialog .box{padding:20px}dialog p{font-size:17px}dialog h2{font-size:19px}dialog
 .points svg{display:block;width:100%;padding:17px;color:var(--tone);background:var(--wash);border-radius:50%}
 .points h2{font-size:35px;line-height:1.3;color:var(--tone)}
 .points p{font-size:25px;line-height:1.6;color:#553748;margin-top:10px}
+/* Closing invitation and presenter-paced final lines */
+#stage.handoff.invite{
+ background:linear-gradient(115deg,#081d41,#12376c 60%,#165583);
+ --accent:#ffe078;--muted:#d1e5ff;--line:#c1dcff42
+}
+.handoff.invite .eyebrow{color:var(--muted)}
+.handoff.invite .orbits{opacity:.45}
+.invitation{display:block;width:100%;height:auto}
+.invitation .plane{animation:send-in .88s cubic-bezier(.18,.72,.24,1) both}
+@keyframes send-in{from{opacity:0;transform:translate(-150px,90px) rotate(-8deg)}to{opacity:1;transform:none}}
+.finale h1 .waiting{visibility:hidden}
+.finale h1 .spoken-line{animation:closing-line .48s ease-out both}
+@keyframes closing-line{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:none}}
+@media(max-aspect-ratio:11/10){
+ .invitation{width:min(90%,390px,44svh)}
+}
+@media(max-width:409px){nav .nav-prefix{display:none}}
 .finale h1{font-size:84px;line-height:1.45}
 .finale h1 span,.finale h1 em{display:block;white-space:nowrap}
 .finale .intro:empty{display:none}
@@ -292,6 +309,20 @@ body.reading{min-height:100vh;min-height:100dvh;background:#f0f5f9;overflow:auto
   </g>
  </svg>
 </template>
+<template id="invitation">
+ <svg class="invitation" viewBox="0 0 550 475" aria-hidden="true">
+  <path d="M26 420c102 5 171-25 177-86 4-48-73-46-62 1 13 57 116 22 159-62" fill="none" stroke="#98d6fd" stroke-width="6" stroke-linecap="round" stroke-dasharray="6 15"/>
+  <circle cx="27" cy="420" r="11" fill="#ffda66"/>
+  <g class="plane" stroke-linejoin="round">
+   <path d="M81 193 502 47 392 352 249 254 200 311 194 222Z" fill="#98d6fd"/>
+   <path d="M81 193 502 47 194 222Z" fill="#fff9eb"/>
+   <path d="M200 311 249 254 221 235Z" fill="#4391cd"/>
+   <path d="M221 235 502 47 392 352Z" fill="#ffdc6d"/>
+   <path d="M200 311 221 235 502 47 194 222Z" fill="#bde6ff"/>
+   <path d="M352 270l-38-38c-20-23 9-48 30-27 8-29 47-20 39 7Z" fill="#ca3a5c" transform="rotate(-10 350 227)"/>
+  </g>
+ </svg>
+</template>
 <template id="ticket">
 <svg class="ticket" viewBox="0 0 550 510" aria-hidden="true">
  <g transform="rotate(6 275 255)">
@@ -344,11 +375,12 @@ const slides=[
 {"group": 4, "key": "total", "label": "今日報到與結案", "title": "兩筆加起來，<br><em>現場有 4 人</em>", "intro": "一筆來了 3 人，另一筆來了 2 人。兩筆都有小晴，她只算一次，其他 3 位朋友都算。", "extra": "「今日報到」、獨立報到頁和報名名單都看得到扣除紀錄，整場 CSV 加總與活動結案一致。", "rect": [0, 0, 771, 534], "mark": [9, 9, 419, 46], "action": "進入四大亮點", "cueTitle": "結案要填幾人？", "note": "來，換大家算算看。下面林小晴那一筆來了三個人，上面小晴那一筆來了兩個人。有一位是同一個人，現場總共幾位？\n對，四位！小晴算一次，三位朋友都算。\n結案時，把這一場的完整報名名單匯出成 CSV，直接加總「實到人數」就是四人。想知道扣在哪一筆，也查得到原始人數和扣除人次。", "tip": "從下往上指兩筆實到人數，停一下，讓大家回答後再指上方的總數。", "sourceWidth": 771, "focus": true},
 {group:5,handoff:true,label:'會員出席',title:'<em>四大亮點</em>',intro:'下次辦例會，<br>你最想先試哪個功能？',highlights:['找到分會','籌辦活動','現場互助','經驗傳承'],action:'看四大亮點',cueTitle:"哪個功能最想帶回分會？",note:"剛才我們一路從邀朋友報名，看到幹部怎麼算出席人數。\n換你想想看，下次辦例會，你最想先試哪個功能？\n也許你想把活動傳給新朋友，也許你想讓門口幫忙報到的夥伴輕鬆一點。我把大家用得到的地方整理成四個亮點。",tip:"等四個圖示出現，留幾秒讓大家想一想，再按「看四大亮點」。"},
 {group:5,recap:true,label:'四大亮點',action:'下一場，一起來',cueTitle:"雪球網站的四大亮點",note:"先從新朋友說起。還沒進群組，就找得到我們。幹部從宣傳到結案，用同一份名單，還能回答剛才那個問題，這位會員今年來了幾次？\n到了現場，想自己來的可以掃碼，需要幫忙的，也有人招呼。\n還有一件事我很在意。明年會長交接，翻開分會專頁，還看得到今年辦了哪些活動、哪些夥伴一起幫忙。大家的用心，就這樣留了下來。",tip:"依左上、右上、左下、右下講。講到交接時放慢，抬頭看台下。"},
-{group:5,label:'下一場，一起來',title:'<span>讓參與更簡單，</span><span>讓服務更輕鬆，</span><em>讓傳承更長久</em>',intro:'',cueTitle:"把邀請送出去",note:"一開始，我請大家想一個人。還記得你想到的是誰嗎？\n等一下就把活動傳給他，問他一句「下一場，要不要一起來？」\n也邀請各分會，下次例會就試一次線上報名。\n這就是我們做雪球網站的心願。\n讓參與更簡單，讓服務更輕鬆，讓傳承更長久",tip:"最後三句各停一拍。說完保留 QR Code，讓大家掃描。"}
-];const $=s=>document.querySelector(s),main=$('main'),stage=$('#stage'),notes=$('#notes'),zoom=$('#zoom'),groups=['開場','會員前台','分會後台','報到練習','會員出席','四大亮點'];
+{group:6,handoff:true,label:'四大亮點',title:'<em>下一場，一起來</em>',intro:'還記得一開始，<br>你想邀請的那位朋友嗎？',action:'看結語',cueTitle:"把邀請送出去",note:"一開始，我請大家想一個人。還記得你想到的是誰嗎？\n等一下就把活動傳給他，問他一句「下一場，要不要一起來？」\n也邀請各分會，下次例會就試一次線上報名。",tip:"讓大家想一下要邀誰。說完邀請，按「看結語」帶出第一句。"},
+{group:6,label:'下一場，一起來',title:'<span>讓參與更簡單，</span><span>讓服務更輕鬆，</span><em>讓傳承更長久</em>',intro:'',cueTitle:"雪球網站的心願",note:"這就是我們做雪球網站的心願。\n讓參與更簡單，讓服務更輕鬆，讓傳承更長久",tip:"第一句已顯示。每講完一句，停一拍再按右方向鍵或「下一句」。第三句說完，保留畫面讓大家掃碼。"}
+];const $=s=>document.querySelector(s),main=$('main'),stage=$('#stage'),notes=$('#notes'),zoom=$('#zoom'),groups=['開場','會員前台','分會後台','報到練習','會員出席','四大亮點','收尾'];
 const icons={left:'M20 12H4m7-7-7 7 7 7',right:'M4 12h16m-7-7 7 7-7 7',full:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',note:'M5 3h14v18H5z M9 8h6M9 12h6M9 16h4',zoom:'M18 11a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16l5 5M8 11h6M11 8v6'};
 function icon(id,w=22){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[id]+'"/></svg>'}
-let index=0,start=null;
+let index=0,start=null,visibleLines=0;
 const num=n=>('0'+n).slice(-2),pointer='<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><path fill="#0b3452" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M4 3L32 19 21 21 28 32 21 36 14 24 6 32Z"/></svg>';
 const reading=new URLSearchParams(location.search).get('notes')==='1';
 if(reading){
@@ -389,6 +421,31 @@ function shot(s,big=false){
 const [x,y,w,h]=s.rect,[mx,my,mw,mh]=s.mark;
 const src=shots[s.key],pct=v=>v*100+'%';
 return '<div class="shot" style="aspect-ratio:'+w+'/'+h+'"><img draggable="false" alt="'+s.label+'操作畫面" src="'+src+'" style="width:'+pct((s.sourceWidth||(s.key==='roster'?438:s.key==='join'?512:540))/w)+';left:'+pct(-x/w)+';top:'+pct(-y/h)+'"><button class="focus '+(s.focus?'':'pointer')+'" aria-label="'+s.action+'，示範下一步" style="left:'+pct((mx-x)/w)+';top:'+pct((my-y)/h)+';width:'+pct(mw/w)+';height:'+pct(mh/h)+'">'+(s.focus?'':pointer)+'</button></div>'}
+function revealClosing(count){
+ const lines=main.querySelectorAll('h1 > *');
+ visibleLines=count;
+ lines.forEach((line,i)=>{
+  line.classList.toggle('waiting',i>=count);
+  line.classList.toggle('spoken-line',i<count);
+ });
+ const complete=count===lines.length;
+ $('#prev').setAttribute('aria-label',count>1?'上一句':'上一頁');
+ $('#next').innerHTML=complete?'回到開場'+icon('left',26):'下一句'+icon('right',26);
+}
+function stepBy(direction,wrap=false){
+ if(!reading && index===slides.length-1){
+  const next=visibleLines+direction;
+  if(next>0 && next<=main.querySelectorAll('h1 > *').length){
+   revealClosing(next);
+   return;
+  }
+  if(direction>0){
+   if(wrap)go(0);
+   return;
+  }
+ }
+ go(index+direction);
+}
 function go(n){
  if(zoom.open)zoom.close();if(notes.open)notes.close();
  if(document.activeElement?.matches('button')&&n!==index)document.activeElement.blur();
@@ -402,7 +459,8 @@ function go(n){
  }
  stage.classList.toggle('dark',!s.key&&!s.recap);
  stage.classList.toggle('recap',!!s.recap);
- stage.classList.toggle('benefits',s.group===5&&!last);
+ stage.classList.toggle('benefits',s.group===5);
+ stage.classList.toggle('invite',s.group===6&&!last);
  stage.classList.toggle('finale',last);
  stage.classList.toggle('organizer',s.group===2);
  stage.classList.toggle('attendance',s.group===4);
@@ -417,7 +475,7 @@ function go(n){
  }else if(s.highlights){
   const icons=$('#highlights').content.querySelectorAll('article svg');
   visual='<div class="benefit-icons">'+s.highlights.map((name,i)=>'<span>'+icons[i].outerHTML+name+'</span>').join('')+'</div>';
- }else if(s.handoff)visual=$(s.group===4?'#attendance-calendar':s.group===3?'#routes':'#ticket').innerHTML;
+ }else if(s.handoff)visual=$(s.group===6?'#invitation':s.group===4?'#attendance-calendar':s.group===3?'#routes':'#ticket').innerHTML;
  else if(last||index===0)visual='<a class="qrcard" target="_blank" rel="noopener" href="https://givemebook.club/snowball/"><img alt="雪球首頁 QR Code" src="'+shots.qr+'"><strong>掃碼開啟雪球首頁</strong><small>givemebook.club/snowball/</small></a>';
  main.innerHTML=s.recap?$('#highlights').innerHTML:'<div class="copy flip"><div class="eyebrow">'+(s.key?groups[s.group]+'　/　':'')+s.label+(s.handoff?icon('right'):'')+'</div><h1>'+s.title+'</h1><p class="intro">'+s.intro+'</p><p class="extra">'+(s.extra||'')+'</p></div><div class="visual flip">'+visual+'</div>';
  if(s.key){
@@ -429,7 +487,11 @@ function go(n){
  });
  $('#count').innerHTML='<b>'+num(index+1)+'</b> / '+slides.length;
  $('#bar').querySelectorAll('button').forEach((btn,i)=>btn.className=i===index?'here':i<index?'past':'');
- $('#next').innerHTML=(last?'回到開場':index===0?'開始介紹':s.action||'下一頁')+icon(last?'left':'right',26);
+ if(last)revealClosing(1);
+ else{
+  $('#prev').setAttribute('aria-label','上一頁');
+  $('#next').innerHTML=(index===0?'開始介紹':s.action||'下一頁')+icon('right',26);
+ }
  $('#prev').disabled=!index;
  $('#notesTitle').textContent=num(index+1)+'　'+s.cueTitle;
  $('#script').textContent=s.note;$('#hint').textContent=s.tip;
@@ -440,9 +502,9 @@ function magnify(){if(!slides[index].key)return;if(zoom.open){zoom.close();retur
  $('#large').innerHTML=shot(slides[index],true);zoom.showModal();resize();$('#large .shot').onclick=e=>e.target.closest('.focus')?go(index+1):zoom.close()}
 function syncFull(){$('#full').innerHTML=icon('full',21)+((document.fullscreenElement||document.webkitFullscreenElement)?'離開全螢幕':'全螢幕');resize()}
 async function full(){try{if(document.fullscreenElement||document.webkitFullscreenElement)await (document.exitFullscreen||document.webkitExitFullscreen).call(document);else await (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}catch{alert('請從瀏覽器的「顯示方式」選單進入全螢幕，或在 Mac 按 Control + Command + F。')}}
-$('nav').innerHTML=groups.map((g,i)=>'<button onclick="go('+slides.findIndex(s=>s.group===i)+')">'+g+'</button>').join('');
+$('nav').innerHTML=groups.map((g,i)=>'<button onclick="go('+slides.findIndex(s=>s.group===i)+')">'+(i===1||i===2?'<span class="nav-prefix">'+g.slice(0,2)+'</span>'+g.slice(2):g)+'</button>').join('');
 $('#bar').innerHTML=slides.map((s,i)=>'<button title="'+(i+1)+' · '+s.label+'" aria-label="第 '+(i+1)+' 頁，'+s.label+'" onclick="go('+i+')"></button>').join('');
-$('#prev').innerHTML=icon('left',26);$('#prev').onclick=()=>go(index-1);$('#next').onclick=()=>go((index+1)%slides.length);
+$('#prev').innerHTML=icon('left',26);$('#prev').onclick=()=>stepBy(-1);$('#next').onclick=()=>stepBy(1,true);
 $('#notesBtn').innerHTML=icon('note',21)+'講稿';$('#notesBtn').onclick=()=>notes.open?notes.close():notes.showModal();
 $('#full').onclick=full;
 for(let d of [notes,zoom]){d.querySelector('.close').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
@@ -453,14 +515,14 @@ addEventListener('keydown',e=>{
  if(notes.open){if(k==='n')notes.close();return}
  if(k==='escape'||k==='enter'||k==='tab')return;
  if(['arrowright','arrowdown','pagedown',' '].includes(k)){
-  if(!e.repeat || !slides[index].handoff)go(index+1);
+  if(!e.repeat || (!slides[index].handoff && index!==slides.length-1))stepBy(1);
  }
- else if(['arrowleft','arrowup','pageup','backspace'].includes(k))go(index-1);
+ else if(['arrowleft','arrowup','pageup','backspace'].includes(k)){if(!e.repeat || index!==slides.length-1)stepBy(-1);}
  else if(k==='home')go(0);else if(k==='end')go(slides.length-1);else if(k==='f')full();else if(k==='z')magnify();else if(k==='n'&&!zoom.open)notes.showModal();else return;
  e.preventDefault();
 });
 main.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
-main.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX,dy=t.clientY-start.clientY;start=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(index+(dx<0?1:-1))},{passive:true});
+main.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX,dy=t.clientY-start.clientY;start=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)stepBy(dx<0?1:-1)},{passive:true});
 addEventListener('resize',resize);document.addEventListener('fullscreenchange',syncFull);
 function atHash(){go((Number.parseInt(location.hash.slice(1),10)||1)-1)}
 addEventListener('hashchange',atHash);document.addEventListener('webkitfullscreenchange',syncFull);syncFull();atHash();
