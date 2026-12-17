@@ -5,6 +5,7 @@
 - TM 演講會
 - 東海大學課程與講座
 - NP（N-Cloud 教育訓練／NPSC、NPEC 考照、ISMS 公司宣導、Coffee Time Share）
+- 滾雪球讀書會
 
 網站支援群組展開／收合與即時關鍵字搜尋，方便簡報持續增加後仍能快速找到內容。
 
@@ -14,4 +15,4 @@ https://gm0621.github.io/presentation-hub/
 
 ## 維護方式
 
-此 repository 只維護簡報索引；各份簡報內容仍由原本的 GitHub repository 管理。更新 `index.html` 後推送至 `main`，GitHub Pages 會自動發布。
+多數簡報由各自的 repository 管理，首頁索引在 `index.html`。滾雪球讀書會的網頁簡報與離線下載共用 [snowball/index.html](snowball/index.html)，圖片與講稿都內嵌在同一檔案。推送至 `main` 後，GitHub Pages 會自動發布。

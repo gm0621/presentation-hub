@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="GM 的分享知識庫，依 TM 演講會、東海大學與 NP 分享場域分類整理。">
+  <meta name="description" content="GM 的分享知識庫，依 TM 演講會、東海大學、NP 與滾雪球讀書會分類整理。">
   <meta name="theme-color" content="#203d35">
   <title>GM 的分享知識庫</title>
   <style>
@@ -275,12 +275,19 @@
       .cover-moving strong { font-size:clamp(21px,5.8vw,30px); }
       .cover-moving img { width:33%; height:auto; max-height:90%; object-fit:contain; right:4%; top:50%; transform:translateY(-50%); }
     }
+    .cover-snowball { background:#103d59; color:#fff; }
+    .cover-snowball strong { color:#ffdf58; }
+    @media(max-width:690px) {
+      .masthead-inner { flex-wrap:wrap; gap:8px; padding:12px 0 8px; }
+      .top-nav { width:100%; justify-content:space-between; gap:0; }
+      .group { scroll-margin-top:135px; }
+    }
     .draft-intro { margin:0 0 24px; }
     #drafts .date { max-width:45%; }
     @media(max-width:520px) {
       #drafts .card-top { flex-wrap:wrap; gap:10px; }
       #drafts .date { max-width:100%; text-align:left; }
-      .top-nav a { padding-inline:8px; }
+      .top-nav a { padding-inline:clamp(2px, calc(10vw - 30px), 8px); }
     }
     /* Reserve only the scroll room needed to keep a collapsed title anchored. */
     body::after { content: ""; display: block; height: var(--category-scroll-space, 0px); overflow-anchor: none; }
@@ -311,7 +318,7 @@
     <div class="masthead-inner">
       <a class="brand" href="#top" aria-label="回到頁首"><span class="brand-mark">GM</span><span class="brand-text">GM 的分享知識庫</span></a>
       <nav class="top-nav" aria-label="分類捷徑">
-        <a href="#tm">TM 演講會</a><a href="#thu">東海大學</a><a href="#np">NP</a><a href="#drafts">草稿與構想</a>
+        <a href="#tm">TM 演講會</a><a href="#thu">東海大學</a><a href="#np">NP</a><a href="#snowball">滾雪球</a><a href="#drafts">草稿與構想</a>
       </nav>
     </div>
   </header>
@@ -324,7 +331,7 @@
         <p class="intro">這裡收藏我的演講、課程與工作分享。<br>選一個你感興趣的主題，一起把想法帶進生活。</p>
       </div>
       <div class="hero-aside"><span class="aside-label">分享知識，收藏靈感<br>持續分享，持續累積。</span><div class="stats" aria-label="簡報統計">
-        <div class="stat"><strong>20</strong><span>網頁簡報／課程</span></div>
+        <div class="stat"><strong>21</strong><span>網頁簡報／課程</span></div>
         <div class="stat"><strong>3</strong><span>草稿與構想</span></div>
       </div>
       </div>
@@ -333,7 +340,7 @@
     <div class="toolbar" role="search">
       <label class="search-label" for="search" aria-hidden="true">⌕</label>
       <input class="search" id="search" type="search" autocomplete="off" placeholder="搜尋簡報、課程、草稿或主題…" aria-label="搜尋簡報">
-      <span class="result-count" id="resultCount" aria-live="polite">20 份簡報／課程・3 份草稿</span>
+      <span class="result-count" id="resultCount" aria-live="polite">21 份簡報／課程・3 份草稿</span>
       <div class="group-actions" aria-label="群組顯示控制">
         <button class="text-button" id="expandAll" type="button">全部展開</button>
         <button class="text-button" id="collapseAll" type="button">全部收合</button>
@@ -471,8 +478,24 @@
       </div>
     </details>
 
+    <details class="group" id="snowball" data-group="snowball">
+      <summary class="group-head"><span class="group-no">04</span><h2>滾雪球讀書會</h2><span class="group-meta">1 份簡報</span></summary>
+      <div class="cards">
+        <article class="presentation wide" data-search="雪球 snowball 網站推廣 前台 後台 會員 分會 幹部 海報 QR Code 報名 報到 簽退 模擬練習">
+          <div class="cover cover-topic cover-snowball" aria-hidden="true">
+            <small>讀好書 / 交好友 / 吃美食</small><strong>下一場，一起來</strong>
+            <svg class="topic-art" viewBox="0 0 220 165" fill="none" stroke="#a9e5ff" stroke-width="1.5"><circle cx="120" cy="86" r="78"/><circle cx="120" cy="86" r="58"/><circle cx="120" cy="86" r="37"/><g stroke="none"><circle cx="56" cy="42" r="14" fill="#ffcf3c"/><circle cx="75" cy="123" r="10" fill="#fa566e"/><circle cx="183" cy="132" r="18" fill="#79cb93"/></g></svg>
+          </div>
+          <div class="card-top"><span class="tag">14 頁互動簡報</span><time class="date" datetime="2026-12-19">2026-12-19</time></div>
+          <h3>雪球網站｜從邀朋友報名到現場報到</h3>
+          <p class="description">跟著會員找活動、邀朋友報名，再換幹部示範發布活動、查看人數、協助報到和整筆簽退。</p>
+          <div class="actions"><a class="button primary" href="./snowball/" target="_blank" rel="noopener">開啟簡報 ↗</a><a class="button" href="./snowball/index.html" download="雪球網站推廣・互動簡報.html">下載離線版</a></div>
+        </article>
+      </div>
+    </details>
+
     <details class="group" id="drafts" data-group="drafts">
-      <summary class="group-head"><span class="group-no">04</span><h2>草稿與構想</h2><span class="group-meta">3 份草稿・尚未分享</span></summary>
+      <summary class="group-head"><span class="group-no">05</span><h2>草稿與構想</h2><span class="group-meta">3 份草稿・尚未分享</span></summary>
       <p class="description draft-intro">收藏尚未正式分享的講稿與課程構想，內容持續整理中。</p>
       <div class="cards">
           <article class="presentation wide" id="moving-company-six-ways" data-status="draft" data-search="搬家 生意筆記 六種賺錢方式 收入 工資 日薪 介紹費 營收 淨利 生存 謀生 人脈 頭腦 富人 管理 體力 技能 資源 訊息 資訊 認知 團隊 創業 回程接單">
@@ -509,7 +532,7 @@
     <div class="empty" id="emptyState"><strong>找不到符合的內容</strong><br>換個關鍵字，或清除搜尋再看看。</div>
   </main>
 
-  <footer><span>GM 的分享知識庫 · 2026</span><span>集中整理，內容仍由各簡報 Repository 維護。</span></footer>
+  <footer><span>GM 的分享知識庫 · 2026</span><span>演講、課程、工作與讀書會分享</span></footer>
 
   <button class="back-to-top" id="backToTop" type="button" hidden>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 11 6-6 6 6M12 5v14"/></svg>
