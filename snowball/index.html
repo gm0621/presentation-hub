@@ -123,15 +123,17 @@ dialog .box{padding:20px}dialog p{font-size:17px}dialog h2{font-size:19px}dialog
  .route-card b{font-size:16px;margin-top:10px}
  .practice:not(.dark) .eyebrow{letter-spacing:0;gap:6px}
 }
-/* The staff demo uses the same clipboard as the second practice card. */
-.staff-intro .eyebrow{color:var(--muted)}
-.staff-intro .intro{color:#fffaff}
-.staff-intro .orbits{opacity:.38}
-.staff-intro .visual svg{width:65%;height:auto;color:#452373;transform:rotate(5deg)}
-.staff-intro .visual svg path:last-child{stroke-dasharray:48;animation:staff-check .5s ease-out .32s backwards}
+/* Both practice intros reuse the illustration from their route card. */
+.demo-intro .eyebrow{color:var(--muted)}
+.demo-intro .intro{color:#fffaff}
+.demo-intro .orbits{opacity:.38}
+.demo-intro .visual svg{width:65%;height:auto;color:#452373;transform:rotate(5deg)}
+.demo-intro .scan-line{animation:member-scan 1s ease-in-out .25s backwards}
+@keyframes member-scan{from{transform:translateY(-30px)}65%{transform:translateY(30px)}to{transform:translateY(0)}}
+.demo-intro .check-mark{stroke-dasharray:48;animation:staff-check .5s ease-out .32s backwards}
 @keyframes staff-check{from{stroke-dashoffset:48}to{stroke-dashoffset:0}}
 @media(max-aspect-ratio:11/10){
- .staff-intro .visual svg{width:min(60%,320px,39svh)}
+ .demo-intro .visual svg{width:min(60%,320px,39svh)}
 }
 /* Member attendance follows the purple practice chapter. */
 #stage.attendance:not(.dark){
@@ -298,12 +300,12 @@ body.reading{min-height:100vh;min-height:100dvh;background:#f0f5f9;overflow:auto
  </div>
 </template>
 <template id="routes">
- <button class="route-card" data-target="memberin">
+ <button class="route-card" data-target="member-intro">
   <svg viewBox="0 0 128 148" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
    <rect x="20" y="6" width="88" height="136" rx="16" fill="#f5efff"/><path d="M54 18h20M55 130h18"/>
    <path d="M34 52V37h15m30 0h15v15M34 88v15h15m30 0h15V88" stroke="#a893d2"/>
    <path d="M46 49h12v12H46zM70 49h12v12H70zM46 76h12v12H46zM71 75h9v9m-10 3v2"/>
-   <path d="M11 69h106" stroke="#e5843d" stroke-width="4"/>
+   <path class="scan-line" d="M11 69h106" stroke="#e5843d" stroke-width="4"/>
   </svg>
   <div><strong>會員自助報到</strong><span>報名代表掃現場 QR Code<br>選實到人數，自己確認。</span><b>看手機操作 →</b></div>
  </button>
@@ -311,7 +313,7 @@ body.reading{min-height:100vh;min-height:100dvh;background:#f0f5f9;overflow:auto
   <svg viewBox="0 0 128 148" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
    <rect x="14" y="20" width="92" height="118" rx="13" fill="#f5efff"/><path d="M42 13h7a11 11 0 0 1 22 0h7v18H42Z" fill="#d6c7f0"/>
    <circle cx="40" cy="61" r="9"/><path d="M26 86q14-20 28 0M67 58h24M67 76h16M31 106h27"/>
-   <circle cx="94" cy="111" r="28" fill="#ffdc76"/><path d="m81 111 9 9 17-19"/>
+   <circle cx="94" cy="111" r="28" fill="#ffdc76"/><path class="check-mark" d="m81 111 9 9 17-19"/>
   </svg>
   <div><strong>幹部協助報到</strong><span>幹部用姓名或電話末四碼<br>查名單，替會員報到。</span><b>看幹部操作 →</b></div>
  </button>
@@ -384,10 +386,11 @@ const slides=[
 {group:2,key:'editor',label:'編輯活動',title:'時間、地點，<br><em>都放在同一頁。</em>',intro:'填好主題、講者和時間，再到「場地與說明」補上地址。',extra:'「海報」上傳一張就好，網站會自動產生縮圖。',rect:[6,144,528,336],mark:[390,226,129,30],action:'報名設定',cueTitle:"資料填一次，海報傳一張",note:"這邊填主題、講者跟時間。教室在哪裡、怎麼走，就寫在「場地與說明」。\n海報呢？傳一張就夠了。網站會自己做縮圖，想看清楚的人點一下，就能看大圖。",tip:"指著上方分頁從左往右帶過，最後點「報名設定」。"},
 {group:2,key:'enable',label:'報名設定',title:'準備好了，<br><em>就按「發布」。</em>',intro:'開放線上報名，依需要設定人數上限、截止時間與候補。',extra:'還在等講師回覆？先按「儲存活動草稿」，確認後再發布。',rect:[5,143,530,321],mark:[159,427,41,28],action:'發布',cueTitle:"準備好就發布",note:"假設教室只能坐三十個人，這裡就填三十。額滿了要不要開候補，也可以自己決定。\n都確定了，就按「發布」。如果還在等講師回覆，先存草稿，明天再回來改。",tip:"「三十人」是舉例。按右下角「發布」只會推進簡報。"},
 {group:2,key:'roster',label:'報名名單',title:'準備座位，<br><em>看「預計人數」。</em>',intro:'林小晴替三人填了一張表。名單上有 1 筆報名，要留 3 個位子。',extra:'幹部可以依狀態篩選名單，確認名額或匯出資料。',rect:[5,371,429,202],mark:[149,374,139,47],action:'進入報到練習',cueTitle:"三張椅子的答案",note:"剛剛那三張椅子，答案就在這裡。\n左邊是一筆報名，中間是預計三人。準備座位要看中間這一格。那當天到底來了幾個人？我們到門口看看。",tip:"依序指「有效報名」「預計人數」「已報到人數」，再換頁。",focus:true},
-{group:3,handoff:true,routes:true,label:'分會後台',title:'<em>報到模擬練習</em>',intro:'兩種報到方式，共用一份名單。<span class="choice-question">你會選哪一種？</span>',action:'看自助示範',cueTitle:"到門口，你會選哪一種？",note:"第一種，會員自己掃碼。到了門口，報名代表用手機掃一下，選好今天來了幾個人，按確認就完成了。喜歡自己來的，舉個手好不好？\n第二種，請幹部幫忙。手機沒電也沒關係，跟幹部說一聲，幹部就能查名單、幫你報到。兩種方式用的都是同一份名單。",tip:"講完第一段，按「下一種方式」顯示幹部協助報到。兩種都介紹完，按「看自助示範」，或直接點想示範的卡片。"},
+{group:3,handoff:true,routes:true,label:'分會後台',title:'<em>報到模擬練習</em>',intro:'兩種報到方式，共用一份名單。<span class="choice-question">你會選哪一種？</span>',action:'先看會員自助',cueTitle:"到門口，你會選哪一種？",note:"第一種，會員自己掃碼。到了門口，報名代表用手機掃一下，選好今天來了幾個人，按確認就完成了。喜歡自己來的，舉個手好不好？\n第二種，請幹部幫忙。手機沒電也沒關係，跟幹部說一聲，幹部就能查名單、幫你報到。兩種方式用的都是同一份名單。",tip:"講完第一段，按「下一種方式」顯示幹部協助報到。兩種都介紹完，按「先看會員自助」，或直接點卡片進入該方式的轉場。"},
+{group:3,demo:'member-intro',handoff:true,label:'報到模擬練習',title:'<em>會員自助報到</em>',intro:'到了會場，怎麼自己報到？<br>報名代表拿出手機，掃報到碼。',action:'看自助示範',cueTitle:"先看會員怎麼自己報到",note:"我們先試第一種。假設我跟朋友一起到門口，看到一張報到用的 QR Code。大家猜猜看，我們要每個人都掃一次嗎？\n不用，當初是我幫大家報名的，我拿手機掃一次就好。來，看看我手機上會出現什麼。",tip:"問完「每個人都掃一次嗎？」停一下，等大家回答。說完第二段，再按「看自助示範」。"},
 {group:3,key:'memberin',label:'會員自助報到',title:'自己掃碼，<br><em>確認實到人數。</em>',intro:'報名代表掃入場報到碼。<br>原本報名 3 人，當天來了 2 人，就選 2 人，按「確認報到」。',extra:'若畫面要求驗證，請用報名時的 Email 收取連結。',rect:[0,16,540,350],mark:[391,270,117,64],action:'確認報到',cueTitle:"會員自己報到",note:"還記得我約了兩個朋友嗎？結果有一位臨時有事，今天只來兩個人。\n我是報名代表，掃一下入口的報到碼，把三人改成兩人，按「確認報到」就好了。",tip:"指著「2 人」。若有人問驗證，提醒用報名時的 Email 收取連結。"},
 {group:3,key:'memberout',label:'會員自助簽退',title:'散場時，<br><em>換掃簽退碼。</em>',intro:'兩人都要離開時，由報名代表掃簽退碼，核對人數，按「整筆簽退」。',extra:'若同行朋友先走一位，等另一位也要離開再簽退。',rect:[0,16,540,387],mark:[386,304,123,63],action:'換幹部示範',cueTitle:"散場換一張碼",note:"散場的時候，請幹部換上簽退碼。\n假如朋友先走，我還想留下來聊一下，先別急著按。等我也要走了，再由我掃碼，按一次「整筆簽退」，兩個人就一起簽退了。",tip:"強調入場和散場用不同的碼。換頁後，示範另一種做法。"},
-{group:3,id:'staff-intro',handoff:true,label:'會員自助報到',title:'<em>幹部協助報到</em>',intro:'如果手機沒電了呢？<br>這次換幹部查名單，幫你報到。',action:'看幹部示範',cueTitle:"這次換幹部幫忙",note:"剛才是我自己掃碼。現在我們回到活動入口，假設我拿出手機，發現沒電了，怎麼辦？\n這次換幹部幫忙。還是同一筆報名，三個人報名，今天來了兩個。大家看看，幹部怎麼幫我們報到。",tip:"問完「怎麼辦？」停一下。說完第二段，再按「看幹部示範」。"},
+{group:3,demo:'staff-intro',handoff:true,label:'會員自助報到',title:'<em>幹部協助報到</em>',intro:'如果手機沒電了呢？<br>這次換幹部查名單，幫你報到。',action:'看幹部示範',cueTitle:"這次換幹部幫忙",note:"剛才是我自己掃碼。現在我們回到活動入口，假設我拿出手機，發現沒電了，怎麼辦？\n這次換幹部幫忙。還是同一筆報名，三個人報名，今天來了兩個。大家看看，幹部怎麼幫我們報到。",tip:"問完「怎麼辦？」停一下。說完第二段，再按「看幹部示範」。"},
 {group:3,key:'today',label:'幹部協助報到',title:'活動前，<br><em>幹部先練習。</em>',intro:'幹部可以提前練習。從「今日報到」點紫色的「報到模擬練習」。',extra:'練習使用範例名單。試幾次都不會改到正式報名紀錄。',rect:[5,94,530,191],mark:[71,209,73,29],action:'報到模擬練習',cueTitle:"幹部也能先練習",note:"不用等到活動當天，幹部現在就可以先試試看。在「今日報到」點這顆紫色按鈕，裡面都是練習用的名字，按錯了也沒關係。",tip:"點「報到模擬練習」。以下示範同一組人改由幹部幫忙。"},
 {group:3,key:'before',label:'幹部協助報到',title:'報名 3 人，<br><em>只來了 2 人。</em>',intro:'輸入電話末四碼 1234，找到林小晴。實到人數選 2 人，按右邊的「報到」。',extra:'會長忙著接待？可以私下傳本場邀請連結，請幹部用手機協助。',rect:[0,0,540,206],mark:[482,149,44,38],action:'報到',cueTitle:"幹部幫忙報到",note:"假設我是林小晴。幹部問我「電話末四碼是多少？」我說「一二三四」。你看，名字就出來了。\n再問一句「今天兩位，對嗎？」選兩人，按「報到」。\n會長忙著招呼大家，也能私下傳這場的邀請連結，請幹部用自己的手機幫忙。",tip:"指搜尋欄、實到人數和「報到」。每台幹部手機各用一個邀請連結。"},
 {group:3,key:'after',label:'幹部協助簽退',title:'兩人都離開，<br><em>再整筆簽退。</em>',intro:'上面已經顯示「實到 2 人」。等兩人都離場，按右邊的「整筆簽退」。',extra:'若只有一人先離開，先保留這筆報到紀錄。',rect:[0,0,540,226],mark:[461,162,65,34],action:'整筆簽退',cueTitle:"幹部幫忙簽退",note:"等我們去簽退的時候，幹部再多問一句「你們兩位都要走了嗎？」\n兩個人都要走，才按「整筆簽退」。如果還有一個人在裡面聊天，就先等等。",tip:"指右邊的「整筆簽退」。正式操作時，核對後再按確定。"},
@@ -503,7 +506,7 @@ function go(n,backward=false){
  stage.classList.toggle('attendance',s.group===4);
  stage.classList.toggle('practice',s.group===3);
  stage.classList.toggle('route-choice',!!s.routes);
- stage.classList.toggle('staff-intro',s.id==='staff-intro');
+ stage.classList.toggle('demo-intro',!!s.demo);
  stage.classList.toggle('handoff',!!s.handoff);
  $('nav').querySelectorAll('button').forEach((e,i)=>{e.classList.toggle('chosen',s.group===i);if(i===s.group)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')});
  const cap=s.key?(s.group===1?'雪球前台':groups[s.group])+'　/　'+s.label:'';
@@ -511,8 +514,8 @@ function go(n,backward=false){
  if(s.key){
  const [, ,w,h]=s.rect,width=Math.min(805,530*w/h);
  visual='<div class="screen" style="width:'+(width+20)+'px"><div class="caption"><div class="row">'+(s.group===1&&s.key!=='join'?'網站實景':'範例資料')+'　·　'+s.label+'</div><button id="magnify" title="放大（Z）">'+icon('zoom',20)+'放大</button></div>'+shot(s)+'</div>';
- }else if(s.id==='staff-intro'){
-  visual=$('#routes').content.querySelector('[data-target="staff-intro"] svg').outerHTML;
+ }else if(s.demo){
+  visual=$('#routes').content.querySelector('[data-target="'+s.demo+'"] svg').outerHTML;
  }else if(s.handoff)visual=$(s.group===5?'#benefit-light':s.group===6?'#invitation':s.group===4?'#attendance-calendar':s.routes?'#routes':'#ticket').innerHTML;
  else if(last||index===0)visual='<a class="qrcard" target="_blank" rel="noopener" href="https://givemebook.club/snowball/"><img alt="雪球首頁 QR Code" src="'+shots.qr+'"><strong>掃碼開啟雪球首頁</strong><small>givemebook.club/snowball/</small></a>';
  main.innerHTML=s.recap?$('#highlights').innerHTML:'<div class="copy flip"><div class="eyebrow">'+(s.key?groups[s.group]+'　/　':'')+s.label+(s.handoff?icon('right'):'')+'</div><h1>'+s.title+'</h1><p class="intro">'+s.intro+'</p><p class="extra">'+(s.extra||'')+'</p></div><div class="visual flip">'+visual+'</div>';
@@ -521,7 +524,7 @@ function go(n,backward=false){
  $('.shot').onclick=e=>e.target.closest('.focus')?go(index+1):magnify();
  }
  main.querySelectorAll('[data-target]').forEach(card=>{
-  card.onclick=()=>go(slides.findIndex(item=>(item.id||item.key)===card.dataset.target));
+  card.onclick=()=>go(slides.findIndex(item=>item.demo===card.dataset.target));
  });
  $('#count').innerHTML='<b>'+num(index+1)+'</b> / '+slides.length;
  $('#bar').querySelectorAll('button').forEach((btn,i)=>btn.className=i===index?'here':i<index?'past':'');
