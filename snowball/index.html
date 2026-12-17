@@ -139,17 +139,44 @@ dialog .box{padding:20px}dialog p{font-size:17px}dialog h2{font-size:19px}dialog
  .attendance:not(.dark) .eyebrow{letter-spacing:0;gap:6px}
 }
 /* Recap and closing projection */
+#stage.handoff.benefits{
+ background:linear-gradient(112deg,#56102e,#8b1946 60%,#ad2752);
+ --accent:#ffe694;--muted:#ffdae6;--line:#ffdae642;--yellow:#ffe694
+}
+.handoff.benefits .eyebrow{color:var(--muted)}
+.handoff.benefits .intro{color:#fff7f9}
+.handoff.benefits .orbits{opacity:.34}
+.benefit-icons{
+ display:grid;grid-template-columns:repeat(2,1fr);width:100%;gap:44px 20px;
+ text-align:center;color:#fff9fb;font-weight:700;font-size:30px;letter-spacing:2px
+}
+.benefit-icons span{display:grid;justify-items:center;gap:14px;animation:benefit-in .4s ease-out backwards}
+.benefit-icons span:nth-child(2){animation-delay:.16s}
+.benefit-icons span:nth-child(3){animation-delay:.32s}
+.benefit-icons span:nth-child(4){animation-delay:.48s}
+.benefit-icons svg{
+ width:138px;height:auto;padding:27px;background:var(--wash);color:#931843;
+ border-radius:50%;--wash:#fff1dc;box-shadow:0 0 0 7px #ffcfda26
+}
+@keyframes benefit-in{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+#stage.recap{
+ --accent:#a01949;--ink:#46132a;--muted:#744356;--line:#edccda;
+ --tone:#89153e;--wash:#fce4ed;color:var(--ink);background:#fff4f7
+}
+.recap .next{background:var(--accent)}
+@media(max-aspect-ratio:11/10){
+ .benefit-icons{width:min(100%,395px);gap:24px 12px;font-size:clamp(18px,5vw,24px);letter-spacing:1px}
+ .benefit-icons span{gap:10px}
+ .benefit-icons svg{width:clamp(76px,22vw,105px);padding:clamp(15px,4.3vw,21px);box-shadow:0 0 0 4px #ffcfda26}
+}
+
 .recap main{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:30px}
 .recap h1{font-size:55px;letter-spacing:1px}
 .points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.points article{display:grid;grid-template-columns:90px 1fr;gap:24px;align-items:center;background:#fff;border:1px solid #d4e3ec;border-radius:24px;padding:34px 30px;box-shadow:0 8px 22px #103b5c08}
+.points article{display:grid;grid-template-columns:90px 1fr;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px 30px;box-shadow:0 8px 22px #56102e08}
 .points svg{display:block;width:100%;padding:17px;color:var(--tone);background:var(--wash);border-radius:50%}
 .points h2{font-size:35px;line-height:1.3;color:var(--tone)}
-.points p{font-size:25px;line-height:1.6;color:#345467;margin-top:10px}
-.points article:nth-child(1){--tone:#096590;--wash:#ddf1fc}
-.points article:nth-child(2){--tone:#00674f;--wash:#def4e9}
-.points article:nth-child(3){--tone:#634396;--wash:#eee7fa}
-.points article:nth-child(4){--tone:#954119;--wash:#fff0db}
+.points p{font-size:25px;line-height:1.6;color:#553748;margin-top:10px}
 .finale h1{font-size:84px;line-height:1.45}
 .finale h1 span,.finale h1 em{display:block;white-space:nowrap}
 .finale .intro:empty{display:none}
@@ -171,6 +198,7 @@ body.reading{min-height:100vh;min-height:100dvh;background:#f0f5f9;overflow:auto
 #reader:not([hidden]){min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}#reader>div[aria-live]{flex:1}#reader{max-width:760px;margin:auto;padding:0 22px;--reader-accent:#07648d}
 #reader[data-section="2"]{--reader-accent:#00664f}
 #reader[data-section="4"]{--reader-accent:#a33d0b}
+#reader[data-section="5"]{--reader-accent:#a01949}
 #reader[data-section="3"]{--reader-accent:#634396}
 #reader .reader-top,#reader .pager{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .reader-top{padding:20px 0 16px;color:var(--reader-accent);font-size:16px;font-weight:700}
@@ -313,8 +341,9 @@ const slides=[
 {"group": 4, "key": "pair", "label": "待核對", "title": "小晴，<br><em>就是林小晴嗎？</em>", "intro": "在「待核對」按「選擇會員」。確認是本人後，選林小晴，勾選「記住配對」。", "extra": "以後再用這組姓名和 Email 報到，系統就能認出她。過去的紀錄也會一起更新。", "rect": [0, 0, 580, 625], "mark": [452, 545, 114, 56], "action": "確認配對", "cueTitle": "小名和本名怎麼對起來？", "note": "名單上是林小晴，報名時她寫小晴，還換了一個信箱。光看名字，我們能確定是她嗎？\n先跟本人確認，再選林小晴，勾著「記住配對」。她如果還用過另一個信箱，也可以把那一組配到同一個人。\n同行的朋友要另外核對。", "tip": "指著上方報名資料和下方會員名單，再指「記住配對」。", "sourceWidth": 580, "focus": false},
 {"group": 4, "key": "rates", "label": "本會出席率", "title": "小晴今年<br><em>來了幾次？</em>", "intro": "本會 6 場應到例會，小晴來了 2 場，出席率是 33%。她在同一場報到兩次，也只算一場。", "extra": "跨分會出席另列。看陳小宇，本會 1 場全到，另有 1 場跨分會出席。", "rect": [0, 0, 635, 387], "mark": [327, 237, 174, 54], "action": "看手機報到", "cueTitle": "自己的分會和跨分會分開算", "note": "我們回頭看小晴這一列。她應到六場，來了兩場，出席率就是百分之三十三。\n已繳費的會員，從會籍生效那天起，算已經結束、列入統計的本會例會。報到就算出席，忘了簽退也算。\n再往上看，陳小宇還去過別的分會。那一場記在右邊，本會還是全勤。", "tip": "指小晴的 2 / 6 和 33%，再對照陳小宇的跨分會欄。", "sourceWidth": 822, "focus": true},
 {"group": 4, "key": "phone375", "label": "幹部手機報到", "title": "這筆來了 2 人，<br><em>怎麼只算 1 人？</em>", "intro": "小晴在另一筆已經報到。這筆還有一位朋友，所以只扣掉小晴，朋友照算。", "extra": "黃色標籤會顯示扣了幾人次。整筆簽退前，仍要確認兩人都離場。", "rect": [0, 0, 351, 405], "mark": [13, 269, 169, 36], "action": "看全場人數", "cueTitle": "黃色標籤代表什麼？", "note": "換個情境。幹部從邀請連結啟用手機，輸入六位報到短碼或完整的報名 Email，找到小晴這一筆。\n上面寫原始實到兩人，怎麼只算一人？看黃色這行。小晴在另一筆已經算過了，這一筆就算她帶來的朋友。\n幹部不用自己再扣一次。簽退時，還是要問「你們兩位都要走了嗎？」", "tip": "放大畫面，先指原始實到，再指黃色標籤和右邊的整筆簽退。", "sourceWidth": 351, "focus": true},
-{"group": 4, "key": "total", "label": "今日報到與結案", "title": "兩筆加起來，<br><em>現場有 4 人</em>", "intro": "一筆來了 3 人，另一筆來了 2 人。兩筆都有小晴，她只算一次，其他 3 位朋友都算。", "extra": "「今日報到」、獨立報到頁和報名名單都看得到扣除紀錄，整場 CSV 加總與活動結案一致。", "rect": [0, 0, 771, 534], "mark": [9, 9, 419, 46], "action": "看四大亮點", "cueTitle": "結案要填幾人？", "note": "來，換大家算算看。下面林小晴那一筆來了三個人，上面小晴那一筆來了兩個人。有一位是同一個人，現場總共幾位？\n對，四位！小晴算一次，三位朋友都算。\n結案時，把這一場的完整報名名單匯出成 CSV，直接加總「實到人數」就是四人。想知道扣在哪一筆，也查得到原始人數和扣除人次。", "tip": "從下往上指兩筆實到人數，停一下，讓大家回答後再指上方的總數。", "sourceWidth": 771, "focus": true},
-{group:5,recap:true,label:'四大亮點',action:'下一場，一起來',cueTitle:"雪球網站的四大亮點",note:"回頭看，這個網站幫了誰？\n新朋友還沒進群組，就找得到我們。幹部從宣傳到結案，用同一份名單，還能回答剛才那個問題，這位會員今年來了幾次？\n到了現場，想自己來的可以掃碼，需要幫忙的，也有人招呼。\n還有一件事我很在意。明年會長交接，翻開分會專頁，還看得到今年辦了哪些活動、哪些夥伴一起幫忙。大家的用心，就這樣留了下來。",tip:"依左上、右上、左下、右下講。講到交接時放慢，抬頭看台下。"},
+{"group": 4, "key": "total", "label": "今日報到與結案", "title": "兩筆加起來，<br><em>現場有 4 人</em>", "intro": "一筆來了 3 人，另一筆來了 2 人。兩筆都有小晴，她只算一次，其他 3 位朋友都算。", "extra": "「今日報到」、獨立報到頁和報名名單都看得到扣除紀錄，整場 CSV 加總與活動結案一致。", "rect": [0, 0, 771, 534], "mark": [9, 9, 419, 46], "action": "進入四大亮點", "cueTitle": "結案要填幾人？", "note": "來，換大家算算看。下面林小晴那一筆來了三個人，上面小晴那一筆來了兩個人。有一位是同一個人，現場總共幾位？\n對，四位！小晴算一次，三位朋友都算。\n結案時，把這一場的完整報名名單匯出成 CSV，直接加總「實到人數」就是四人。想知道扣在哪一筆，也查得到原始人數和扣除人次。", "tip": "從下往上指兩筆實到人數，停一下，讓大家回答後再指上方的總數。", "sourceWidth": 771, "focus": true},
+{group:5,handoff:true,label:'會員出席',title:'<em>四大亮點</em>',intro:'下次辦例會，<br>你最想先試哪個功能？',highlights:['找到分會','籌辦活動','現場互助','經驗傳承'],action:'看四大亮點',cueTitle:"哪個功能最想帶回分會？",note:"剛才我們一路從邀朋友報名，看到幹部怎麼算出席人數。\n換你想想看，下次辦例會，你最想先試哪個功能？\n也許你想把活動傳給新朋友，也許你想讓門口幫忙報到的夥伴輕鬆一點。我把大家用得到的地方整理成四個亮點。",tip:"等四個圖示出現，留幾秒讓大家想一想，再按「看四大亮點」。"},
+{group:5,recap:true,label:'四大亮點',action:'下一場，一起來',cueTitle:"雪球網站的四大亮點",note:"先從新朋友說起。還沒進群組，就找得到我們。幹部從宣傳到結案，用同一份名單，還能回答剛才那個問題，這位會員今年來了幾次？\n到了現場，想自己來的可以掃碼，需要幫忙的，也有人招呼。\n還有一件事我很在意。明年會長交接，翻開分會專頁，還看得到今年辦了哪些活動、哪些夥伴一起幫忙。大家的用心，就這樣留了下來。",tip:"依左上、右上、左下、右下講。講到交接時放慢，抬頭看台下。"},
 {group:5,label:'下一場，一起來',title:'<span>讓參與更簡單，</span><span>讓服務更輕鬆，</span><em>讓傳承更長久</em>',intro:'',cueTitle:"把邀請送出去",note:"一開始，我請大家想一個人。還記得你想到的是誰嗎？\n等一下就把活動傳給他，問他一句「下一場，要不要一起來？」\n也邀請各分會，下次例會就試一次線上報名。\n這就是我們做雪球網站的心願。\n讓參與更簡單，讓服務更輕鬆，讓傳承更長久",tip:"最後三句各停一拍。說完保留 QR Code，讓大家掃描。"}
 ];const $=s=>document.querySelector(s),main=$('main'),stage=$('#stage'),notes=$('#notes'),zoom=$('#zoom'),groups=['開場','會員前台','分會後台','報到練習','會員出席','四大亮點'];
 const icons={left:'M20 12H4m7-7-7 7 7 7',right:'M4 12h16m-7-7 7 7-7 7',full:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',note:'M5 3h14v18H5z M9 8h6M9 12h6M9 16h4',zoom:'M18 11a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16l5 5M8 11h6M11 8v6'};
@@ -333,7 +362,7 @@ if(reading){
  $('#readNext').onclick=()=>go(index+1);
 }
 function readPage(s,last){
- $('#reader').dataset.section=s.group;
+ $('#reader').dataset.section=last?'closing':s.group;
  $('#chapterName').textContent='雪球講稿　/　'+(last?'收尾':groups[s.group]);
  $('#pick').value=index;
  $('#readTitle').textContent=num(index+1)+'　'+s.cueTitle;
@@ -373,6 +402,7 @@ function go(n){
  }
  stage.classList.toggle('dark',!s.key&&!s.recap);
  stage.classList.toggle('recap',!!s.recap);
+ stage.classList.toggle('benefits',s.group===5&&!last);
  stage.classList.toggle('finale',last);
  stage.classList.toggle('organizer',s.group===2);
  stage.classList.toggle('attendance',s.group===4);
@@ -384,6 +414,9 @@ function go(n){
  if(s.key){
  const [, ,w,h]=s.rect,width=Math.min(805,530*w/h);
  visual='<div class="screen" style="width:'+(width+20)+'px"><div class="caption"><div class="row">'+(s.group===1&&s.key!=='join'?'網站實景':'範例資料')+'　·　'+s.label+'</div><button id="magnify" title="放大（Z）">'+icon('zoom',20)+'放大</button></div>'+shot(s)+'</div>';
+ }else if(s.highlights){
+  const icons=$('#highlights').content.querySelectorAll('article svg');
+  visual='<div class="benefit-icons">'+s.highlights.map((name,i)=>'<span>'+icons[i].outerHTML+name+'</span>').join('')+'</div>';
  }else if(s.handoff)visual=$(s.group===4?'#attendance-calendar':s.group===3?'#routes':'#ticket').innerHTML;
  else if(last||index===0)visual='<a class="qrcard" target="_blank" rel="noopener" href="https://givemebook.club/snowball/"><img alt="雪球首頁 QR Code" src="'+shots.qr+'"><strong>掃碼開啟雪球首頁</strong><small>givemebook.club/snowball/</small></a>';
  main.innerHTML=s.recap?$('#highlights').innerHTML:'<div class="copy flip"><div class="eyebrow">'+(s.key?groups[s.group]+'　/　':'')+s.label+(s.handoff?icon('right'):'')+'</div><h1>'+s.title+'</h1><p class="intro">'+s.intro+'</p><p class="extra">'+(s.extra||'')+'</p></div><div class="visual flip">'+visual+'</div>';
