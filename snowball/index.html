@@ -114,6 +114,30 @@ dialog .box{padding:20px}dialog p{font-size:17px}dialog h2{font-size:19px}dialog
  .route-card b{font-size:16px;margin-top:10px}
  .practice:not(.dark) .eyebrow{letter-spacing:0;gap:6px}
 }
+/* Member attendance follows the purple practice chapter. */
+#stage.attendance:not(.dark){
+ --accent:#a33d0b;--ink:#462719;--muted:#75503b;--line:#ecd6c5;
+ color:var(--ink);background:#fff6eb
+}
+.attendance:not(.dark) .extra{border-color:#edab78}
+.attendance:not(.dark) .next,.attendance:not(.dark) .caption .row:before{background:var(--accent)}
+.attendance:not(.dark) .caption button{color:var(--accent)}
+.attendance:not(.dark) .screen{box-shadow:0 25px 54px -21px #7833132b,0 0 0 1px #ebcdb9}
+#stage.handoff.attendance{
+ background:linear-gradient(112deg,#60200e,#9a360c 61%,#bf510d);
+ --accent:#ffe698;--muted:#ffe2c5;--line:#fff2d64a;--yellow:#ffe698
+}
+.handoff.attendance .eyebrow{color:var(--muted)}
+.handoff.attendance .intro{color:#fff8ea}
+.handoff.attendance .orbits{opacity:.48}
+.attendance-calendar{width:100%;height:auto;transform:rotate(-5deg)}
+.attendance-calendar .tick{stroke-dasharray:80;animation:attendance-check .38s ease-out .34s backwards}
+.attendance-calendar .tick:last-child{animation-delay:.72s}
+@keyframes attendance-check{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
+@media(max-aspect-ratio:11/10){
+ .attendance-calendar{width:min(92%,415px,43svh)}
+ .attendance:not(.dark) .eyebrow{letter-spacing:0;gap:6px}
+}
 /* Recap and closing projection */
 .recap main{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:30px}
 .recap h1{font-size:55px;letter-spacing:1px}
@@ -145,7 +169,8 @@ dialog .box{padding:20px}dialog p{font-size:17px}dialog h2{font-size:19px}dialog
 #hint::before,#cue::before{content:"現場提示　";font-weight:700}
 body.reading{min-height:100vh;min-height:100dvh;background:#f0f5f9;overflow:auto;color:#102f44}
 #reader:not([hidden]){min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}#reader>div[aria-live]{flex:1}#reader{max-width:760px;margin:auto;padding:0 22px;--reader-accent:#07648d}
-#reader[data-section="2"],#reader[data-section="4"]{--reader-accent:#00664f}
+#reader[data-section="2"]{--reader-accent:#00664f}
+#reader[data-section="4"]{--reader-accent:#a33d0b}
 #reader[data-section="3"]{--reader-accent:#634396}
 #reader .reader-top,#reader .pager{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .reader-top{padding:20px 0 16px;color:var(--reader-accent);font-size:16px;font-weight:700}
@@ -222,6 +247,23 @@ body.reading{min-height:100vh;min-height:100dvh;background:#f0f5f9;overflow:auto
   <div><strong>幹部協助報到</strong><span>幹部用姓名或電話末四碼<br>查名單，替會員報到。</span><b>看幹部操作 →</b></div>
  </button>
 </template>
+<template id="attendance-calendar">
+ <svg class="attendance-calendar" viewBox="0 0 550 510" role="img" aria-label="林小晴的例會出席紀錄，六場中有兩場打勾">
+  <rect x="62" y="78" width="431" height="374" rx="34" fill="#ef872f" transform="rotate(11 275 265)"/>
+  <rect x="48" y="58" width="446" height="383" rx="33" fill="#fffaf1"/>
+  <path d="M48 91q0-33 33-33h380q33 0 33 33v75H48Z" fill="#ffdb78"/>
+  <path d="M145 35v49M397 35v49" stroke="#703116" stroke-width="21" stroke-linecap="round"/>
+  <text x="271" y="139" text-anchor="middle" font-size="36" font-weight="800" fill="#68270b">林小晴的例會出席紀錄</text>
+  <g stroke="#edcba7" stroke-width="4" fill="#fff4df">
+   <circle cx="135" cy="240" r="43"/><circle cx="407" cy="240" r="43"/>
+   <circle cx="135" cy="361" r="43"/><circle cx="407" cy="361" r="43"/>
+  </g>
+  <g fill="#c44a0c"><circle cx="271" cy="240" r="44"/><circle cx="271" cy="361" r="44"/></g>
+  <g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+   <path class="tick" d="M250 240l14 14 29-31"/><path class="tick" d="M250 361l14 14 29-31"/>
+  </g>
+ </svg>
+</template>
 <template id="ticket">
 <svg class="ticket" viewBox="0 0 550 510" aria-hidden="true">
  <g transform="rotate(6 275 255)">
@@ -265,8 +307,9 @@ const slides=[
 {group:3,key:'today',label:'幹部協助報到',title:'不方便掃碼？<br><em>幹部來幫忙。</em>',intro:'幹部可以提前練習。從「今日報到」點紫色的「報到模擬練習」。',extra:'練習使用範例名單。試幾次都不會改到正式報名紀錄。',rect:[5,94,530,191],mark:[71,209,73,29],action:'報到模擬練習',cueTitle:"幹部也能先練習",note:"如果我一到門口，手機就沒電了呢？那我就直接找幹部。\n幹部也可以先練習。在「今日報到」點這顆紫色按鈕，裡面都是練習用的名字，按錯了也沒關係。",tip:"點「報到模擬練習」。以下示範同一組人改由幹部幫忙。"},
 {group:3,key:'before',label:'幹部協助報到',title:'報名 3 人，<br><em>只來了 2 人。</em>',intro:'輸入電話末四碼 1234，找到林小晴。實到人數選 2 人，按右邊的「報到」。',extra:'會長忙著接待？可以私下傳本場邀請連結，請幹部用手機協助。',rect:[0,0,540,206],mark:[482,149,44,38],action:'報到',cueTitle:"幹部幫忙報到",note:"假設我是林小晴。幹部問我「電話末四碼是多少？」我說「一二三四」。你看，名字就出來了。\n再問一句「今天兩位，對嗎？」選兩人，按「報到」。\n會長忙著招呼大家，也能私下傳這場的邀請連結，請幹部用自己的手機幫忙。",tip:"指搜尋欄、實到人數和「報到」。每台幹部手機各用一個邀請連結。"},
 {group:3,key:'after',label:'幹部協助簽退',title:'兩人都離開，<br><em>再整筆簽退。</em>',intro:'上面已經顯示「實到 2 人」。等兩人都離場，按右邊的「整筆簽退」。',extra:'若只有一人先離開，先保留這筆報到紀錄。',rect:[0,0,540,226],mark:[461,162,65,34],action:'整筆簽退',cueTitle:"幹部幫忙簽退",note:"等我們去簽退的時候，幹部再多問一句「你們兩位都要走了嗎？」\n兩個人都要走，才按「整筆簽退」。如果還有一個人在裡面聊天，就先等等。",tip:"指右邊的「整筆簽退」。正式操作時，核對後再按確定。"},
-{group:3,key:'checkout',label:'簽退完成',title:'兩種方式，<br><em>同一份名單。</em>',intro:'看到「已整筆簽退」和時間，就完成了。',extra:'入場自己掃碼，離場也可以請幹部協助。已報到的人不用再報一次。',rect:[0,0,540,244],mark:[14,209,199,24],action:'看會員出席',cueTitle:"兩種方式可以接著用",note:"這裡是我很喜歡的地方。就算我進場時自己掃碼，散場時手機沒電了，幹部一樣找得到我，可以幫我簽退。\n我只要說一聲「麻煩你幫我一下」，就可以了。",tip:"指著「已整筆簽退」和時間，接著問大家「那今年每個人來過幾場，要怎麼查？」",focus:true},
-{"group": 4, "key": "annual", "label": "年度會員名單", "title": "今年的會費，<br><em>誰已經繳了？</em>", "intro": "先選年度，再按「匯入 Excel」。填好繳費日，就能分開看已繳和待繳會員。", "extra": "會籍從 1 月到 12 月。年中加入的會員，記得填生效日。", "rect": [0, 0, 860, 438], "mark": [610, 326, 127, 56], "action": "核對報到紀錄", "cueTitle": "先把今年的名單放進來", "note": "例會結束，會長問我，小晴今年來過幾次？\n先到「會員管理」選年度。手上有 Excel 名單，就下載範本，填好再匯入。這個分會有四位會員，三位已繳費。\n以前的報到紀錄，網站也會拿來比對。大家看，這裡有兩筆待核對，我們挑一筆來看。", "tip": "先指「已繳／名單」的 3 / 4，再指「待核對」。", "sourceWidth": 860, "focus": false},
+{group:3,key:'checkout',label:'簽退完成',title:'兩種方式，<br><em>同一份名單。</em>',intro:'看到「已整筆簽退」和時間，就完成了。',extra:'入場自己掃碼，離場也可以請幹部協助。已報到的人不用再報一次。',rect:[0,0,540,244],mark:[14,209,199,24],action:'看會員出席',cueTitle:"兩種方式可以接著用",note:"這裡是我很喜歡的地方。就算我進場時自己掃碼，散場時手機沒電了，幹部一樣找得到我，可以幫我簽退。\n我只要說一聲「麻煩你幫我一下」，就可以了。",tip:"指著「已整筆簽退」和時間，停一下，再按「看會員出席」。",focus:true},
+{group:4,handoff:true,label:'報到模擬練習',title:'<em>會員出席</em>',intro:'剛才看的是今天誰來了。<br>那小晴今年來過幾場例會？',action:'看年度會員名單',cueTitle:"從今天的報到看整年的出席",note:"剛才我們幫小晴報到，也幫她簽退了。\n如果會長現在問我，小晴今年來過幾場例會，大家會怎麼查？\n以前可能得把每個月的名單翻出來。現在我們打開會員管理，就能從她的名字查到整年的紀錄。",tip:"讓大家看一下日曆，等兩秒再按「看年度會員名單」。"},
+{"group": 4, "key": "annual", "label": "年度會員名單", "title": "今年的會費，<br><em>誰已經繳了？</em>", "intro": "先選年度，再按「匯入 Excel」。填好繳費日，就能分開看已繳和待繳會員。", "extra": "會籍從 1 月到 12 月。年中加入的會員，記得填生效日。", "rect": [0, 0, 860, 438], "mark": [610, 326, 127, 56], "action": "核對報到紀錄", "cueTitle": "先把今年的名單放進來", "note": "先到「會員管理」選年度。手上有 Excel 名單，就下載範本，填好再匯入。這個分會有四位會員，三位已繳費。\n以前的報到紀錄，網站也會拿來比對。大家看，這裡有兩筆待核對，我們挑一筆來看。", "tip": "先指「已繳／名單」的 3 / 4，再指「待核對」。", "sourceWidth": 860, "focus": false},
 {"group": 4, "key": "pair", "label": "待核對", "title": "小晴，<br><em>就是林小晴嗎？</em>", "intro": "在「待核對」按「選擇會員」。確認是本人後，選林小晴，勾選「記住配對」。", "extra": "以後再用這組姓名和 Email 報到，系統就能認出她。過去的紀錄也會一起更新。", "rect": [0, 0, 580, 625], "mark": [452, 545, 114, 56], "action": "確認配對", "cueTitle": "小名和本名怎麼對起來？", "note": "名單上是林小晴，報名時她寫小晴，還換了一個信箱。光看名字，我們能確定是她嗎？\n先跟本人確認，再選林小晴，勾著「記住配對」。她如果還用過另一個信箱，也可以把那一組配到同一個人。\n同行的朋友要另外核對。", "tip": "指著上方報名資料和下方會員名單，再指「記住配對」。", "sourceWidth": 580, "focus": false},
 {"group": 4, "key": "rates", "label": "本會出席率", "title": "小晴今年<br><em>來了幾次？</em>", "intro": "本會 6 場應到例會，小晴來了 2 場，出席率是 33%。她在同一場報到兩次，也只算一場。", "extra": "跨分會出席另列。看陳小宇，本會 1 場全到，另有 1 場跨分會出席。", "rect": [0, 0, 635, 387], "mark": [327, 237, 174, 54], "action": "看手機報到", "cueTitle": "自己的分會和跨分會分開算", "note": "我們回頭看小晴這一列。她應到六場，來了兩場，出席率就是百分之三十三。\n已繳費的會員，從會籍生效那天起，算已經結束、列入統計的本會例會。報到就算出席，忘了簽退也算。\n再往上看，陳小宇還去過別的分會。那一場記在右邊，本會還是全勤。", "tip": "指小晴的 2 / 6 和 33%，再對照陳小宇的跨分會欄。", "sourceWidth": 822, "focus": true},
 {"group": 4, "key": "phone375", "label": "幹部手機報到", "title": "這筆來了 2 人，<br><em>怎麼只算 1 人？</em>", "intro": "小晴在另一筆已經報到。這筆還有一位朋友，所以只扣掉小晴，朋友照算。", "extra": "黃色標籤會顯示扣了幾人次。整筆簽退前，仍要確認兩人都離場。", "rect": [0, 0, 351, 405], "mark": [13, 269, 169, 36], "action": "看全場人數", "cueTitle": "黃色標籤代表什麼？", "note": "換個情境。幹部從邀請連結啟用手機，輸入六位報到短碼或完整的報名 Email，找到小晴這一筆。\n上面寫原始實到兩人，怎麼只算一人？看黃色這行。小晴在另一筆已經算過了，這一筆就算她帶來的朋友。\n幹部不用自己再扣一次。簽退時，還是要問「你們兩位都要走了嗎？」", "tip": "放大畫面，先指原始實到，再指黃色標籤和右邊的整筆簽退。", "sourceWidth": 351, "focus": true},
@@ -331,7 +374,8 @@ function go(n){
  stage.classList.toggle('dark',!s.key&&!s.recap);
  stage.classList.toggle('recap',!!s.recap);
  stage.classList.toggle('finale',last);
- stage.classList.toggle('organizer',s.group===2||s.group===4);
+ stage.classList.toggle('organizer',s.group===2);
+ stage.classList.toggle('attendance',s.group===4);
  stage.classList.toggle('practice',s.group===3);
  stage.classList.toggle('handoff',!!s.handoff);
  $('nav').querySelectorAll('button').forEach((e,i)=>{e.classList.toggle('chosen',s.group===i);if(i===s.group)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')});
@@ -340,7 +384,7 @@ function go(n){
  if(s.key){
  const [, ,w,h]=s.rect,width=Math.min(805,530*w/h);
  visual='<div class="screen" style="width:'+(width+20)+'px"><div class="caption"><div class="row">'+(s.group===1&&s.key!=='join'?'網站實景':'範例資料')+'　·　'+s.label+'</div><button id="magnify" title="放大（Z）">'+icon('zoom',20)+'放大</button></div>'+shot(s)+'</div>';
- }else if(s.handoff)visual=$(s.group===3?'#routes':'#ticket').innerHTML;
+ }else if(s.handoff)visual=$(s.group===4?'#attendance-calendar':s.group===3?'#routes':'#ticket').innerHTML;
  else if(last||index===0)visual='<a class="qrcard" target="_blank" rel="noopener" href="https://givemebook.club/snowball/"><img alt="雪球首頁 QR Code" src="'+shots.qr+'"><strong>掃碼開啟雪球首頁</strong><small>givemebook.club/snowball/</small></a>';
  main.innerHTML=s.recap?$('#highlights').innerHTML:'<div class="copy flip"><div class="eyebrow">'+(s.key?groups[s.group]+'　/　':'')+s.label+(s.handoff?icon('right'):'')+'</div><h1>'+s.title+'</h1><p class="intro">'+s.intro+'</p><p class="extra">'+(s.extra||'')+'</p></div><div class="visual flip">'+visual+'</div>';
  if(s.key){
