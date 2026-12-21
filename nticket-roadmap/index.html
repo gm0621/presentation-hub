@@ -406,6 +406,200 @@ body:has(#wizard[open]){overflow:hidden}
 .wa{padding:.54rem .62rem;font-size:.94rem}
 }
 @media print{#launchWizard{display:none}}
+
+body:has(#desk[open]){overflow:hidden}
+#desk{width:76rem;max-width:96vw;height:42.6rem;max-height:96vh;max-height:96dvh;background:#fff;color:#0d2d40;--wteal:#006f65;--cdline:#d5e3ea;--note:#4d687a;padding:0;overflow:hidden;font-size:1.04rem;border:1px solid #ffffff30;border-radius:1rem}
+.cdFrame{height:100%;display:grid;grid-template-rows:3.85rem minmax(0,1fr)}
+.cdTop,.cdTitle,.cdFilters,.cdLegend,.cdMtitle,.cdSummary>div,.cdActions,.cdNotice,.cdTabs{display:flex;align-items:center;gap:.75rem}
+.cdTop{background:#09293d;padding:0 1.5rem;color:white;gap:1.15rem}
+.cdTop strong{font-size:1.62rem;letter-spacing:-.05em}
+#deskTitle{padding-left:1.15rem;border-left:1px solid #4b6c7e;font-size:1.21rem;white-space:nowrap}
+.cdTop span{font-size:.94rem;color:#bed2de}
+.cdTop button{display:flex;gap:.42rem;align-items:center;justify-content:center;color:#eafaff;padding:.35rem;border-radius:.32rem}
+.cdTop button:first-of-type{margin-left:auto}
+.cdTop button:last-child{border-radius:50%;background:#20465a;font-size:1.15rem}
+.cdTop button:hover{background:#366275}
+#cdWorkspace{display:grid;grid-template-columns:55% 45%;min-height:0;position:relative}
+#cdProjects,#cdDetail{min-width:0;min-height:0}
+#cdProjects{overflow:auto;padding:1.24rem 1.65rem .9rem}
+#cdDetail{background:#f5f9fb;border-left:1px solid var(--cdline);display:flex;flex-direction:column;overflow-wrap:anywhere}
+.cdTitle,.cdMtitle,.cdSummary>div{justify-content:space-between}
+.cdTitle h3{font-size:1.68rem}
+.cdTitle small,.cdMtitle span,.cdLegend,.cdHint,.cdAxis,.cdGrid small{font-size:.96rem;color:var(--note)}
+.cdFilters{gap:.48rem;margin:1rem 0 .6rem}
+.cdFilters button{background:#eef3f6;color:#345465;font-weight:600;padding:.44rem .84rem;border-radius:.42rem;font-size:1.04rem}
+.cdFilters b{margin-left:.23rem;font-weight:700}
+.cdFilters button:hover:enabled{background:#dcf3ee;color:#005e55}
+.cdFilters button[aria-pressed=true],.cdFilters button[aria-pressed=true]:hover{background:#006f65;color:white}
+.cdGrid{display:grid;grid-template-columns:6.15rem minmax(0,1fr) 7.2rem 1.12rem;gap:.46rem;width:100%;text-align:left;align-items:center;padding:0 .38rem 0 .65rem}
+.cdGrid .icon{font-size:.96rem;color:#66828f}
+.cdAxis{height:2.2rem}
+.cdAxis div,.cdPlot{position:relative;height:100%}
+.cdAxis div span{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:.84rem;white-space:nowrap}
+.cdAxis div span:nth-child(4){color:#00635b;font-weight:700;background:#dcf4ec;border-radius:.26rem;padding:.04rem .25rem}
+.cdAxis b:nth-child(3),.cdState{text-align:right}
+.cdRow{min-height:3.95rem;border-top:1px solid var(--cdline);position:relative;line-height:1.35}
+.cdRow:hover,.cdRow[aria-pressed=true]{background:#e8f6f4}
+.cdRow[aria-pressed=true]{box-shadow:inset .24rem 0 #087d70}
+.cdRow[aria-pressed=true] .icon{color:#007463}
+.cdPlot{background:linear-gradient(90deg,transparent calc(50% - .5px),#177e7e calc(50% - .5px),#177e7e calc(50% + .5px),transparent calc(50% + .5px)),repeating-linear-gradient(90deg,#dce8eb 0 1px,transparent 1px 15.3846%);background-position:0,3.846% 0;background-size:100% 100%,100% 100%}
+.cdPlot i{position:absolute;border-radius:.16rem;height:.57rem;background:#bbced9;bottom:calc(50% + .13rem)}
+.cdPlot .cdActual{background:#008778;top:calc(50% + .13rem)}
+.cdPlot .cdOver{background:#d85c2a;border-radius:0 .16rem .16rem 0}
+.cdWho strong,.cdState b{display:block;font-size:1.1rem}
+.cdWho small,.cdState small{display:block;margin-top:.16rem;font-size:.91rem}
+.cdState b{color:#006f65}
+.late .cdState b{color:#ae3916}.ahead .cdState b{color:#215eac}.past .cdState b{color:#8a4d0c}
+.cdLegend{border-top:1px solid var(--cdline);font-size:.9rem;padding-top:.54rem;gap:1.15rem}
+.cdLegend span:before{display:inline-block;content:"";vertical-align:.12em;width:1.1rem;height:.46rem;border-radius:.1rem;background:#bbced9;margin-right:.34rem}
+.cdLegend span:nth-child(2):before{background:#008778}
+.cdLegend span:nth-child(3):before{background:#d85c2a}
+.cdLegend small{margin-left:auto;font-size:inherit}
+.cdMtitle{margin:1.2rem 0 .4rem}
+.cdMtitle strong{font-size:1.23rem}
+.cdTable{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;color:#234557;font-size:1.02rem}
+.cdTable th,.cdTable td{padding:.37rem .53rem;border-bottom:1px solid #e0e9ee}
+.cdTable th{font-size:.94rem;font-weight:500;color:var(--note);background:#f2f6f8}
+.cdTable th:first-child{width:23%}
+.cdTable th:nth-child(3),.cdTable th:nth-child(4){width:16%}
+.cdTable tr>:last-child{text-align:right}
+.cdCurrent td{color:#006a60;background:#ebf8f5;font-weight:650}
+.cdHint{margin-top:.7rem;font-size:.89rem}
+#cdWorkspace:has([data-client="linked"]) .cdRow{min-height:3.35rem}
+#cdWorkspace:has([data-client="linked"]) .cdMtitle{margin-top:.72rem}
+.cdSummary{padding:1.27rem 1.65rem 0}
+.cdSummary>div{font-size:1.04rem;color:#006b61}
+.cdSummary h3{font-size:1.77rem;margin:.34rem 0 .48rem}
+.cdSummary p{color:#496476;font-size:1rem}
+.cdSummary .wa{flex-shrink:0;min-height:2.05rem;font-size:.98rem;padding:.3rem .75rem}
+.cdTabs{gap:1.28rem;padding:0 1.65rem;border-bottom:1px solid var(--cdline);margin-top:.76rem;flex-shrink:0}
+.cdTabs button{display:flex;align-items:center;gap:.4rem;font-size:1.12rem;font-weight:650;color:#486777;padding:.72rem 0;border-bottom:.21rem solid transparent}
+.cdTabs small{font-size:.86rem;font-weight:500}
+.cdTabs button[aria-pressed=true],.cdTabs button:hover{color:#006e64;border-bottom-color:#007c6e}
+.cdBody{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:1.27rem 1.65rem;scroll-padding:1rem;line-height:1.56}
+.cdBox{background:white;border:1px solid #d8e5eb;border-radius:.58rem;padding:1rem 1.1rem;line-height:1.6}
+.cdBox b,.cdLog small{color:#456575;font-size:.99rem}
+.cdBox p,.cdLog p,.cdPrev{white-space:pre-wrap}
+.cdBox p{font-size:1.14rem;margin-top:.3rem;color:#143547}
+.cdBox+.cdBox{margin-top:.9rem}
+.cdAnswered{background:#e0f3ee;border-color:transparent}
+.cdAnswered b{color:#00675d}
+.cdReturn{background:#fff0de;border-color:#f2d6b4}
+.cdReturn b,.cdReturn p,.cdPrev{color:#933b18}
+.cdPrev{margin-top:.65rem}
+.cdField{display:block;margin-top:1.14rem;font-size:1.08rem}
+.cdField textarea{display:block;margin-top:.45rem;font-size:1.1rem;line-height:1.52}
+.cdField [aria-invalid=true]{border-color:#b73321}
+.cdInfo{font-size:1rem;margin-top:.98rem;line-height:1.6;color:var(--note)}
+.cdInfo:first-child{margin-top:0}
+.cdNotice{margin-bottom:.89rem;font-weight:600;color:#00675d;line-height:1.5;gap:.45rem}
+.cdFoot{border-top:1px solid var(--cdline);background:white;padding:.9rem 1.65rem}
+.cdActions{justify-content:flex-end;flex-wrap:wrap}
+.cdActions .wa{font-size:1.05rem;min-height:2.9rem}
+.cdActions .wa:only-child{margin-left:auto}
+#cdError:not(:empty){margin-bottom:.53rem;color:#9d3512;font-weight:650}
+.cdLog{margin:0;padding:0 0 0 1rem;list-style:none}
+.cdLog li{padding:0 0 1.1rem 1.22rem;position:relative;border-left:1px solid #b6cfd5}
+.cdLog li:before{position:absolute;content:"";height:.62rem;width:.62rem;border-radius:50%;left:-.36rem;top:.4rem;background:#87a8b4}
+.cdLog li:first-child:before{background:#00796d}
+.cdLog li b{display:block;margin:.22rem 0 .27rem;font-size:1.1rem}
+.cdLog li p{color:#395665}
+#cdConfirm{position:absolute;inset:0;background:#061e30ab;display:grid;place-items:center;padding:1rem}
+#cdConfirm>div{max-width:29rem;padding:1.8rem;background:white;border-radius:.8rem}
+#cdConfirm p{margin:1.1rem 0 1.7rem}
+@media screen and (max-width:920px),screen and (max-aspect-ratio:5/4){
+  #desk{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+  #cdWorkspace{display:block;overflow-y:auto;overscroll-behavior:contain}
+  .cdFrame{grid-template-rows:3.75rem minmax(0,1fr)}
+  .cdTop{gap:.7rem;padding:0 1rem}
+  .cdTop strong{font-size:1.35rem}
+  #deskTitle{font-size:1.07rem;padding-left:.7rem}
+  .cdTop span{display:none}
+  #cdProjects{padding:1.1rem;overflow:visible}
+  #cdDetail{border:0;border-top:1px solid #c6dbe6;min-height:calc(100dvh - 3.75rem)}
+  .cdBody{overflow:visible;flex:auto}
+  .cdBody,.cdSummary,.cdFoot,.cdTabs{padding-inline:1.1rem}
+  .cdBody{padding-bottom:1.1rem}
+  .cdSummary{padding-top:1.1rem}
+  .cdFoot{padding-bottom:calc(.9rem + env(safe-area-inset-bottom))}
+  .cdField textarea{font-size:max(16px,1.06rem)}
+  .cdSummary h3{font-size:1.58rem}
+  .cdBox p{font-size:1.08rem}
+  .cdSummary p{font-size:.95rem}
+  .cdActions{gap:.5rem}
+  .cdActions .wa{font-size:.99rem;padding:.47rem .71rem}
+  .cdTabs{gap:1rem}
+  .cdTabs button{gap:.28rem;font-size:1.06rem}
+  .cdTabs small{font-size:.82rem}
+}
+@media screen and (max-width:620px){
+  .cdTitle h3{font-size:1.43rem}
+  .cdTitle small,.cdMtitle span{font-size:.9rem}
+  .cdFilters{margin:.81rem 0 .3rem;gap:.31rem}
+  .cdFilters button{font-size:.93rem;flex:auto;padding:.49rem 0;white-space:nowrap}
+  .cdFilters b{margin:0}
+  .cdGrid{grid-template-columns:5rem minmax(0,1fr) 5.6rem .8rem;padding:0 .26rem 0 .35rem;gap:.26rem}
+  .cdAxis div span:nth-child(even){display:none}
+  .cdAxis div span:nth-child(3),.cdAxis div span:nth-child(5){display:none}
+  .cdAxis div span:nth-child(4){display:block}
+  .cdAxis div span{font-size:.8rem}
+  .cdWho strong,.cdState b{font-size:.98rem}
+  .cdState small,.cdWho small{font-size:.78rem}
+  .cdGrid .icon{font-size:.83rem}
+  .cdLegend{font-size:.86rem;gap:.82rem}
+  .cdLegend small{display:none}
+  .cdMtitle strong{font-size:1.12rem}
+  .cdTable th,.cdTable td{padding:.47rem .15rem;font-size:.92rem}
+  .cdTable th:nth-child(3),.cdTable th:nth-child(4){width:15%}
+  .cdMtitle{margin-top:1.15rem}
+  .cdTable th:nth-child(2){width:19%}
+  .cdBody{padding-top:1rem}
+  .cdBox{padding:.87rem .92rem}
+}
+@media screen and (max-width:365px){
+  .cdTop{gap:.45rem}
+  .cdTabs,.cdActions{gap:.6rem}
+  .cdTabs button{font-size:1rem}
+  .cdActions .wa{font-size:.91rem;padding:.44rem .56rem}
+  .cdActions .icon{display:none}
+  .cdTable th,.cdTable td{font-size:.88rem}
+  .cdSummary p{font-size:.9rem}
+}
+@media print{#launchDesk,#desk{display:none!important}}
+@media screen and (min-width:921px) and (min-aspect-ratio:1.251){
+ #cdProjects{padding-top:1rem}
+ .cdFilters{margin:.8rem 0 .5rem}
+ .cdTable th,.cdTable td{padding-block:.31rem}
+ .cdRow{min-height:3.8rem}
+ .cdMtitle{margin-top:.96rem}
+ #cdWorkspace:has([data-client="linked"]) .cdRow{min-height:3.08rem}
+ #cdWorkspace:has([data-client="linked"]) .cdTable tr>*{padding-block:.23rem}
+ #cdWorkspace:has([data-client="linked"]) .cdHint{margin-top:.25rem;font-size:.85rem}
+ #cdWorkspace:has([data-client="linked"]) .cdLegend{padding-top:.3rem}
+ #cdWorkspace:has([data-client="linked"]) .cdMtitle{margin:.5rem 0 .24rem}
+ .cdBody:has(.cdNotice),.cdBody:has(.cdPrev){padding-block:.87rem}
+ .cdBody:has(.cdNotice) .cdBox,.cdBody:has(.cdPrev) .cdBox{padding:.7rem .98rem}
+ .cdBody:has(.cdNotice) .cdField,.cdBody:has(.cdPrev) .cdField{margin-top:.7rem}
+ .cdBody:has(.cdNotice) .cdInfo,.cdBody:has(.cdPrev) .cdInfo{margin-top:.52rem}
+ .cdNotice{margin-bottom:.46rem}
+ .cdPrev{margin-top:.44rem}
+ .cdField textarea[rows="1"]{height:2.9rem;line-height:1.45}
+}
+#desk:focus{outline:none}
+@media screen and (max-width:920px) and (min-aspect-ratio:1.251){#desk{font-size:16px}}
+.cdGoUp,.cdOnlyPhone{display:none}
+.cdPlot{background:linear-gradient(90deg,transparent calc(50% - .5px),#177e7e calc(50% - .5px),#177e7e calc(50% + .5px),transparent calc(50% + .5px)),repeating-linear-gradient(90deg,transparent 0 calc(3.84615% - .5px),#dce8eb calc(3.84615% - .5px) calc(3.84615% + .5px),transparent calc(3.84615% + .5px) 15.38461%)}
+@media screen and (max-width:920px),screen and (max-aspect-ratio:5/4){
+ .cdGoUp{display:flex;align-items:center;gap:.25rem;color:#365d72;margin-left:auto;font-size:.97rem;flex-shrink:0}
+ .cdOnlyPhone{display:block;font-size:.83rem;color:var(--note);margin-bottom:.55rem}
+ .cdSummary>div{flex-wrap:wrap}
+ .cdBody{padding-block:1rem}
+ .cdBox+.cdBox{margin-top:.72rem}
+}
+@media screen and (max-width:920px) and (min-aspect-ratio:1.251){
+ html:has(#desk[open]){font-size:15px}
+ #desk{font-size:1rem}
+}
 </style>
 </head>
 <body class="dark cover">
@@ -472,18 +666,18 @@ body:has(#wizard[open]){overflow:hidden}
   <button class="link" id="advance"></button>
 </div>
 </div>
-</div><aside><h4>講者提示</h4><ul><li>點「啟動引導精靈」，沿用範例或修改專案資料。示範時可以先發問，請執行幹事確認，再以顧問身分退回補正。套用範例並重新送審，從「歷程」比較前後兩版。</li><li>確認完成後，文件仍是草稿，企業授權人另行啟動電子簽核與發布。正式關卡和重審起點須由企業與顧問確認。</li><li>若是改版，企業在新版發布前繼續使用原正式版。歷史工單保留各自當時使用的版本。</li><li>請確認誰可以正式發布、修改後應回到哪一關，以及哪些文件需要顧問確認。示範採重送後重新確認，實際關卡由企業決定。重設精靈不會清除會議筆記。</li></ul><small>依據　N-Ticket 產品規劃與開發優先順序　顧問會談紀錄</small></aside></section>
+</div><aside><h4>講者提示</h4><ul><li>點「啟動引導精靈」，沿用範例或修改專案資料。發問後可直接切到第 5 頁，以顧問身分回覆，再回來標記已解決。示範時可以先發問，請執行幹事確認，再以顧問身分退回補正。套用範例並重新送審，從「歷程」比較前後兩版。</li><li>確認完成後，文件仍是草稿，企業授權人另行啟動電子簽核與發布。正式關卡和重審起點須由企業與顧問確認。</li><li>若是改版，企業在新版發布前繼續使用原正式版。歷史工單保留各自當時使用的版本。</li><li>請確認誰可以正式發布、修改後應回到哪一關，以及哪些文件需要顧問確認。示範採重送後重新確認，實際關卡由企業決定。重設精靈不會清除會議筆記。</li></ul><small>依據　N-Ticket 產品規劃與開發優先順序　顧問會談紀錄</small></aside></section>
 <section id="consultant" class="slide night" data-title="導入進度與卡點" data-name="P1　顧問後台"><div class="sheet">
-<h2>哪份文件落後？下一步該找誰？</h2>
-<p class="lead">顧問從甘特圖點進落後的工作，就能看到待確認的版本、卡住的原因和負責人。</p>
+<div class="wizard-start"><h2>哪份文件落後？下一步該找誰？</h2><button class="solid" id="launchDesk" aria-haspopup="dialog">開啟顧問後台 <svg aria-hidden="true" class="icon"><use href="#i-next"/></svg></button></div>
+<p class="lead">從甘特圖找出落後的客戶，查看承辦人的提問，再決定要確認草稿或退回補正。</p>
 <div class="gantt">
-<div class="minor"><b>甲公司導入進度</b><span>模擬專案，截至第 6 個工作日</span></div>
+<div class="minor"><b>甲公司導入進度</b><span>模擬專案，截至導入第 6 日</span></div>
 <div class="ghead"><span>工作項目</span><div class="axis"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><span>目前進度</span></div>
 <div id="rows"></div>
 <div class="legend"><span>原定工期</span><span>實際進度</span><span>逾期未完成</span></div>
 </div>
 <div class="detail" aria-live="polite"><b id="task"></b><p id="taskText"></p></div>
-</div><aside><h4>講者提示</h4><ul><li>這是後台構想。請點選顧問確認那一列。第 5 日應確認的文件，到第 6 日仍缺補件，顧問可以直接找到承辦人和原始問題。</li><li>顧問只能查看受委託的專案。若甲乙兩案共用同一位顧問，撤銷乙案授權後，清單與舊連結都不能再讀取乙案的問答或附件。</li><li>試辦前記下每週追件工時、首次回覆時間及未解件數，之後才有依據評估後台是否有效。</li></ul><small>依據　N-Ticket 產品規劃與開發優先順序　顧問會談紀錄</small></aside></section>
+</div><aside><h4>講者提示</h4><ul><li>開啟顧問後台，點「落後」找到甲公司。先回覆王小安的提問，再切到「文件」，退回草稿 01，模擬承辦人補正重送。確認草稿 02 後，切到「歷程」查看兩版內容。</li><li>顧問確認後，企業仍須簽核發布。切到「全部」比較其他客戶。若在第 4 頁已建立文件清單，也可選「精靈專案」試做跨頁協作。</li><li>顧問只能查看受委託的專案。若甲乙兩案共用同一位顧問，撤銷乙案授權後，清單與舊連結都不能再讀取乙案的問答或附件。</li><li>試辦前記下每週追件工時、首次回覆時間及未解件數，之後才有依據評估後台是否有效。</li></ul><small>依據　N-Ticket 產品規劃與開發優先順序　顧問會談紀錄</small></aside></section>
 
 <section id="security" class="slide " data-title="巡檢缺件與補交" data-name="ISO 27001　資訊安全"><div class="sheet">
 <h2>22 張工單都結案，巡檢紀錄齊了嗎？</h2>
@@ -607,6 +801,25 @@ body:has(#wizard[open]){overflow:hidden}
 </div>
 </div>
 </dialog>
+<dialog id="desk" aria-labelledby="deskTitle">
+<div class="cdFrame">
+  <div class="cdTop">
+    <strong>N-Ticket</strong><b id="deskTitle">顧問後台</b>
+    <span>互動示範　僅限虛構資料，回覆與確認不會對外傳送</span>
+    <button data-cd="reset" title="重設三家範例客戶"><svg aria-hidden="true" class="icon"><use href="#i-reset"/></svg> 重設</button>
+    <button data-cd="close" aria-label="關閉顧問後台，回到簡報"><svg aria-hidden="true" class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="cdWorkspace">
+    <div id="cdProjects"></div>
+    <div id="cdDetail"></div>
+  </div>
+  <div id="cdConfirm" hidden>
+    <div><h3>重設三家範例客戶？</h3><p>清除範例中的回覆和文件異動。保留第 4 頁的精靈專案、會議筆記與決議。</p>
+    <div class="cdActions"><button data-cd="cancel" class="wa">繼續操作</button><button data-cd="restart" class="wa mainact">重設範例</button></div></div>
+  </div>
+  <div class="sr" id="cdLive" aria-live="polite"></div>
+</div>
+</dialog>
 <div class="sr" role="status" id="live"></div>
 <script>'use strict'
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
@@ -614,7 +827,7 @@ const slides=all('.slide'),num=x=>String(x).padStart(2,'0'),last=slides.length-1
 const panel=$('#info'),zoom=$('#imageView'),contents=$('#contents'),title=$('#panelTitle')
 const memoDialog=$('#memoDialog')
 const icon=s=>'<svg class="icon" aria-hidden="true"><use href="#i-'+s+'"/></svg>'
-const fromHash=()=>Math.max(0,slides.findIndex(el=>el.id===(location.hash==='#wizard'?'draft':location.hash.slice(1))))
+const fromHash=()=>Math.max(0,slides.findIndex(el=>el.id===(location.hash==='#wizard'?'draft':location.hash==='#desk'?'consultant':location.hash.slice(1))))
 let current=0
 slides.forEach((el,k)=>{
   el.setAttribute('aria-label',num(k+1)+' '+el.dataset.title)
@@ -700,7 +913,7 @@ for (const modal of [panel,zoom,memoDialog])modal.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
   const k=e.key.toLowerCase()
-  if($('#wizard').open||zoom.open||memoDialog.open||e.target.closest('input,textarea,select,[contenteditable]'))return
+  if($('#desk').open||$('#wizard').open||zoom.open||memoDialog.open||e.target.closest('input,textarea,select,[contenteditable]'))return
   if(panel.open){
     if((k==='m'&&panel.dataset.kind==='menu')||(k==='n'&&panel.dataset.kind==='notes'))panel.close()
     else if(panel.dataset.kind==='notes'&&['arrowright','arrowleft'].includes(k)){
@@ -718,9 +931,9 @@ document.addEventListener('keydown',e=>{
   if(k==='f'&&!full.hidden)fullscreen()
 })
 let start
-document.addEventListener('touchstart',e=>{start=e.touches.length===1&&!$('#wizard').open&&!panel.open&&!zoom.open&&!memoDialog.open&&!e.target.closest('input,textarea,select,dialog')?e.touches[0]:null},{passive:true})
+document.addEventListener('touchstart',e=>{start=e.touches.length===1&&!$('#desk').open&&!$('#wizard').open&&!panel.open&&!zoom.open&&!memoDialog.open&&!e.target.closest('input,textarea,select,dialog')?e.touches[0]:null},{passive:true})
 document.addEventListener('touchend',e=>{
-  if($('#wizard').open||!start||e.touches.length||panel.open||zoom.open||memoDialog.open)return
+  if($('#desk').open||$('#wizard').open||!start||e.touches.length||panel.open||zoom.open||memoDialog.open)return
   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
   start=null
   if(Math.abs(dx)>58&&Math.abs(dx)>Math.abs(dy)*1.7)go(current+(dx<0?1:-1))
@@ -743,7 +956,7 @@ all('[data-phase]').forEach((b,i)=>b.onclick=()=>phase(i));phase(0)
 const gantt=[
  ['應備文件盤點',1,2,1,'超前 1 天','已完成盤點','執行幹事提前一天確認清單，並指定各份文件的負責人與期限。'],
  ['巡檢表起草',2,4,4,'如期完成','草稿 01 已送審','承辦人第 4 日送件。顧問能從這一版的提問看到承辦人對異常處置的疑問。'],
- ['顧問確認',5,5,6,'落後 1 天','待承辦人補件','第 5 日顧問退回草稿 01，要求補上異常處置欄。承辦人尚未重送，企業簽核也要等這一步。'],
+ ['顧問確認',5,5,6,'落後 1 天','待顧問回覆與確認','王小安已送出草稿 01，詢問溫度異常時該附哪些紀錄。原定第 5 日確認，今天已是第 6 日。'],
  ['企業簽核與發布',7,8,0,'尚未到期','預定第 7 日開始','請執行幹事先確認能否如期收到補件。草稿通過確認後，才交由企業授權人簽核發布。']
 ]
 function viewTask(i){
@@ -842,15 +1055,14 @@ all('.export').forEach(b=>b.onclick=exportMinutes)
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
 go(fromHash(),false)
 
-;(()=>{
-
- const w=$('#wizard'),body=$('#wizPage'),launch=$('#launchWizard')
- const steps=['建立專案','安排文件','編寫草稿','逐關確認','簽核與發布','首次派單']
- const cases={
+;const isoDemos={
  '27001':{name:'資訊安全管理',docs:['資訊資產清冊','機房管理程序書','機房日常巡檢表','每週備份核對表'],job:'機房巡檢',base:'檢查機房溫溼度與設備狀態，填寫巡檢時間及量測結果。',q:'溫度異常時，還需要附什麼紀錄？',answer:'建議加上異常處置欄，並附上處理後的量測紀錄。',revise:'請補上異常處置與複測紀錄。',extra:'如有異常，請記下處置方式，並附上複測結果。',frequency:'工作日'},
  '27017':{name:'雲端服務安全',docs:['雲端服務清冊','備份責任分工表','雲端備份核對單','供應商異常追蹤表'],job:'雲端備份核對',base:'企業窗口每週附上供應商備份報告及執行結果。',q:'供應商提供報告後，企業還要確認什麼？',answer:'企業管理者要對照清冊，確認備份範圍並留下核對結果。',revise:'請補上企業核對結果與缺件窗口。',extra:'企業管理者核對本週備份範圍。缺件時填寫追件窗口及補交期限。',frequency:'每週'},
  '27701':{name:'隱私資訊管理',docs:['個資處理活動清冊','資料保存管理程序','客服資料用途複查表','受託方檢視紀錄'],job:'客服資料用途複查',base:'核對客服聯絡欄位的使用目的與組織角色，僅記錄欄位類別。',q:'新增聯絡電話欄位，要補充哪些資料？',answer:'請確認電話使用目的、可存取人員與保存安排，不填寫真實電話。',revise:'請列出回電條件、存取角色與複查項目。',extra:'限客服專員於緊急案件回電。複查時確認結案後已依規定處理電話資料。',frequency:'每月'}
  }
+const intake=(()=>{
+ const w=$('#wizard'),body=$('#wizPage'),launch=$('#launchWizard'),cases=isoDemos
+ const steps=['建立專案','安排文件','編寫草稿','逐關確認','簽核與發布','首次派單']
  const team=['王小安','李佳蓉','周明哲','陳怡君'],advisors=['林顧問','高顧問'],staff='楊幹事',boss='黃主管'
  const stageNames=['範圍盤點','制度建立','執行紀錄','延伸作業']
  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -952,7 +1164,7 @@ go(fromHash(),false)
    show(head(`${esc(mainDoc().name)}　${rev()}`,`${who()} 負責，原定 ${pretty(mainDoc().due)} 完成。${back?'原版已保留，修訂後請重新送審。':'可以先向顧問發問，也可以直接完成送審。'}`)+
     (back?`<div class="wreturn"><div><b>${esc(s.reject.by)} 退回${' '+s.reject.version}</b><p>${esc(s.reject.reason)}</p></div>${btn('fix','套用補正範例')}</div>`:'')+
     field('wDraft','草稿內容',`<textarea id="wDraft" rows="3" maxlength="900" spellcheck="false">${esc(s.text)}</textarea>`)+
-    (issue?`<div class="wanswer"><div class="wbetween"><b>${s.advisor} 的模擬回覆</b>${issue.solved?tag('已解決'):btn('solved','標記已解決')}</div><p>${activeCase().answer}</p></div>`:
+    (issue?`<div class="wanswer"><div class="wbetween"><b>${issue.answer?s.advisor+' 的回覆':'待'+s.advisor+'回覆'}</b>${issue.answer?(issue.solved?tag('已解決'):btn('solved','標記已解決')):btn('quick','模擬快速回覆')+btn('desk','到顧問後台回覆')}</div><p>${esc(issue.answer||s.question)}</p></div>`:
      `<div class="wask">${field('wQuestion','向'+s.advisor+'發問（選填）',`<input id="wQuestion" maxlength="135" value="${esc(s.question)}" autocomplete="off">`)}${btn('ask','送出問題')}</div>`) +
     (back?'':'<p class="wsmall">每次送審都會保留這一版的內容、承辦人和送件時間。</p>'),
     (s.ver===1&&!s.issue?btn('back','上一步'):'')+primary('submitDraft',back?'完成補正並重送':'完成並送審'))
@@ -964,7 +1176,7 @@ go(fromHash(),false)
      `<div class="wtrack">${path}</div><div class="wreview">${esc(s.text)}</div>`+
      field('wReason','退回原因（退回時必填）',`<input id="wReason" value="${esc(s.comment)}" maxlength="100">`)+
      `<p class="wsmall">退回時保留原版與意見。補正重送後，從${chain()[0]}這一關重新確認。</p>`,
-     btn('reject','退回補正','reject')+primary('pass',role+'確認 '+icon('check')))
+     (role===s.advisor?btn('desk','切到顧問後台'):'')+btn('reject','退回補正','reject')+primary('pass',role+'確認 '+icon('check')))
  }
  function releasePage(){
    show(head(s.signed?'企業已簽核，等待正式發布':'草稿已確認，尚未正式發布',s.signed?'企業授權人發布後，管理者才能設定第一張工單。':'顧問已完成確認。現在請企業授權人覆核文件，模擬電子簽核。')+
@@ -1056,12 +1268,13 @@ go(fromHash(),false)
   },
   ask(){
     if(!s.question.trim())return fail('請先填寫問題。',$('#wQuestion'))
-    s.issue={solved:false}
+    s.issue={solved:false,answer:'',version:s.ver}
     log(who(),rev()+' 發問',s.question)
-    log(s.advisor,rev()+' 模擬回覆',activeCase().answer)
     display()
   },
-  solved(){s.issue.solved=true;log(who(),rev()+' 問題已解決');display()},
+  desk(){w.close();go(slides.indexOf($('#consultant')));openConsultant('linked')},
+  quick(){answerIssue(activeCase().answer);display()},
+  solved(){s.issue.solved=true;log(who(),'草稿 '+num(s.issue.version)+' 問題已解決');display()},
   submitDraft(){
     const t=s.text.trim(),el=$('#wDraft')
     if(!t)return fail('請先填寫草稿。',el)
@@ -1074,7 +1287,7 @@ go(fromHash(),false)
     if(!s.comment.trim())return fail('請填入退回原因。',$('#wReason'))
     s.reject={by:chain()[s.gate],version:rev(),reason:s.comment.trim()}
     log(s.reject.by,'退回'+rev(),s.reject.reason)
-    s.ver++;s.issue=null;s.step=2;display()
+    s.ver++;if(s.issue?.solved)s.issue=null;s.step=2;display()
   },
   fix(){
     const last=s.submitted.at(-1),add=activeCase().extra
@@ -1083,8 +1296,8 @@ go(fromHash(),false)
     $('#wizMsg').textContent=''
     $('#wDraft').scrollTop=$('#wDraft').scrollHeight
   },
-  pass(){
-    log(chain()[s.gate],rev()+' 確認通過')
+  pass(note=''){
+    log(chain()[s.gate],rev()+' 確認通過',note)
     if(++s.gate===chain().length){
        log(staff,'已確認草稿',rev()+' 尚未發布');s.step=4
     }
@@ -1119,9 +1332,302 @@ go(fromHash(),false)
    if(location.hash==='#wizard')openWizard()
    else if(w.open)w.close()
  })
+ function answerIssue(text){
+   if(!s.issue||s.issue.answer)return
+   s.issue.answer=text
+   log(s.advisor,'草稿 '+num(s.issue.version)+' 回覆',text)
+ }
  init()
  if(location.hash==='#wizard')openWizard()
+ return {
+    state:()=>s.step>=2?s:null, answer:answerIssue, resolve:actions.solved,
+    decide(accept,note){
+      if(s.step!==3||chain()[s.gate]!==s.advisor)return
+      if(accept)actions.pass(note)
+      else {s.comment=note;actions.reject()}
+    },
+    open(){go(slides.indexOf($('#draft')));openWizard()}
+ }
 
+})()
+
+;const openConsultant=(()=>{
+ const desk=$('#desk'),board=$('#cdProjects'),detail=$('#cdDetail'),workspace=$('#cdWorkspace')
+ const mob=matchMedia('(max-width: 920px), (max-aspect-ratio: 5/4)')
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ const today=new Date(),day=86400000,now=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())
+ const offset=iso=>Math.round((Date.parse(iso)-now)/day)
+ const date=delta=>{const d=new Date(now+delta*day);return num(d.getUTCMonth()+1)+'/'+num(d.getUTCDate())}
+ const tick=()=>new Date().toLocaleTimeString('zh-TW',{hour12:false})
+ const typeNames=['全部','落後','待回覆','待確認']
+ const act=(id,text,cl='')=>`<button type="button" class="wa ${cl}" data-cd="${id}">${text}</button>`
+ const main=(id,text)=>act(id,text,'mainact')
+ const tab=(id,text,on,dis=false)=>`<button data-cd="${id}" aria-pressed="${on}" ${dis?'disabled':''}>${text}</button>`
+ const v=n=>'草稿 '+num(n)
+ const stamp=(p,role,action,description='')=>p.log.push({time:tick(),role,action,description})
+ let demos,selected,filter,pane,mode,link,linkForm,notice
+ function formDefaults(spec){return {draftReply:spec.answer,reason:spec.revise,opinion:'',edit:''}}
+ function seed(){
+   demos=[['甲公司','27001','王小安',-5,-1],['乙公司','27017','李佳蓉',-4,0],['丙公司','27701','周明哲',-3,2]].map(([name,code,owner,start,due],i)=>{
+      const spec=isoDemos[code],approved=i===2
+      const p={id:String(i),name,code,owner,start,due,doc:spec.docs[2],advisor:'林顧問',secretary:'楊幹事',
+          spec,ver:1,state:approved?'approved':'review',question:spec.q,qVer:1,
+          answer:approved?spec.answer:'',solved:approved,text:spec.base+(approved?'\n'+spec.extra:''),
+          log:[],form:formDefaults(spec),reject:'',submitDay:i===0?-2:-1}
+      const record=(time,role,action,description)=>p.log.push({time,role,action,description})
+      record(date(start),p.secretary,'盤點文件',p.doc+' 由'+owner+'負責。')
+      record(date(p.submitDay),owner,'草稿 01 發問',p.question)
+      if(approved){
+        record(date(-1),p.advisor,'回覆草稿 01',p.answer)
+        record(date(-1),p.owner,'問題已解決','')
+      }
+      record(date(p.submitDay),p.owner,'草稿 01 完成送審',p.text)
+      record(date(p.submitDay),p.secretary,'草稿 01 確認通過','交由'+p.advisor+'確認。')
+      if(approved)record(date(0),p.advisor,'草稿 01 確認通過','待企業簽核與發布。')
+      return p
+   })
+   selected='0';filter=0;pane='questions';mode='';notice=''
+ }
+ function linked(){
+    const s=intake.state()
+    if(!s)return null
+    const doc=s.docs[2],spec=isoDemos[s.code]
+    if(!link||s!==link.source||s.ver!==link.ver||s.issue!==link.issue||s.code!==link.code){
+      link={source:s,ver:s.ver,issue:s.issue,code:s.code};linkForm=formDefaults(spec)
+    }
+    const state=s.published?'released':s.step>=4?'approved':s.step===3?(s.two&&!s.gate?'staff':'review'):s.reject?'returned':'draft'
+    return {id:'linked',name:s.project,code:s.code,owner:doc.owner,advisor:s.advisor,secretary:s.two?'楊幹事':'承辦人',
+       doc:doc.name,spec,start:offset(s.day),due:offset(doc.due),ver:s.ver,state,submitted:s.submitted.length,
+       text:s.submitted.at(-1)||'',question:s.issue?s.question:'',qVer:s.issue?.version,answer:s.issue?.answer||'',
+       solved:!!s.issue?.solved,log:s.log,form:linkForm,reject:s.reject?.reason,signed:s.signed,source:s}
+ }
+ const list=()=>[...demos,linked()].filter(Boolean)
+ const pick=()=>list().find(p=>p.id===selected)
+ const reviewed=p=>['approved','released'].includes(p.state)
+ const waiting=p=>!!p.question&&!p.answer
+ const late=p=>p.due<0&&!reviewed(p)
+ const matches=(p,i)=>[true,late(p),waiting(p),p.state==='review'][i]
+ const stateName=p=>({draft:'承辦人起草中',staff:'待執行幹事確認',review:'待顧問確認',returned:'待承辦人補正',approved:p.signed?'待企業發布':'待企業簽核',released:'已發布 1.0'})[p.state]
+ function progress(p){
+   if(p.state==='released')return ['已發布','ok']
+   if(p.source&&Math.abs(p.due)>99)return [reviewed(p)?'已確認':p.due<0?'已逾期':'未到期',late(p)?'late':'ok']
+   if(p.due<0)return [reviewed(p)?'晚 '+(-p.due)+' 天完成':'落後 '+(-p.due)+' 天',reviewed(p)?'past':'late']
+   if(reviewed(p)&&p.due>0)return ['超前 '+p.due+' 天','ahead']
+   return [reviewed(p)?'如期完成':'如期','ok']
+ }
+ function select(p,tabName){
+    selected=p.id;pane=tabName||(waiting(p)?'questions':'doc');mode='';notice=''
+ }
+ function plot(p,limit){
+   const total=limit*2+1
+   const x=t=>100*Math.max(0,Math.min(total,t+limit))/total
+   const bar=(a,b,cls)=>`<i class="${cls}" style="left:${x(a)}%;width:${Math.max(0,x(b+1)-x(a))}%"></i>`
+   const [label,tone]=progress(p),start=Math.min(0,p.start)
+   const name=p.source?'精靈專案':p.name
+   return `<button class="cdRow cdGrid ${tone}" data-client="${p.id}" aria-pressed="${selected===p.id}" aria-label="${esc(p.name)}，ISO ${p.code}，原定 ${date(p.start)} 至 ${date(p.due)}，${label}，${stateName(p)}">
+     <span class="cdWho"><strong>${name}</strong><small>ISO ${p.code}</small></span>
+     <span class="cdPlot" aria-hidden="true">${bar(p.start,p.due,'cdPlan')}${bar(start,Math.min(0,p.due),'cdActual')}${p.due<0?bar(p.due+1,0,'cdActual cdOver'):''}</span>
+     <span class="cdState"><b>${label}</b><small>${stateName(p)}</small></span>${icon('right')}
+   </button>`
+ }
+ function milestones(p){
+    const done=reviewed(p),sent=p.source?!!p.submitted:true
+    const ms=p.source?[
+       ['文件清單','楊幹事',null,0,'已建立'],
+       ['首次送審',p.owner,p.due,sent?0:null,sent?'已送審':'起草中'],
+       [p.state==='returned'?'補正重送':'顧問確認',p.state==='returned'?p.owner:p.advisor,null,done?0:null,done?'已確認':p.state==='returned'?'待補正':p.state==='review'?'待確認':'未開始'],
+       ['企業發布','黃主管',null,p.state==='released'?0:null,p.state==='released'?'已發布':done?stateName(p):'待確認']
+    ]:[
+       ['盤點文件',p.secretary,p.start+1,p.start,'超前 1 天'],
+       ['首次送審',p.owner,p.due-1,p.submitDay,p.submitDay<p.due-1?'超前 '+(p.due-1-p.submitDay)+' 天':'如期'],
+       [p.state==='returned'?'補正重送':'顧問確認',p.state==='returned'?p.owner:p.advisor,p.due,done?0:null,done?progress(p)[0]:p.state==='returned'?'待補正':p.due<0?'落後 '+(-p.due)+' 天':'待確認'],
+       ['企業發布','黃主管',p.due+3,null,done?'待簽核':'未開始']
+    ]
+    return `<div class="cdMtitle"><strong>${p.source?'精靈專案':p.name}　里程碑</strong><span>${ms.filter(m=>m[3]!==null).length} / 4 已完成</span></div>
+      <table class="cdTable"><thead><tr><th>階段</th><th>負責人</th><th>原定</th><th>實際</th><th>狀態</th></tr></thead><tbody>${ms.map(([label,owner,plan,actual,status],i)=>`<tr class="${i===(done?3:['draft','staff'].includes(p.state)?1:2)&&p.state!=='released'?'cdCurrent':''}"><td>${label}</td><td>${owner}</td><td>${plan===null?'—':date(plan)}</td><td>${actual===null?'—':date(actual)}</td><td>${status}</td></tr>`).join('')}</tbody></table>`
+ }
+ function renderBoard(p,projects){
+   const range=6
+   const count=i=>projects.filter(a=>matches(a,i)).length
+   const labels=[-6,-4,-2,0,2,4,6].map(n=>`<span style="left:${(n+6.5)*100/13}%">${n?date(n):'今天'}</span>`).join('')
+   board.innerHTML=`<div class="cdTitle"><h3>導入甘特圖</h3><small>示範日　${date(0)}</small></div>
+      <div class="cdFilters" role="group" aria-label="篩選授權專案">${typeNames.map((t,i)=>tab('f'+i,t+' <b>'+count(i)+'</b>',filter===i,!count(i))).join('')}</div>
+      <div class="cdGrid cdAxis"><b>客戶</b><div>${labels}</div><b>確認進度</b><span></span></div>
+      <div class="cdChart">${projects.filter(a=>matches(a,filter)).map(a=>plot(a,range)).join('')}</div>
+      <div class="cdLegend"><span>原定工期</span><span>實際進度</span><span>逾期</span><small>從啟動到顧問確認</small></div>
+      ${milestones(p)}
+      ${p.source?'<div class="cdHint">精靈專案以文件期限為參考，僅顯示圖中日期區間。實際欄為本次示範操作日。</div>':''}`
+ }
+ const field=(k,label,value,rows=3,placeholder='')=>`<label class="cdField"><b>${label}</b><textarea rows="${rows}" data-field="${k}" maxlength="${k==='edit'?1200:400}" placeholder="${placeholder}">${esc(value)}</textarea></label>`
+ const box=(title,body,cls='')=>`<div class="cdBox ${cls}"><b>${esc(title)}</b><p>${esc(body)}</p></div>`
+ const info=content=>`<div class="cdInfo">${content}</div>`
+ const toDoc=()=>act('doc','查看文件 '+icon('right'))
+ function questions(p){
+   if(!p.question)return [info('這份文件目前沒有待處理的提問。可從精靈的「編寫草稿」步驟發問。'),toDoc()]
+   const q=box(p.owner+'　'+v(p.qVer)+' 提問',p.question)
+   if(!p.answer)return [q+field('draftReply',p.advisor+'的回覆',p.form.draftReply,3,'請輸入回覆')+
+      info('可直接使用範例。送出後，由提問人確認是否解決。'),toDoc()+main('reply','送出回覆 '+icon('next'))]
+   return [q+box(p.advisor+'　已回覆',p.answer,'cdAnswered')+info(p.solved?p.owner+' 已確認問題解決。':'等待'+p.owner+'確認是否解決。可切換為承辦人完成這一步。'),
+     (p.solved?'':act('solve','模擬承辦人確認解決'))+main('doc','查看文件 '+icon('next'))]
+ }
+ function documentView(p){
+   const draft=box(p.doc+'　'+v(p.ver),p.text)
+   if(p.state==='draft'||p.state==='staff')return [(p.state==='staff'?draft:'')+info(p.state==='staff'?'目前等候楊幹事初審，通過後才交由顧問確認。':'承辦人尚未送審。請回第 4 頁完成草稿。'),act('log','查看歷程')]
+   if(reviewed(p))return [draft+box(p.advisor+' 已確認'+v(p.ver),p.state==='released'?'企業已簽核發布正式版 1.0。':p.signed?'企業已簽核，等待發布正式版。':'文件仍是草稿。下一步由企業授權人簽核發布。','cdAnswered')+
+       (waiting(p)?info('仍有未回覆的提問。'):''),
+       (waiting(p)?act('questions','回覆問題'):'')+main('log','查看歷程 '+icon('next'))]
+   if(p.state==='returned'){
+      const reason=box(p.advisor+' 退回'+v(p.ver-1),p.reject,'cdReturn')
+      if(p.source)return [reason+info('等待'+p.owner+'補正。回到第 4 頁修訂，再重新送審。'),act('log','查看歷程')]
+      return [reason+field('edit',p.owner+' 補正預覽　'+v(p.ver),p.form.edit,3)+
+        info('此步模擬承辦人補正重送與執行幹事初審。原版保留在歷程。'),act('log','查看原版')+main('resend','模擬補正重送 '+icon('next'))]
+   }
+   if(mode==='reject')return [draft+field('reason','退回原因（必填）',p.form.reason,2)+info('退回給'+p.owner+'補正，保留本次草稿和意見。'),act('cancelReturn','取消')+act('return','確認退回','reject')]
+   return [draft+
+     (p.ver>1?`<div class="cdPrev">上次退回　${esc(p.reject)}</div>`:'')+
+     field('opinion','確認意見（選填）',p.form.opinion,1,'例如，已補上必要紀錄')+
+     info(waiting(p)?'仍有一則提問待回覆，可切到「問答」處理。':'本次只確認草稿，正式發布由企業執行。'),
+     act('reject','退回補正','reject')+main('approve','確認草稿 '+icon('check'))]
+ }
+ function trail(p){
+   return [`<ol class="cdLog">${[...p.log].reverse().map(e=>`<li><small>${esc(e.time)}　${esc(e.role)}</small><b>${esc(e.action)}</b>${e.description?'<p>'+esc(e.description)+'</p>':''}</li>`).join('')}</ol>`,act('doc','回到文件')+main('export','下載歷程')]
+ }
+ function renderDetail(p){
+   const [content,actions]=({questions,doc:documentView,log:trail})[pane](p)
+   const qState=!p.question?'無提問':!p.answer?'待回覆':p.solved?'已解決':'已回覆'
+   const meta=p.source?'第 4 頁　'+p.name:p.name+'　ISO '+p.code
+   detail.innerHTML=`<div class="cdSummary">
+       <div><b>${esc(meta)}</b><button class="cdGoUp" data-cd="up">${icon('prev')}甘特圖</button>${p.source?act('wizard','回到精靈'):''}</div>
+       <h3>${p.doc}</h3>
+       <p>${p.owner} 負責　·　${p.source?'文件期限':'確認期限'} ${date(p.due)}　·　${stateName(p)}</p>
+     </div>
+     <div class="cdTabs" role="group" aria-label="案件內容">
+       ${tab('questions','問答 <small>'+qState+'</small>',pane==='questions')}
+       ${tab('doc','文件 <small>'+v(p.ver)+'</small>',pane==='doc')}
+       ${tab('log','歷程',pane==='log')}
+     </div>
+     <div class="cdBody">${notice?'<div class="cdNotice">'+icon('check')+esc(notice)+'</div>':''}${content}</div>
+     <div class="cdFoot"><small class="cdOnlyPhone">示範資料僅留在本分頁，不會對外傳送。</small><div id="cdError" role="alert"></div><div class="cdActions">${actions}</div></div>`
+ }
+ function draw(jump=false){
+   const projects=list()
+   const p=projects.find(a=>a.id===selected)||projects[0]
+   if(!matches(p,filter))filter=0
+   if(selected!==p.id)select(p)
+   renderBoard(p,projects);renderDetail(p)
+   $('#cdLive').textContent=p.name+'　'+(notice||stateName(p))
+   if(mob.matches&&jump)workspace.scrollTop=detail.offsetTop
+ }
+ function changePane(key,msg=''){mode='';pane=key;notice=msg;draw(true)}
+ function fail(text,key){
+   $('#cdError').textContent=text
+   const el=detail.querySelector('[data-field="'+key+'"]')
+   if(el){el.focus();el.setAttribute('aria-invalid','true')}
+ }
+ function dump(p){
+   const lines=['N-Ticket　顧問後台示範紀錄',p.name+'　ISO '+p.code,p.doc,'僅供內部討論，未傳送至正式系統。','']
+   for(const e of p.log)lines.push([e.time,e.role,e.action,e.description].filter(Boolean).join('　'))
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob(['\ufeff',lines.join('\r\n')],{type:'text/plain;charset=utf-8'}))
+   a.download='N-Ticket-ISO'+p.code+'-顧問示範歷程.txt';desk.append(a);a.click();a.remove()
+   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ desk.addEventListener('input',e=>{
+    const k=e.target.dataset.field
+    if(!k)return
+    pick().form[k]=e.target.value
+    e.target.removeAttribute('aria-invalid');$('#cdError').textContent=''
+ })
+ function confirmReset(open){
+   $('#cdConfirm').hidden=!open
+   workspace.inert=open;$('.cdTop').inert=open
+   if(open)$('[data-cd="cancel"]').focus()
+   else $('[data-cd="reset"]').focus()
+ }
+ function reply(p){
+   const t=p.form.draftReply.trim()
+   if(!t)return fail('請輸入回覆內容。','draftReply')
+   if(p.source)intake.answer(t)
+   else {p.answer=t;stamp(p,p.advisor,'回覆'+v(p.qVer),t)}
+   changePane('questions','已回覆'+p.owner+'，保留原始提問。')
+ }
+ function solve(p){
+   if(p.source)intake.resolve()
+   else {p.solved=true;stamp(p,p.owner,'確認問題已解決',v(p.qVer))}
+   changePane('questions')
+ }
+ function decide(p,accept){
+   const note=(accept?p.form.opinion:p.form.reason).trim()
+   if(!accept&&!note)return fail('請填寫退回原因。','reason')
+   if(p.source)intake.decide(accept,note)
+   else if(accept){
+      p.state='approved';stamp(p,p.advisor,v(p.ver)+' 確認通過',note||'交由企業簽核發布。')
+   }else{
+      stamp(p,p.advisor,'退回'+v(p.ver),note)
+      p.state='returned';p.reject=note;p.ver++
+      p.form.edit=p.text+'\n'+(p.text.includes(p.spec.extra)?'補正說明　'+note:p.spec.extra)
+   }
+   changePane('doc',accept?'已確認，進度已更新。':'已退回給'+p.owner+'，等待補正。')
+ }
+ function resend(p){
+   const text=p.form.edit.trim()
+   if(!text||text===p.text)return fail('請補正內容後再送審。','edit')
+   p.text=text;p.state='review';p.form.opinion=''
+   stamp(p,p.owner,v(p.ver)+' 補正重送',text)
+   stamp(p,p.secretary,v(p.ver)+' 初審通過','送交'+p.advisor+'確認。')
+   changePane('doc',v(p.ver)+' 已重送，幹事初審通過。')
+ }
+ desk.addEventListener('click',e=>{
+   const b=e.target.closest('button')
+   if(!b||!desk.contains(b))return
+   const a=b.dataset.cd,id=b.dataset.client
+   if(id!==undefined){select(list().find(p=>p.id===id),filter===3?'doc':null);draw(true);return}
+   if(/^f[0-3]$/.test(a)){
+      filter=+a[1]
+      const candidates=list().filter(p=>matches(p,filter))
+      select(candidates.find(p=>p.id===selected)||candidates[0],filter===3?'doc':null)
+      draw();return
+   }
+   const p=pick()
+   if(['questions','doc','log'].includes(a))return changePane(a)
+   switch(a){
+     case 'close':desk.close();break
+     case 'up':workspace.scrollTop=0;board.querySelector('[data-client][aria-pressed=true]')?.focus({preventScroll:true});break
+     case 'reset':confirmReset(true);break
+     case 'cancel':confirmReset(false);break
+     case 'restart':confirmReset(false);seed();draw();workspace.scrollTop=board.scrollTop=0;break
+     case 'wizard':desk.close();intake.open();break
+     case 'reply':if(waiting(p))reply(p);break
+     case 'solve':if(p.answer&&!p.solved)solve(p);break
+     case 'reject':mode='reject';notice='';draw(true);break
+     case 'cancelReturn':changePane('doc');break
+     case 'return':case 'approve':if(p.state==='review')decide(p,a==='approve');break
+     case 'resend':if(!p.source&&p.state==='returned')resend(p);break
+     case 'export':dump(p);break
+   }
+ })
+ function anchor(key){try{history.replaceState(null,'',key)}catch{}}
+ function open(which){
+    if(desk.open)return
+    if((which==='linked'||selected==='linked')&&linked()){select(linked());filter=0}
+    desk.showModal();anchor('#desk')
+    draw(which==='linked')
+    if(which!=='linked')workspace.scrollTop=0
+    board.scrollTop=0
+ }
+ desk.addEventListener('cancel',e=>{if(!$('#cdConfirm').hidden){e.preventDefault();confirmReset(false)}})
+ desk.addEventListener('close',()=>{
+   if(!$('#cdConfirm').hidden)confirmReset(false)
+   if(location.hash==='#desk')anchor('#consultant')
+ })
+ $('#launchDesk').onclick=()=>open()
+ window.addEventListener('hashchange',()=>{
+   if(location.hash==='#desk')open()
+   else if(desk.open)desk.close()
+ })
+ seed()
+ if(location.hash==='#desk')open()
+ return open
 })()
 </script>
 </body></html>
