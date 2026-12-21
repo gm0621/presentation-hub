@@ -879,6 +879,111 @@ body:has(#backup[open]){overflow:hidden}
  #bkBoard:has(.bkReturn) .bkFootnote{padding-block:.52rem}
  #bkBoard:has(.bkReturn) .bkStatus{padding-top:.44rem}
 }
+
+body:has(#privacyDemo[open]){overflow:hidden}
+#privacyDemo{width:76rem;max-width:96vw;height:42.8rem;max-height:96dvh;background:white;--wteal:#006f65;--il:#d4e2e9;--im:#49697a;font-size:1.05rem;line-height:1.48;padding:0;overflow:hidden;border-radius:.92rem;outline:none}
+#privacyDemo .ipBody{grid-template-columns:52% 48%}
+#pvBoard,#pvPanel{min-width:0;min-height:0;display:flex;flex-direction:column}
+#pvBoard{overflow:auto;padding:1.32rem 1.64rem}
+#pvPanel{background:#f6fafc;border-left:1px solid var(--il);overflow-wrap:anywhere}
+.pvHeading,.pvInfo,.pvTools,.pvCheckHead{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.pvHeading h3{font-size:1.55rem}
+.pvState{font-size:.97rem;background:#dbf5ed;color:#006658;padding:.34rem .69rem;border-radius:.32rem}
+.pvState.pvAlert{color:#914013;background:#ffe9d4}
+.pvTools,.pvInfo,.pvMeta,.pvSummary{color:var(--im);font-size:.98rem}
+.pvMeta{margin-top:.35rem;overflow-wrap:anywhere}
+.pvCompare{font-size:1.08rem;margin:.94rem 0 .7rem;line-height:1.35}
+.pvCompare th,.pvCompare td{padding:.68rem .55rem;border-color:#dce6ec}
+.pvCompare th:first-child{width:22%}
+.pvCompare thead th{color:#466274;font-size:1rem;background:#edf3f6}
+.pvCompare thead th:last-child{background:#d4ede8;color:#00594e}
+.pvCompare tbody td:last-child{background:#f0f6f8;font-weight:600}
+.pvCompare tbody td.pvNew{background:#e4f6f0;color:#006458}
+.pvCompare tbody td.pvGap{color:#a34018;background:#fff1df}
+.pvInfo{min-height:2.35rem;flex-wrap:wrap}
+.pvInfo span{margin-left:auto}
+#pvBoard .wa,.pvCheckHead .wa{font-size:.96rem;min-height:2.22rem;padding:.32rem .68rem;gap:.37rem}
+.pvInfo .wa,.pvCheckHead .wa{color:#006b60;border-color:#91bbb5}
+.pvSummary{margin:.58rem 0 .86rem;line-height:1.56}
+.pvTools{border-top:1px solid var(--il);padding-top:.66rem;margin-top:auto;flex-wrap:wrap}
+.pvTools span{margin-right:auto}
+.pvTools b{color:#14354c}
+.pvJump{display:none}
+#pvPanel .ipIntro h3{font-size:1.68rem}
+#pvPanel .ipContent{padding:.93rem 1.7rem}
+#pvPanel .ipPairs>div{padding:.59rem 0;grid-template-columns:6.8rem minmax(0,1fr)}
+#pvPanel .ipHint{font-size:1rem}
+.pvWarning{background:#fff0dd;color:#873b12;border-left:.21rem solid #cb702f;padding:.72rem .87rem;white-space:pre-wrap}
+.pvEdit{margin-top:.92rem}
+.pvEdit .ipField:first-child{grid-column:1/-1}
+#pvPanel .ipField select,#pvPanel .ipField input:not([type=checkbox]){height:2.72rem;padding:.4rem .59rem}
+.pvCheckHead{margin:0 0 .24rem}
+.ipField+.pvCheckHead{margin-top:.71rem}
+.pvCheckHead b{font-size:1rem;color:#346172}
+.pvChecks{display:grid}
+.pvChecks label{display:flex;gap:.72rem;align-items:center;padding:.61rem .14rem;border-bottom:1px solid #d4e1ea;font-size:1.06rem;cursor:pointer}
+.pvChecks input{cursor:pointer;accent-color:#007268;width:1.28rem;height:1.28rem;flex-shrink:0;margin:0}
+.pvChecks label:has(input:checked){color:#006459;font-weight:600}
+.pvChecks label.pvFlagged{color:#983c16;background:#fff0de}
+#pvError:not(:empty){font-size:1rem;font-weight:600;color:#a83418;margin-bottom:.42rem}
+#pvPanel .ipLog p{white-space:pre-wrap}
+#pvPanel:has([data-pv="approve"]) .ipContent{padding-top:.6rem}
+#pvPanel:has([data-pv="approve"]) .ipHint:not(.ipNotice){margin-top:.45rem;font-size:.94rem}
+#pvPanel:has([data-pv="approve"]) .pvChecks label{padding-block:.51rem}
+@media screen and (max-width:920px),screen and (max-aspect-ratio:5/4){
+ html:has(#privacyDemo[open]){font-size:clamp(14px,3.85vw,18px)}
+ #privacyDemo{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+ #pvBoard{overflow:visible;padding:1.05rem 1.08rem}
+ #pvPanel{border:0;border-top:1px solid var(--il);min-height:calc(100dvh - 6.8rem)}
+ .pvHeading h3{font-size:1.3rem}
+ .pvState{font-size:.91rem;padding:.32rem .52rem}
+ .pvMeta,.pvTools,.pvSummary,.pvInfo{font-size:.92rem}
+ .pvCompare{font-size:.99rem}
+ .pvCompare th:first-child{width:23%}
+ .pvCompare th,.pvCompare td{font-size:.96rem;padding:.76rem .28rem;overflow-wrap:anywhere}
+ .pvCompare thead th{font-size:.94rem}
+ .pvInfo{gap:.38rem}
+ #pvBoard .wa{font-size:.86rem;min-height:2.08rem;padding:.35rem .49rem}
+ .pvInfo .icon{display:none}
+ .pvJump{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.8rem 0 .12rem;color:var(--wteal);font-weight:650}
+ #pvPanel .ipIntro h3{font-size:1.46rem}
+ #pvPanel .ipContent{padding:1rem 1.08rem}
+ #pvPanel .ipPairs>div{grid-template-columns:5.9rem 1fr}
+ #pvPanel .ipField input[type=date]{appearance:none;-webkit-appearance:none}
+ #pvPanel .ipField select{font-size:16px;padding:.36rem .34rem}
+ #pvPanel .ipFooter:before{content:"僅供內部示範，請勿輸入真實個資。"}
+}
+@media screen and (max-width:460px){
+ .pvEdit{grid-template-columns:1fr;gap:.7rem}
+ .pvCompare th,.pvCompare td{font-size:.93rem}
+}
+@media screen and (max-width:365px){
+ .pvHeading h3{font-size:1.13rem}
+ .pvState{font-size:.85rem}
+ .pvCompare th:first-child{width:24%}
+ .pvCompare th,.pvCompare td{font-size:.9rem}
+ .pvInfo{font-size:.81rem}
+ #pvBoard .wa{font-size:.83rem}
+ #pvPanel .ipFields{grid-template-columns:1fr}
+}
+@media print{#launchPrivacy,#privacyDemo{display:none!important}}
+#pvPanel h3[tabindex="-1"]:focus{outline:none}
+@media screen and (min-width:921px) and (min-aspect-ratio:1.251){
+ #pvBoard{padding-block:1.17rem}
+ #pvBoard:has([data-pv="swap"]) .pvCompare{margin:.72rem 0 .54rem}
+ #pvBoard:has([data-pv="swap"]) .pvCompare th,#pvBoard:has([data-pv="swap"]) .pvCompare td{padding-block:.59rem}
+ #pvBoard:has([data-pv="swap"]) .pvSummary{margin:.42rem 0 .51rem}
+ #pvBoard:has([data-pv="swap"]) .pvTools{padding-top:.51rem}
+}
+@media screen and (max-width:365px){
+ #pvPanel .ipIntro{padding-top:.69rem}
+ #pvPanel .ipIntro h3{font-size:1.35rem}
+ #pvPanel .ipContent{padding-block:.58rem}
+ #pvPanel .ipFooter{padding-block:.64rem}
+ #pvPanel .ipHint{font-size:.95rem}
+ #pvPanel .ipField textarea{font-size:16px;height:4.26rem;padding:.28rem .48rem}
+ #pvPanel .pvChecks label,#pvPanel:has([data-pv="approve"]) .pvChecks label{padding-block:.38rem}
+}
 </style>
 </head>
 <body class="dark cover">
@@ -985,7 +1090,7 @@ body:has(#backup[open]){overflow:hidden}
 </div><aside><h4>講者提示</h4><ul><li>點「開啟備份核對」，送出預填的供應商報告。企業清冊有三項，報告只列兩項。核對後，請窗口追補共用檔案區的備份紀錄。</li><li>可先模擬逾期催補，再切到供應商補交。企業重新核對後，由主管覆核結案。查看歷程可比較最初報告與補交版本。</li><li>範例假設供應商提供備份報告，企業自行核對。實際分工依服務與合約而定。請顧問提供一份去識別化的責任分工表，並確認追件窗口與期限。</li><li>取消第一項可示範缺報告。補齊兩項後才能送覆核，後續分工變更也要能查回當時各自的責任。</li><li>這是建議應用。N-Ticket 負責派單和留存佐證，備份作業由原有系統執行。</li></ul><small>依據　N-Ticket 產品規劃與開發優先順序　<a href="https://www.iso.org/standard/27017" target="_blank" rel="noopener noreferrer">ISO/IEC 27017:2026</a></small></aside></section>
 
 <section id="privacy" class="slide " data-title="個資用途變更與複查" data-name="ISO 27701　隱私管理"><div class="sheet">
-<h2>客服想新增電話欄位，哪些紀錄要更新？</h2>
+<div class="wizard-start"><h2>客服想新增電話欄位，哪些紀錄要更新？</h2><button class="solid" id="launchPrivacy" aria-haspopup="dialog">開啟隱私管理 <svg aria-hidden="true" class="icon"><use href="#i-next"/></svg></button></div>
 <p class="lead">業務窗口提出變更，隱私管理人員比對用途、處理角色與保存安排，再決定是否核准。</p>
 <div class="split privacy">
 <div class="diff">
@@ -993,12 +1098,12 @@ body:has(#backup[open]){overflow:hidden}
 <table><thead><tr><th>項目</th><th>原紀錄</th><th>變更提案</th></tr></thead><tbody>
 <tr><th>聯絡資料</th><td>電子郵件</td><td>新增電話</td></tr>
 <tr><th>使用目的</th><td>回信通知</td><td id="purpose">尚待說明</td></tr>
-<tr><th>處理角色</th><td>企業為控制者</td><td>角色不變</td></tr>
+<tr><th>處理角色</th><td>企業為控制者</td><td id="pvSlideRole">角色不變</td></tr>
 <tr><th>保存安排</th><td>依原規範</td><td id="keep">尚待確認</td></tr>
 </tbody></table></div>
 <div class="result" aria-live="polite"><span>隱私管理人員</span><h3 id="privacyTitle">退回補充說明</h3><p id="privacyText">請說明何時需要電話回覆、由誰使用，以及結案後如何處理。</p><button class="solid" id="privacyNext">模擬補正 <svg aria-hidden="true" class="icon"><use href="#i-next"/></svg></button></div>
 </div>
-</div><aside><h4>講者提示</h4><ul><li>這裡只用模擬資料。實際導入要區分個資控制者與處理者，確認是否委外、受託方、保存規則及附件可見範圍。</li><li>請顧問提供去識別化清冊。請研發確認變更前後的版本、核准人、時間與複查日能否一起追溯。</li><li>這是產品操作構想，實際保存安排由企業依其規範確認。三個場景都需要逐案確認，導入系統無法保證通過驗證。</li></ul><small>依據　N-Ticket 產品規劃與開發優先順序　<a href="https://www.iso.org/standard/27701" target="_blank" rel="noopener noreferrer">ISO/IEC 27701:2025</a></small></aside></section>
+</div><aside><h4>講者提示</h4><ul><li>點「開啟隱私管理」，送出新增聯絡電話的提案。退回後套用補正範例，再比較兩版的用途、權限與保存安排。核對三項後核准清冊變更。</li><li>設定下次複查，快轉到期。先示範已結案案件仍有電話欄位，追蹤改善並由隱私管理人員複核。下一期可改選全部符合。</li><li>這裡只用模擬資料。實際導入要區分個資控制者與處理者，確認是否委外、受託方、保存規則及附件可見範圍。</li><li>請顧問提供去識別化清冊。請研發確認變更前後的版本、核准人、時間與複查日能否一起追溯。</li><li>這是產品操作構想，實際保存安排由企業依其規範確認。三個場景都需要逐案確認，導入系統無法保證通過驗證。</li></ul><small>依據　N-Ticket 產品規劃與開發優先順序　<a href="https://www.iso.org/standard/27701" target="_blank" rel="noopener noreferrer">ISO/IEC 27701:2025</a></small></aside></section>
 <section id="priority" class="slide night" data-title="27017 或 27701 先做？" data-name="場景排序"><div class="sheet">
 <h2>下一個場景先做 27017，還是 27701？</h2>
 <p class="lead">兩個場景都已納入規劃。建議先做能沿用備份流程的 27017，並同步向顧問收集兩案的範例。</p>
@@ -1131,6 +1236,22 @@ body:has(#backup[open]){overflow:hidden}
   <div id="bkLive" class="sr" role="status"></div>
  </div>
 </dialog>
+<dialog id="privacyDemo" aria-labelledby="pvTitle">
+ <div class="ipShell">
+  <div class="ipTop">
+   <strong>N-Ticket</strong><b id="pvTitle">隱私管理</b>
+   <span>ISO 27701　互動示範，請勿輸入真實個資</span>
+   <div><button data-pv="history"><svg aria-hidden="true" class="icon"><use href="#i-notes"/></svg> 歷程</button><button data-pv="reset"><svg aria-hidden="true" class="icon"><use href="#i-reset"/></svg> 重設</button>
+   <button data-pv="close" aria-label="關閉隱私管理並回到簡報"><svg aria-hidden="true" class="icon"><use href="#i-close"/></svg></button></div>
+  </div>
+  <div class="ipStages"></div>
+  <div class="ipBody">
+    <div id="pvBoard"></div>
+    <div id="pvPanel"></div>
+  </div>
+  <div id="pvLive" class="sr" role="status"></div>
+ </div>
+</dialog>
 <div class="sr" role="status" id="live"></div>
 <script>'use strict'
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
@@ -1138,7 +1259,7 @@ const slides=all('.slide'),num=x=>String(x).padStart(2,'0'),last=slides.length-1
 const panel=$('#info'),zoom=$('#imageView'),contents=$('#contents'),title=$('#panelTitle')
 const memoDialog=$('#memoDialog')
 const icon=s=>'<svg class="icon" aria-hidden="true"><use href="#i-'+s+'"/></svg>'
-const fromHash=()=>Math.max(0,slides.findIndex(el=>el.id===(location.hash==='#wizard'?'draft':location.hash==='#desk'?'consultant':location.hash==='#inspection'?'security':location.hash==='#backup'?'cloud':location.hash.slice(1))))
+const fromHash=()=>Math.max(0,slides.findIndex(el=>el.id===(location.hash==='#wizard'?'draft':location.hash==='#desk'?'consultant':location.hash==='#inspection'?'security':location.hash==='#backup'?'cloud':location.hash==='#privacy-demo'?'privacy':location.hash.slice(1))))
 let current=0
 slides.forEach((el,k)=>{
   el.setAttribute('aria-label',num(k+1)+' '+el.dataset.title)
@@ -1224,7 +1345,7 @@ for (const modal of [panel,zoom,memoDialog])modal.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
   const k=e.key.toLowerCase()
-  if($('dialog[open]:is(#backup,#inspection,#desk,#wizard)')||zoom.open||memoDialog.open||e.target.closest('input,textarea,select,[contenteditable]'))return
+  if($('dialog[open]:is(#privacyDemo,#backup,#inspection,#desk,#wizard)')||zoom.open||memoDialog.open||e.target.closest('input,textarea,select,[contenteditable]'))return
   if(panel.open){
     if((k==='m'&&panel.dataset.kind==='menu')||(k==='n'&&panel.dataset.kind==='notes'))panel.close()
     else if(panel.dataset.kind==='notes'&&['arrowright','arrowleft'].includes(k)){
@@ -1242,9 +1363,9 @@ document.addEventListener('keydown',e=>{
   if(k==='f'&&!full.hidden)fullscreen()
 })
 let start
-document.addEventListener('touchstart',e=>{start=e.touches.length===1&&!$('dialog[open]:is(#backup,#inspection,#desk,#wizard)')&&!panel.open&&!zoom.open&&!memoDialog.open&&!e.target.closest('input,textarea,select,dialog')?e.touches[0]:null},{passive:true})
+document.addEventListener('touchstart',e=>{start=e.touches.length===1&&!$('dialog[open]:is(#privacyDemo,#backup,#inspection,#desk,#wizard)')&&!panel.open&&!zoom.open&&!memoDialog.open&&!e.target.closest('input,textarea,select,dialog')?e.touches[0]:null},{passive:true})
 document.addEventListener('touchend',e=>{
-  if($('dialog[open]:is(#backup,#inspection,#desk,#wizard)')||!start||e.touches.length||panel.open||zoom.open||memoDialog.open)return
+  if($('dialog[open]:is(#privacyDemo,#backup,#inspection,#desk,#wizard)')||!start||e.touches.length||panel.open||zoom.open||memoDialog.open)return
   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
   start=null
   if(Math.abs(dx)>58&&Math.abs(dx)>Math.abs(dy)*1.7)go(current+(dx<0?1:-1))
@@ -1307,14 +1428,16 @@ prov.onclick=()=>{setBool(prov,!truth(prov));setBool(cust,false);cloud()}
 cust.onclick=()=>{setBool(cust,!truth(cust));cloud()}
 $('#cloudReset').onclick=()=>{setBool(prov,true);setBool(cust,false);cloud()};cloud()
 let edit=0
-$('#privacyNext').onclick=()=>{
- edit=(edit+1)%3
+function showPrivacyExample(n){
+ edit=n
+ $('#pvSlideRole').textContent='角色不變'
  $('#purpose').textContent=edit?'緊急案件回電':'尚待說明'
  $('#keep').textContent=edit?'結案後移除電話':'尚待確認'
  $('#privacyTitle').textContent=['退回補充說明','補正後待確認','已核准，排入複查'][edit]
  $('#privacyText').textContent=['請說明何時需要電話回覆、由誰使用，以及結案後如何處理。','客服專員只在緊急案件回電。請確認新用途、可存取對象及保存方式。','保留核准人、時間和兩版差異。下次複查時，核對已結案案件是否仍保留電話。'][edit]
  $('#privacyNext').innerHTML=['模擬補正','模擬核准','還原範例'][edit]+icon(edit===2?'reset':'next')
 }
+$('#privacyNext').onclick=()=>showPrivacyExample((edit+1)%3)
 const topics=[
  ['首版範圍','是否先用機房巡檢表驗證導入流程？'],
  ['試辦對象','企業、顧問與試辦表單'],
@@ -1498,9 +1621,9 @@ const intake=(()=>{
  function ticketPage(){
    if(s.ticket){
      show(head('首張示範工單已建立',`${esc(s.project)}　ISO ${s.code}　已發布 1 / ${checkedNum()} 份文件`)+
-      `<div class="wrecord">${flat('示範工單','DEMO-001　'+activeCase().job)}${flat('派單時間',pretty(s.ticket)+'　09:00　'+s.rule)}${flat('承辦人',who()+'　'+(s.inspectionStatus||s.backupStatus||'待處理'))}${flat('文件版本',mainDoc().name+'　正式版 1.0')}</div>`+
+      `<div class="wrecord">${flat('示範工單','DEMO-001　'+activeCase().job)}${flat('派單時間',pretty(s.ticket)+'　09:00　'+s.rule)}${flat('承辦人',who()+'　'+(s.inspectionStatus||s.backupStatus||s.privacyStatus||'待處理'))}${flat('文件版本',mainDoc().name+'　正式版 1.0')}</div>`+
       hint('這張工單已連到正式版 1.0。可查看送審、退回與簽核歷程，或重設後示範其他場景。'),
-      btn('history','查看歷程')+(s.code==='27001'?btn('close','回到簡報')+primary('inspection','開啟巡檢管理 '+icon('next')):s.code==='27017'?btn('close','回到簡報')+primary('backup','開啟備份核對 '+icon('next')):btn('reset','重新示範')+primary('close','回到簡報')))
+      btn('history','查看歷程')+btn('close','回到簡報')+(s.code==='27001'?primary('inspection','開啟巡檢管理 '+icon('next')):s.code==='27017'?primary('backup','開啟備份核對 '+icon('next')):primary('privacy','開啟隱私管理 '+icon('next'))))
      return
    }
    show(head('預覽首張工單',`${mainDoc().name} 已發布為正式版 1.0。請確認派單規則與第一次執行時間。`)+
@@ -1583,6 +1706,7 @@ const intake=(()=>{
     log(who(),rev()+' 發問',s.question)
     display()
   },
+  privacy(){w.close();go(slides.indexOf($('#privacy')));openPrivacy(true)},
   backup(){w.close();go(slides.indexOf($('#cloud')));openBackup(true)},
   inspection(){w.close();go(slides.indexOf($('#security')));openInspection(true)},
   desk(){w.close();go(slides.indexOf($('#consultant')));openConsultant('linked')},
@@ -2661,6 +2785,347 @@ const intake=(()=>{
  })
  example=fresh()
  if(location.hash==='#backup')open()
+ return open
+})()
+
+;const openPrivacy=(()=>{
+ const dlg=$('#privacyDemo'),board=$('#pvBoard'),panel=$('#pvPanel'),shell=$('#privacyDemo .ipBody')
+ const mobile=matchMedia('(max-width:920px), (max-aspect-ratio:5/4)')
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ const controls={purpose:['尚待說明','緊急案件回電','安排到府維修','通知到店取件'],access:['尚待指定','當案客服專員','客服值班主管','指定維修窗口'],keep:['尚待確認','結案後移除','結案後 7 日移除','結案後 30 日移除'],role:['個資控制者','個資處理者'],partner:['未委外','雲端客服平台','委外客服中心']}
+ const baseline={data:'電子郵件',purpose:'回信通知',role:'個資控制者',partner:'未委外',access:'當案客服專員',keep:'依原保存規範'}
+ const labels={data:'聯絡資料',purpose:'使用目的',role:'處理角色',partner:'受託方',access:'可存取者',keep:'保存安排'}
+ const sample={purpose:'緊急案件回電',access:'當案客服專員',keep:'結案後移除'}
+ const required=['purpose','access','keep'],officer='林管理員'
+ const stages=['用途變更','退回補正','審核生效','定期複查']
+ const states={apply:'草擬變更',review:'待隱私審核',return:'待退回',correct:'待補正',schedule:'變更已核准',scheduled:'已排定複查',audit:'複查中',fix:'待改善',confirm:'待複核',done:'本期已完成'}
+ const cycle=['工作日','每週','每月','每季','每半年']
+ const chkLabels=['用途與適用情境','處理角色、受託方與存取權限','保存期限與移除方式']
+ const auditLabels=['用途符合核准範圍','僅授權人員可存取','已依核准期限移除電話']
+ const auditors=['陳專員','楊幹事','周管理員']
+ const ticket=()=>{const w=intake.state();return w?.code==='27701'&&w.ticket&&w.published?w:null}
+ const addDays=(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10)
+ const ymd=d=>d.replaceAll('-','/')
+ const at=(d,m)=>ymd(d)+' '+num(Math.floor(m/60))+':'+num(m%60)
+ const stamp=()=>at(s.today,s.minute)
+ const ver=n=>'提案 '+num(n)
+ const btn=(id,title,style='')=>`<button type="button" class="wa ${style}" data-pv="${id}">${title}</button>`
+ const main=(id,t)=>btn(id,t+' '+icon('next'),'mainact')
+ const hint=(txt,cl='')=>`<p class="ipHint ${cl}">${txt}</p>`
+ const label=(title,el)=>`<label class="ipField"><span>${title}</span>${el}</label>`
+ const select=(k,title,arr,value)=>label(title,`<select data-pvf="${k}">${arr.map(v=>`<option${value===v?' selected':''}>${esc(v)}</option>`).join('')}</select>`)
+ const area=(k,title)=>label(title,`<textarea rows="2" data-pvf="${k}" maxlength="220" placeholder="僅供示範，請勿輸入真實個資">${esc(s[k])}</textarea>`)
+ const pairs=rows=>`<dl class="ipPairs">${rows.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`
+ const describe=obj=>Object.keys(labels).map(k=>labels[k]+'　'+obj[k]).join('\n')
+ const gaps=()=>required.filter(k=>s.proposal[k]===controls[k][0])
+ const changeNo=()=>s.versions.length+Number(['apply','correct'].includes(s.phase))
+ const checkId=()=>s.id+'-R'+num(s.round)
+ const steps=()=>['apply'].includes(s.phase)?0:['correct','return'].includes(s.phase)||s.phase==='review'&&gaps().length?1:s.phase==='review'?2:3
+ let standalone,joined,s,overlay='',msg=''
+ function create(src){
+    const initial=src?.ticket||'2026-09-18'
+    return {src,id:src?'PC-DEMO':'PC-260918',company:src?.project||'丙公司',person:src?.docs[2].owner||'王小安',phase:'apply',
+     initial,today:initial,minute:540,versions:[],logs:[],reason:'',decision:'',oldView:false,approved:false,
+     proposal:{...baseline,data:'電子郵件＋電話',purpose:controls.purpose[0],access:controls.access[0],keep:controls.keep[0]},
+     checks:[false,false,false],frequency:src?.rule||'每月',auditor:src?.docs[2].owner||auditors[0],
+     due:'',round:0,defect:false,plan:'',result:'',auditText:'',completed:0}
+ }
+ function nextDate(base,rule,anchor=Number(base.slice(-2))){
+    if(rule==='每週')return addDays(base,7)
+    if(rule==='工作日'){
+       const weekday=new Date(base).getUTCDay()
+       return addDays(base,weekday===5?3:weekday===6?2:1)
+    }
+    const d=new Date(base),n={'每月':1,'每季':3,'每半年':6}[rule]
+    d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+n)
+    const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()
+    d.setUTCDate(Math.min(anchor,last))
+    return d.toISOString().slice(0,10)
+ }
+ function log(role,action,description){
+   const e={time:stamp(),role,action,description}
+   s.logs.push(e)
+   if(s.src)s.src.log.push({...e,action:'隱私示範　'+action})
+ }
+ function tick(){
+    s.minute+=5
+    if(s.minute>=1440){s.today=addDays(s.today,1);s.minute=540}
+ }
+ function sync(){
+   if(s.src){s.src.privacyStatus=states[s.phase];return}
+   if(s.phase==='apply'){showPrivacyExample(0);return}
+   showPrivacyExample(s.approved?2:gaps().length?0:1)
+   $('#purpose').textContent=s.proposal.purpose
+   $('#keep').textContent=s.proposal.keep
+   $('#pvSlideRole').textContent=s.proposal.role===baseline.role?'角色不變':s.proposal.role
+   $('#privacyTitle').textContent=states[s.phase]
+   $('#privacyText').textContent=s.approved?(s.due&&s.phase!=='schedule'?(s.phase==='done'?'本期複查已完成。下次複查日 ':'複查日 ')+ymd(s.due)+'，由'+s.auditor+'負責。':'清冊 2.0 已核准，請設定複查週期與負責人。'):(s.phase==='correct'?'請依退回原因補正，再重新送交隱私管理人員。':'核准前仍沿用清冊 1.0。請檢查使用目的、存取權限與保存安排。')
+ }
+ function goState(phase,text='',focus=true){
+    s.phase=phase;overlay='';msg=text;sync();draw(focus)
+ }
+ function submit(){
+    const corrected=s.phase==='correct'
+    if(corrected&&gaps().length)return fail('請補齊用途、存取權限和保存安排，或套用範例。',gaps()[0])
+    if(corrected&&JSON.stringify(s.versions.at(-1))===JSON.stringify(s.proposal))return fail('請先修改至少一項內容，再重新送審。')
+    s.versions.push({...s.proposal})
+    tick();log(s.person,ver(s.versions.length)+(corrected?' 補正重送':' 提出變更'),describe(s.proposal))
+    s.checks=[false,false,false];s.oldView=corrected;s.decision=''
+    s.reason=gaps().length?'請補充'+gaps().map(k=>labels[k]).join('、')+'，說明新增電話欄位的使用條件。':'請再確認聯絡電話的使用範圍與存取人員。'
+    goState('review',corrected?'已保留前版與退回意見，請比對補正內容。':'')
+ }
+ function reject(){
+    if(!s.reason.trim())return fail('請填寫退回原因。','reason')
+    tick();log(officer,'退回'+ver(s.versions.length),s.reason.trim())
+    s.oldView=true;s.returned=s.reason.trim()
+    goState('correct')
+ }
+ function approve(){
+    if(gaps().length||!s.checks.every(Boolean))return fail('請逐項核對後再核准。')
+    tick();s.approved=true;s.oldView=false
+    log(officer,'核准清冊 2.0 生效',ver(s.versions.length)+'　'+(s.decision.trim()||'三項審核通過。')+'\n'+describe(s.proposal))
+    s.due=nextDate(s.today,s.frequency)
+    goState('schedule','清冊 2.0 已生效，請安排後續複查。')
+ }
+ function schedule(){
+    const dateInput=panel.querySelector('[data-pvf="due"]')
+    if(!s.due||!dateInput.checkValidity()||s.due<=s.today)return fail('首次複查日須晚於核准日。','due')
+    if(s.frequency==='工作日'&&[0,6].includes(new Date(s.due).getUTCDay()))return fail('工作日示範請選週一至週五。','due')
+    s.anchor=Number(s.due.slice(-2));tick()
+    log(officer,'排定定期複查',s.frequency+'　自 '+ymd(s.due)+' 起，由'+s.auditor+'複查清冊 2.0。')
+    goState('scheduled','已排定，尚未派出本期複查單。')
+ }
+ function launch(){
+    s.round++;s.today=s.due;s.minute=540;s.defect=s.round===1
+    s.checks=[false,false,false];s.auditText='';s.plan='';s.result=''
+    log('系統','到期派出複查單 '+checkId(),s.auditor+'　依清冊 2.0 核對用途、存取及保存。')
+    goState('audit')
+ }
+ function audit(){
+    if(!s.checks.every(Boolean))return fail('請核對三項抽查結果。')
+    tick()
+    log(s.auditor,checkId()+' 完成抽查','已核對用途與權限。'+(s.defect?'3 件中有 1 件逾期未移除電話。':'抽查 3 件均符合核准安排。')+'　'+s.auditText.trim())
+    if(!s.defect)return complete()
+    s.plan='已移除逾期欄位，並檢查其餘結案案件的移除紀錄。'
+    log(s.auditor,'建立改善追蹤 '+checkId()+'-A','由'+s.person+'處理，期限 '+ymd(addDays(s.today,3))+'。')
+    goState('fix')
+ }
+ function correct(){
+    if(!s.plan.trim())return fail('請記錄處理方式與結果。','plan')
+    tick();log(s.person,checkId()+' 提交改善結果',s.plan.trim())
+    goState('confirm','待隱私管理人員複核，原始異常會保留。')
+ }
+ function complete(){
+    tick();s.completed++;s.previous=s.due
+    s.due=nextDate(s.previous,s.frequency,s.anchor)
+    log(s.defect?officer:s.auditor,checkId()+' 完成複查',s.defect?'複核確認逾期欄位已移除。':'未發現缺失。')
+    log('系統','排定下次複查',ymd(s.due)+'　'+s.auditor+'　清冊 2.0')
+    goState('done')
+ }
+ function overview(){
+   const k=changeNo(),prev=s.versions[k-2],before=s.oldView&&prev?prev:baseline
+   const head=s.approved?'清冊 2.0':ver(k)
+   const caption=s.oldView&&prev?ver(k-1):s.approved?'原清冊 1.0':'清冊 1.0'
+   const rows=Object.entries(labels).map(([f,name])=>{
+     const value=s.proposal[f],empty=gaps().includes(f)
+     return `<tr><th>${name}</th><td>${esc(before[f])}</td><td class="${empty?'pvGap':before[f]!==value?'pvNew':''}">${esc(value)}</td></tr>`
+   }).join('')
+   const under=s.approved?'核准用途適用於新增電話欄位，原有電子郵件回信維持不變。':'新用途核准前，企業仍依清冊 1.0 作業。'
+   board.innerHTML=`<div class="pvHeading"><h3>客服案件處理清冊</h3><b class="pvState ${s.phase==='correct'||s.phase==='fix'?'pvAlert':''}">${states[s.phase]}</b></div>
+   <div class="pvMeta">${esc(s.company)}　·　${s.id}　·　${s.src?'來自 '+s.src.code+' 工單 DEMO-001':'客服組'}</div>
+   <table class="pvCompare"><thead><tr><th>項目</th><th>${caption}</th><th>${head}</th></tr></thead><tbody>${rows}</tbody></table>
+   <div class="pvInfo">${prev?btn('compare',icon('file')+(s.oldView?'對照原清冊':'對照前一版')):''}<span>${s.approved?'已生效':gaps().length?gaps().length+' 項待補':'欄位已補齊'}　·　僅示範欄位類別</span></div>
+   <div class="pvSummary">${under}</div>
+   <div class="pvTools"><span>示範時間　<b>${stamp()}</b></span>
+    ${ticket()?btn('swap',s.src?'切到獨立範例':'接續第 4 頁工單'):''}${s.src?btn('wizard','回到精靈'):''}</div>
+   <button class="pvJump" data-pv="down">前往操作 ${icon('next')}</button>`
+ }
+ function show(role,title,body,actions){
+    panel.innerHTML=`<div class="ipIntro"><button class="ipUp" data-pv="up">${icon('prev')} 看清冊</button><b>${esc(role)}</b><h3 tabindex="-1">${title}</h3></div>
+     <div class="ipContent">${!overlay&&msg?hint(esc(msg),'ipNotice'):''}${body}</div>
+     <div class="ipFooter"><div id="pvError" role="alert"></div><div class="ipActions">${actions}</div></div>`
+ }
+ function editView(){
+   const fix=s.phase==='correct'
+   const top=fix?hint('退回原因　'+esc(s.returned),'pvWarning'):
+    hint('客服希望保留原本的電子郵件通知，另新增聯絡電話。可先送出待補資料的提案，示範退回流程。')
+   const list=['purpose','access','keep','role','partner']
+   const fields=list.map(f=>select(f,f==='purpose'?'電話使用目的':labels[f],controls[f],s.proposal[f])).join('')
+   show('業務窗口　'+s.person,fix?'補正用途變更申請':'申請新增聯絡電話',
+     top+`<div class="ipFields pvEdit">${fields}</div>`,
+     btn('fill',fix?'套用補正範例':'填入完整範例')+main('submit',fix?'補正並重送':'送出變更申請'))
+ }
+ function checkList(items){
+   const remaining=s.checks.filter(v=>!v).length
+   return `<div class="pvCheckHead"><b>核對進度　${3-remaining} / 3</b>${btn('all',remaining?'全選':'取消全選')}</div>
+    <div class="pvChecks">${items.map((item,i)=>`<label class="${s.phase==='audit'&&s.defect&&i===2?'pvFlagged':''}"><input type="checkbox" data-pvc="${i}" ${s.checks[i]?'checked':''}><span>${esc(item)}</span></label>`).join('')}</div>`
+ }
+ function reviewView(){
+   if(gaps().length||s.phase==='return'){
+     const missing=gaps()
+     return show('隱私管理人員　'+officer,'審核'+ver(s.versions.length),
+       hint(missing.length?'尚缺 '+missing.length+' 項說明，無法核准。請先退回承辦人補正。':'寫下需要修訂的地方，原提案和審核意見將會保留。','pvWarning')+
+       pairs([['申請人',s.person],['待確認項目',missing.length?missing.map(k=>labels[k]).join('、'):'審核意見']])+
+       area('reason','退回原因（必填）'),
+       (missing.length?'':btn('cancelReturn','取消'))+btn('reject','退回補正 '+icon('prev'),'reject'))
+   }
+   show('隱私管理人員　'+officer,'審核'+ver(s.versions.length),checkList(chkLabels)+area('decision','審核意見（選填）')+
+      (s.returned?hint('上次退回　'+esc(s.returned)):''),
+      btn('return','退回補正','reject')+main('approve','核准並更新清冊'))
+ }
+ function scheduleView(){
+    show('隱私管理人員　'+officer,'設定定期複查',
+      `<div class="ipFields">${select('frequency','複查週期',cycle,s.frequency)}
+      ${select('auditor','複查負責人',[...new Set([s.auditor,...auditors])],s.auditor)}</div>`+
+      label('首次複查日',`<input type="date" data-pvf="due" min="${addDays(s.today,1)}" max="${addDays(s.today,730)}" value="${esc(s.due)}">`)+
+      hint('到期時模擬派出「客服資料用途複查表」。核對用途、權限和保存安排，發現缺失可追蹤改善。')+
+      hint('本例的保存方式與週期可調整，實際作業由企業依規範決定。'),
+      main('schedule','啟用複查排程'))
+ }
+ function queueView(){
+    show('隱私管理人員　'+officer,'等待首次複查',pairs([['核准人',officer],['作業依據','客服案件處理清冊 2.0'],['負責人',s.auditor],['執行週期',s.frequency],['下次派單',ymd(s.due)+' 09:00']])+
+      hint('將示範時間快轉到複查日，就能查看系統自動建立的複查工單。'),
+      btn('history','歷程')+main('fast','快轉至複查日'))
+ }
+ const defectOption='發現 1 件逾期未移除',passOption='3 件皆符合'
+ function auditView(){
+    const items=[...auditLabels]
+    if(s.defect)items[2]='已確認 1 件超過核准期限仍保留電話'
+    show('複查人　'+s.auditor+'　·　'+checkId(),'核對 3 件已結案客服案件',
+      select('case','抽查情境',[defectOption,passOption],s.defect?defectOption:passOption)+
+      checkList(items)+area('auditText','抽查說明（選填）'),
+      main('audit',s.defect?'建立改善追蹤':'完成本期複查'))
+ }
+ function fixView(){
+    show('業務窗口　'+s.person,'處理逾期保留的電話欄位',
+      hint('抽查 3 件中有 1 件逾期。這裡只記錄缺失類型，不會存放或刪除任何真實聯絡資料。','pvWarning')+
+      pairs([['改善單',checkId()+'-A'],['核准安排',s.proposal.keep],['改善期限',ymd(addDays(s.today,3))]])+
+      area('plan','改善說明（必填）'),main('fix','送交改善結果'))
+ }
+ function confirmView(){
+    show('隱私管理人員　'+officer,'複核改善結果',
+      pairs([['改善單',checkId()+'-A'],['原始缺失','1 件逾期未移除電話'],['承辦人',s.person],['改善結果',s.plan.trim()]])+
+      hint('確認已依核准的保存安排處理後，即可完成本期複查。'),
+      btn('redo','退回改善','reject')+main('confirm','確認改善並結案'))
+ }
+ function doneView(){
+    show('本期複查　'+checkId(),'第 '+s.completed+' 期複查完成',
+      pairs([['本期日期',ymd(s.previous)],['複查人',s.auditor],['核對依據','客服案件處理清冊 2.0'],['抽查結果',s.defect?'1 件缺失，已改善並複核':'3 件皆符合'],['下次複查',ymd(s.due)+' 09:00']])+
+      hint('下一期沿用已核准的清冊。可從歷程回查提案、退回原因、核准人及各期的處理紀錄。'),
+      btn('export','下載紀錄')+main('fast','示範下一期'))
+ }
+ function historyView(){
+    show('清冊版本與處理時間','用途變更與複查歷程',
+      `<ol class="ipLog">${[...s.logs].reverse().map(e=>`<li><small>${e.time}　${esc(e.role)}</small><b>${esc(e.action)}</b><p>${esc(e.description)}</p></li>`).join('')}</ol>`,
+      btn('back','回到操作')+main('export','下載紀錄'))
+ }
+ function exportLog(){
+   const lines=['N-Ticket　ISO 27701 隱私管理示範','虛構資料，僅供內部操作練習。',s.company+'　'+s.id+'　客服案件處理清冊',states[s.phase],'','原清冊 1.0',describe(baseline),'','操作歷程']
+   for(const e of s.logs)lines.push([e.time,e.role,e.action,e.description].join('　'),'')
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob(['\ufeff',lines.join('\r\n')],{type:'text/plain;charset=utf-8'}))
+   a.download='N-Ticket-用途變更與複查-'+s.id+'.txt';dlg.append(a);a.click();a.remove()
+   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ function draw(focus=false){
+    const n=steps(),skip=s.versions.length===1&&!s.returned&&!gaps().length&&s.phase!=='return'
+    $('#privacyDemo .ipStages').innerHTML=stages.map((item,i)=>{
+       const finished=i<n||s.phase==='done'
+       const bypass=skip&&i===1
+       return `<span class="${bypass?'':finished?'ipDone':i===n?'ipNow':''}"><i>${bypass?'—':finished?icon('check'):num(i+1)}</i>${bypass?'無須補正':item}</span>`
+    }).join('')
+    overview()
+    if(overlay==='history')historyView()
+    else if(overlay==='reset')show('重設示範','重新開始這次變更申請？',hint('清除本案的提案、審核與複查紀錄。保留其他示範、第 4 頁的原始工單和會議筆記。'),btn('back','保留進度')+main('restart','重設本案'))
+    else ({apply:editView,review:reviewView,return:reviewView,correct:editView,schedule:scheduleView,scheduled:queueView,audit:auditView,fix:fixView,confirm:confirmView,done:doneView})[s.phase]()
+    $('#pvLive').textContent=panel.querySelector('h3').textContent+'　'+states[s.phase]
+    if(mobile.matches)shell.scrollTop=focus?panel.offsetTop:0
+ }
+ function fail(text,key){
+    $('#pvError').textContent=text
+    const el=panel.querySelector('[data-pvf="'+key+'"]')
+    if(el){el.setAttribute('aria-invalid','true');el.focus();el.scrollIntoView({block:'nearest'})}
+ }
+ function choose(src){
+    msg='';overlay=''
+    if(src){if(joined?.src!==src)joined=create(src);s=joined}
+    else s=standalone
+    if(!s.logs.length)log(s.person,'建立變更申請',s.src?'由客服資料用途複查工單 DEMO-001 提出變更。表單 1.0，清冊 1.0。':'既有客服清冊 1.0 只以電子郵件回覆，申請新增聯絡電話。')
+    sync();draw();board.scrollTop=0
+ }
+ function input(e){
+    const el=e.target,k=el.dataset.pvf
+    if(el.dataset.pvc!==undefined&&e.type==='change'){
+       const i=+el.dataset.pvc
+       s.checks[i]=el.checked
+       const previous=panel.querySelector('.ipContent').scrollTop
+       draw(true)
+       panel.querySelector('[data-pvc="'+i+'"]').focus({preventScroll:true})
+       panel.querySelector('.ipContent').scrollTop=previous
+       return
+    }
+    if(!k||el.tagName==='SELECT'&&e.type==='input')return
+    $('#pvError').textContent='';el.removeAttribute('aria-invalid')
+    if(k==='case'){s.defect=el.value===defectOption;s.checks=[false,false,false];s.auditText='';draw(true);return}
+    if(Object.hasOwn(controls,k)){s.proposal[k]=el.value;overview();return}
+    s[k]=el.value
+    if(k==='frequency'){
+       s.due=nextDate(s.today,s.frequency)
+       panel.querySelector('[data-pvf="due"]').value=s.due
+    }
+ }
+ dlg.addEventListener('change',input);dlg.addEventListener('input',input)
+ dlg.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-pv]')
+    if(!b||!dlg.contains(b))return
+    const action=b.dataset.pv
+    switch(action){
+      case 'close':dlg.close();break
+      case 'up':shell.scrollTop=0;break
+      case 'down':shell.scrollTop=panel.offsetTop;break
+      case 'history':case 'reset':overlay=overlay===action?'':action;draw(true);break
+      case 'back':overlay='';draw(true);break
+      case 'restart':{
+         const src=s.src
+         if(src){src.log=src.log.filter(e=>!e.action.startsWith('隱私示範　'));joined=null}
+         else standalone=create()
+         choose(src);break
+      }
+      case 'compare':s.oldView=!s.oldView;overview();break
+      case 'swap':choose(s.src?null:ticket());break
+      case 'wizard':dlg.close();intake.open();break
+      case 'export':exportLog();break
+      case 'fill':Object.assign(s.proposal,sample);draw(true);break
+      case 'submit':submit();break
+      case 'return':goState('return');break
+      case 'cancelReturn':goState('review');break
+      case 'reject':reject();break
+      case 'all':s.checks.fill(!s.checks.every(Boolean));draw(true);break
+      case 'approve':approve();break
+      case 'schedule':schedule();break
+      case 'fast':launch();break
+      case 'audit':audit();break
+      case 'fix':correct();break
+      case 'redo':tick();log(officer,'退回改善說明','請補充移除與查核紀錄。');goState('fix','退回原因　請補充移除與查核紀錄。');break
+      case 'confirm':complete();break
+    }
+ })
+ function anchor(hash){try{history.replaceState(null,'',hash)}catch{}}
+ function open(fromWizard=false){
+    if(dlg.open)return
+    dlg.showModal();anchor('#privacy-demo')
+    choose(fromWizard||s?.src?ticket():null)
+    panel.querySelector('h3').focus({preventScroll:true})
+ }
+ dlg.addEventListener('cancel',e=>{if(overlay){e.preventDefault();overlay='';draw(true)}})
+ dlg.addEventListener('close',()=>{if(location.hash==='#privacy-demo')anchor('#privacy')})
+ $('#launchPrivacy').onclick=()=>open()
+ window.addEventListener('hashchange',()=>{
+   if(location.hash==='#privacy-demo')open()
+   else if(dlg.open)dlg.close()
+ })
+ standalone=create()
+ if(location.hash==='#privacy-demo')open()
  return open
 })()
 </script>
