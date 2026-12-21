@@ -600,6 +600,180 @@ body:has(#desk[open]){overflow:hidden}
  html:has(#desk[open]){font-size:15px}
  #desk{font-size:1rem}
 }
+
+body:has(#inspection[open]){overflow:hidden}
+#inspection{width:76rem;max-width:96vw;height:42.8rem;max-height:96dvh;background:white;--wteal:#006f65;--il:#d4e2e9;--im:#49697a;font-size:1.05rem;line-height:1.48;padding:0;overflow:hidden;border-radius:.92rem;outline:none}
+.ipShell{height:100%;display:grid;grid-template-rows:3.72rem 3.55rem minmax(0,1fr)}
+.ipTop,.ipTop div,.ipTop button,.ipStages,.ipStages span,.ipHeading,.ipClock,.ipLegend,.ipDocument,.ipActions,.ipSource{display:flex;gap:.8rem;align-items:center}
+.ipTop{background:#09293d;color:white;padding:0 1.45rem;gap:1.1rem}
+.ipTop strong{font-size:1.64rem;letter-spacing:-.045em}
+.ipTop b{padding-left:1rem;border-left:1px solid #557385;font-size:1.22rem}
+.ipTop span{font-size:.92rem;color:#c3dbe6}
+.ipTop div{margin-left:auto}
+.ipTop button{font-size:1rem;padding:.38rem;gap:.4rem;border-radius:.35rem}
+.ipTop button:last-child{border-radius:50%;background:#22485c;font-size:1.13rem}
+.ipTop button:hover{background:#37697e}
+.ipStages{padding:0 2rem;background:#f0f6f8;border-bottom:1px solid var(--il);gap:1.45rem}
+.ipStages span{color:#526e7f;font-weight:600;gap:.6rem;white-space:nowrap;flex:1}
+.ipStages span:last-child{flex:none}
+.ipStages i{display:grid;place-items:center;width:1.98rem;height:1.98rem;border:1px solid #acbfcc;border-radius:50%;font-size:.88rem;font-style:normal}
+.ipStages span:not(:last-child):after{content:"";height:1px;flex:auto;margin-left:1rem;background:#c4d6e1}
+.ipStages .ipNow,.ipStages .ipDone{color:#006f65}
+.ipStages .ipNow i{background:#006f65;color:white;border-color:#006f65}
+.ipStages .ipDone i{background:#d7f3ea;border-color:transparent}
+.ipBody{display:grid;grid-template-columns:52% 48%;position:relative;min-height:0}
+#ipOverview,#ipPanel{min-width:0;min-height:0}
+#ipOverview{padding:1.28rem 1.75rem;overflow:auto;display:flex;flex-direction:column}
+.ipHeading,.ipClock,.ipSource{justify-content:space-between}
+.ipHeading span,.ipCaption,.ipClock,.ipSource{color:var(--im);font-size:.98rem}
+.ipHeading h3{font-size:1.56rem}
+.ipStats{display:grid;grid-template-columns:repeat(5,1fr);margin:1.05rem 0 .88rem;padding:.78rem 0;background:#f1f6f8;border-radius:.53rem;text-align:center}
+.ipStats>div+div{border-left:1px solid #cfdee6}
+.ipStats small{display:block;font-size:.96rem;color:var(--im)}
+.ipStats b{display:block;font-size:1.8rem;line-height:1.13;color:#12374d;margin-top:.21rem}
+.ipStats div:nth-child(4) b{color:#00756b}
+.ipStats .ipDanger b,.ipStats .ipDanger small{color:#a53917}
+#ipCalendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.37rem}
+#ipCalendar>span{color:#546f80;text-align:center;font-size:.96rem}
+.ipDay{min-height:2.48rem;font-size:1.14rem;border-radius:.37rem;font-weight:650;line-height:1.26;position:relative;border:1px solid transparent}
+.ipDay:disabled{opacity:1;cursor:default}
+.ipDay:hover:enabled{border-color:#16516b}
+.ipDay:hover:enabled:after,#ipCalendar:not(.ipPlan) .ipDay[aria-pressed=true]:after{content:"";position:absolute;inset:-.17rem;border:2px solid #143b50;border-radius:.48rem}
+.ip-planned{color:#205580;background:#e2eef9}
+.ip-pending{color:white;background:#225dbe}
+.ip-rest{color:#6e8190;background:#f0f3f5}
+.ip-ok{color:#00594f;background:#d4f1e9}
+.ip-missing,.ip-missed{color:white;background:#ae4024}
+.ip-pendingReview{color:white;background:#8c5b19}
+.ip-late{color:#6c4005;background:#ffda8d}
+.ipLegend{font-size:.95rem;color:#405f72;margin-top:.95rem;gap:.9rem;flex-wrap:wrap}
+.ipLegend i{display:inline-block;vertical-align:-.055rem;width:.94rem;height:.94rem;border-radius:.21rem;margin-right:.38rem}
+.ipCaption{margin:.76rem 0 .62rem}
+.ipClock{border-top:1px solid var(--il);min-height:2.8rem;padding-top:.64rem;margin-top:auto}
+.ipClock b{font-size:1rem;color:#17384c}
+.ipClock .wa,.ipHeading .wa,.ipSource .wa{padding:.32rem .7rem;font-size:.94rem;min-height:2.1rem;gap:.4rem;flex-shrink:0}
+.ipSource{overflow-wrap:anywhere;margin-top:.48rem}
+.ipLinked .ipDay{font-size:1rem;min-height:2.03rem}
+#ipOverview:has(.ipLinked) .ipStats{margin:.8rem 0 .56rem;padding:.58rem 0}
+#ipOverview:has(.ipLinked) .ipCaption{display:none}
+#ipOverview:has(.ipLinked) .ipLegend{margin:.64rem 0}
+#ipPanel{border-left:1px solid var(--il);background:#f6fafc;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.ipIntro{padding:1.26rem 1.7rem 0}
+.ipIntro b{color:var(--wteal);font-size:1.01rem}
+.ipIntro h3{font-size:1.74rem;margin-top:.34rem;letter-spacing:-.02em}
+.ipUp{display:none}
+.ipContent{padding:1rem 1.7rem;overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;scroll-padding:1rem}
+.ipDocument{background:#e0f2ee;color:#005f54;font-weight:600;font-size:1.11rem;padding:.87rem 1rem;border-radius:.46rem}
+.ipFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.78rem 1.05rem}
+.ipDocument+.ipFields{margin-top:1.05rem}
+.ipField{min-width:0;display:block}
+.ipField span{display:block;font-weight:600;margin-bottom:.33rem}
+.ipField select,.ipField input,.ipField textarea{font-size:1.06rem;display:block;background:#fff;padding:.53rem .62rem;width:100%;height:2.83rem}
+.ipField textarea{height:auto}
+.ipField [aria-invalid=true]{border-color:#bb3e1e}
+.ipContent>.ipField:not(:first-child),#ipAbnormal .ipField{margin-top:.78rem}
+.ipSub,.ipHint{font-size:1rem;color:var(--im);line-height:1.58}
+.ipSub{margin-bottom:.78rem}
+.ipHint:not(:first-child){margin-top:.83rem}
+.ipHint.ipNotice{color:#006a60;font-weight:650;margin-bottom:.54rem}
+.ipWarning{color:#913b18;background:#fff0dd;border-radius:.42rem;padding:.68rem .85rem}
+.ipPairs{margin-top:.55rem}
+.ipPairs:first-child{margin-top:0}
+.ipPairs>div{display:grid;grid-template-columns:6.25rem 1fr;gap:.72rem;padding:.63rem 0;border-bottom:1px solid #dbe7ec}
+.ipPairs dt{color:var(--im)}
+.ipPairs dd{font-weight:550;white-space:pre-wrap}
+.ipFooter{padding:.9rem 1.7rem;background:white;border-top:1px solid var(--il)}
+.ipActions{justify-content:flex-end;flex-wrap:wrap}
+.ipActions .wa{font-size:1.06rem}
+#ipError:not(:empty){margin-bottom:.52rem;color:#a4361a;font-weight:600}
+.ipLog{margin:0;padding:0;list-style:none}
+.ipLog li{border-bottom:1px solid var(--il);padding:.87rem 0}
+.ipLog li:first-child{padding-top:0}
+.ipLog small,.ipLog p{color:var(--im);font-size:.97rem}
+.ipLog b{display:block;margin:.25rem 0}
+#ipPanel:has([data-ip="submit"]) .ipContent{padding-top:.72rem}
+#ipPanel:has([data-ip="submit"]) .ipHint{font-size:.98rem}
+#ipPanel:has([data-ip="accept"],[data-ip="export"],[data-ip="finish"],[data-ip="supply"]) .ipPairs>div{padding:.41rem 0}
+#ipPanel:has([data-ip="accept"],[data-ip="export"],[data-ip="supply"]) .ipContent{padding-top:.72rem}
+@media print{#inspection,#launchInspection{display:none!important}}
+@media screen and (max-width:920px),screen and (max-aspect-ratio:5/4){
+ html:has(#inspection[open]){font-size:clamp(14px,3.85vw,18px)}
+ #inspection{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+ .ipShell{grid-template-rows:3.7rem 3.1rem minmax(0,1fr)}
+ .ipTop{padding:0 1rem;gap:.62rem}
+ .ipTop strong{font-size:1.35rem}
+ .ipTop b{font-size:1.06rem;padding-left:.62rem}
+ .ipTop span,.ipTop button:not(:last-child) .icon{display:none}
+ .ipTop div{gap:.29rem}
+ .ipTop button{font-size:.96rem;padding:.3rem}
+ .ipStages{padding:0 .96rem;justify-content:space-between;gap:0}
+ .ipStages span{gap:.25rem;flex:none;font-size:.91rem}
+ .ipStages span:not(:last-child):after{display:none}
+ .ipStages i{display:none}
+ .ipStages .ipNow{box-shadow:0 .17rem #00786c}
+ .ipBody{display:block;overflow:auto;overscroll-behavior:contain}
+ #ipOverview{overflow:visible;padding:1.05rem 1.08rem}
+ .ipHeading h3{font-size:1.35rem}
+ .ipStats small{font-size:.9rem}
+ .ipStats b{font-size:1.52rem}
+ .ipClock{gap:.46rem;flex-wrap:wrap}
+ .ipClock .wa,.ipSource .wa,.ipHeading .wa{font-size:.89rem;padding:.36rem .5rem}
+ .ipLegend{gap:.57rem;font-size:.9rem}
+ .ipDay{min-height:2.32rem}
+ .ipLinked .ipDay{font-size:.81rem}
+ #ipCalendar{gap:.34rem}
+ .ipCaption,.ipClock,.ipClock b{font-size:.91rem}
+ #ipPanel{border:0;border-top:1px solid var(--il);min-height:calc(100dvh - 6.8rem)}
+ .ipIntro,.ipContent,.ipFooter{padding:1rem 1.08rem}
+ .ipIntro{padding-bottom:0}
+ .ipIntro h3{font-size:1.48rem}
+ .ipIntro b{font-size:.95rem}
+ .ipUp{display:block;float:right;font-size:.95rem;color:var(--im)}
+ .ipContent{overflow:visible;flex:auto}
+ .ipContent:has(.ipLog){max-height:calc(100dvh - 22rem);overflow:auto}
+ .ipFields{gap:.78rem}
+ .ipField select,.ipField input,.ipField textarea{font-size:max(16px,1rem)}
+ .ipField input[type="time"]{appearance:none;-webkit-appearance:none}
+ .ipFooter{padding-bottom:calc(.94rem + env(safe-area-inset-bottom))}
+ .ipFooter:before{content:"互動示範，不會實際派單或上傳檔案。";display:block;font-size:.85rem;color:var(--im);margin-bottom:.5rem}
+ .ipActions{gap:.56rem}
+ .ipActions .wa{font-size:.99rem;padding:.5rem .75rem}
+ .ipActions .wa .icon{display:none}
+ .ipPairs>div{grid-template-columns:5.7rem 1fr;gap:.48rem}
+}
+@media screen and (max-width:365px){
+ .ipTop{gap:.4rem;padding:0 .7rem}
+ .ipTop strong{font-size:1.25rem}
+ .ipTop b{padding-left:.35rem}
+ .ipStages span{font-size:.86rem}
+ .ipStats small{font-size:.83rem}
+ .ipHeading h3{font-size:1.16rem}
+ .ipActions .wa{font-size:.94rem;padding:.48rem .6rem}
+ .ipClock .icon{display:none}
+ .ipLinked .ipDay{font-size:.77rem}
+}
+@media screen and (max-height:510px){.ipContent:has(.ipLog){max-height:none}}
+.ipJump{display:none}
+@media screen and (max-width:920px),screen and (max-aspect-ratio:5/4){
+ .ipJump{display:flex;align-items:center;justify-content:center;gap:.45rem;color:var(--wteal);font-weight:600;margin:.32rem auto .87rem;padding:.26rem 0}
+ .ipJump:hover{text-decoration:underline}
+}
+@media screen and (min-width:921px) and (min-aspect-ratio:1.251){
+ #ipPanel:has([data-ip="attach"]) .ipContent{padding-block:.72rem}
+ #ipPanel:has([data-ip="attach"]) .ipPairs>div{padding:.38rem 0}
+ #ipPanel:has([data-ip="attach"]) .ipField{margin-top:.5rem}
+ #ipPanel:has([data-ip="attach"]) .ipSub{margin-bottom:.44rem}
+ #ipPanel:has([data-ip="attach"]) .ipField textarea{height:4.02rem;padding:.3rem .6rem}
+ #ipPanel:has(#ipAbnormal:not([hidden])) .ipContent{padding-block:.52rem}
+ #ipPanel:has(#ipAbnormal:not([hidden])) .ipHint{display:none}
+ #ipPanel:has(#ipAbnormal:not([hidden])) .ipFields{row-gap:.4rem}
+ #ipPanel:has(#ipAbnormal:not([hidden])) .ipField{margin-top:0}
+ #ipPanel:has(#ipAbnormal:not([hidden])) .ipField input,#ipPanel:has(#ipAbnormal:not([hidden])) .ipField select{height:2.42rem;padding:.32rem .6rem}
+ #ipPanel:has(#ipAbnormal:not([hidden])) .ipField span{margin-bottom:.14rem}
+ #ipPanel:has(#ipAbnormal:not([hidden])) .ipSub{margin-bottom:.35rem}
+ #ipAbnormal:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:1.05rem;margin:.36rem 0}
+ #ipPanel:has(#ipAbnormal:not([hidden])) .ipFooter{padding-block:.55rem}
+}
 </style>
 </head>
 <body class="dark cover">
@@ -680,7 +854,7 @@ body:has(#desk[open]){overflow:hidden}
 </div><aside><h4>講者提示</h4><ul><li>開啟顧問後台，點「落後」找到甲公司。先回覆王小安的提問，再切到「文件」，退回草稿 01，模擬承辦人補正重送。確認草稿 02 後，切到「歷程」查看兩版內容。</li><li>顧問確認後，企業仍須簽核發布。切到「全部」比較其他客戶。若在第 4 頁已建立文件清單，也可選「精靈專案」試做跨頁協作。</li><li>顧問只能查看受委託的專案。若甲乙兩案共用同一位顧問，撤銷乙案授權後，清單與舊連結都不能再讀取乙案的問答或附件。</li><li>試辦前記下每週追件工時、首次回覆時間及未解件數，之後才有依據評估後台是否有效。</li></ul><small>依據　N-Ticket 產品規劃與開發優先順序　顧問會談紀錄</small></aside></section>
 
 <section id="security" class="slide " data-title="巡檢缺件與補交" data-name="ISO 27001　資訊安全"><div class="sheet">
-<h2>22 張工單都結案，巡檢紀錄齊了嗎？</h2>
+<div class="wizard-start"><h2>22 張工單都結案，巡檢紀錄齊了嗎？</h2><button class="solid" id="launchInspection" aria-haspopup="dialog">開啟巡檢管理 <svg aria-hidden="true" class="icon"><use href="#i-next"/></svg></button></div>
 <p class="lead">主管按工作日核對有效紀錄。即使工單已結案，缺少佐證的日期仍要列出。</p>
 <div class="split calendarLayout">
 <div class="month">
@@ -691,7 +865,7 @@ body:has(#desk[open]){overflow:hidden}
 <div class="total" aria-live="polite"><span>有佐證的工作日</span><div class="fraction"><strong id="done">21</strong> / 22</div><h3 id="missing">16 日缺一筆巡檢佐證</h3><p id="follow">請承辦人補交當日的巡檢紀錄，保留實際執行和上傳時間。</p>
 <button class="solid" id="repair">模擬補交 <svg aria-hidden="true" class="icon"><use href="#i-next"/></svg></button></div>
 </div>
-</div><aside><h4>講者提示</h4><ul><li>示例月曆有 22 個工作日。有效紀錄只有 21 筆，所以 16 日需要追件。點擊模擬補交後，觀察紀錄數與補交註記。</li><li>若當時根本沒巡檢，就要保留漏做的事實。補件不能把漏做改成準時完成。</li><li>每週備份也能沿用這個原則。維運人員核對既有備份系統結果，重試成功後仍保留前次失敗紀錄。</li></ul><small>依據　N-Ticket 產品規劃與開發優先順序　例行派單試辦紀錄　<a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener noreferrer">ISO/IEC 27001:2022</a></small></aside></section>
+</div><aside><h4>講者提示</h4><ul><li>開啟巡檢管理，先看工作日與派單時間，啟用排程並試著重跑，確認不會重複派單。填寫第一張巡檢表，接著快轉到月底。</li><li>22 張都結案，只有 21 筆有效紀錄。點 16 日、模擬催補、補交原始紀錄，再由主管核對。從歷程比較實際巡檢時間與補交時間。</li><li>若當時根本沒巡檢，就要保留漏做的事實。補件不能把漏做改成準時完成。</li><li>每週備份也能沿用這個原則。維運人員核對既有備份系統結果，重試成功後仍保留前次失敗紀錄。</li></ul><small>依據　N-Ticket 產品規劃與開發優先順序　例行派單試辦紀錄　<a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener noreferrer">ISO/IEC 27001:2022</a></small></aside></section>
 
 <section id="cloud" class="slide " data-title="雲端備份的責任分工" data-name="ISO 27017　雲端安全"><div class="sheet">
 <h2>收到供應商報告後，誰確認備份範圍？</h2>
@@ -820,6 +994,22 @@ body:has(#desk[open]){overflow:hidden}
   <div class="sr" id="cdLive" aria-live="polite"></div>
 </div>
 </dialog>
+<dialog id="inspection" aria-labelledby="ipTitle">
+  <div class="ipShell">
+    <div class="ipTop">
+      <strong>N-Ticket</strong><b id="ipTitle">巡檢管理</b>
+      <span>ISO 27001　示範資料，不會實際派單或上傳檔案</span>
+      <div><button data-ip="history"><svg aria-hidden="true" class="icon"><use href="#i-notes"/></svg> 歷程</button><button data-ip="reset"><svg aria-hidden="true" class="icon"><use href="#i-reset"/></svg> 重設</button>
+      <button data-ip="close" aria-label="關閉巡檢管理並回到簡報"><svg aria-hidden="true" class="icon"><use href="#i-close"/></svg></button></div>
+    </div>
+    <div class="ipStages"></div>
+    <div class="ipBody">
+      <div id="ipOverview"></div>
+      <div id="ipPanel"></div>
+    </div>
+    <div class="sr" id="ipStatus" role="status"></div>
+  </div>
+</dialog>
 <div class="sr" role="status" id="live"></div>
 <script>'use strict'
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
@@ -827,7 +1017,7 @@ const slides=all('.slide'),num=x=>String(x).padStart(2,'0'),last=slides.length-1
 const panel=$('#info'),zoom=$('#imageView'),contents=$('#contents'),title=$('#panelTitle')
 const memoDialog=$('#memoDialog')
 const icon=s=>'<svg class="icon" aria-hidden="true"><use href="#i-'+s+'"/></svg>'
-const fromHash=()=>Math.max(0,slides.findIndex(el=>el.id===(location.hash==='#wizard'?'draft':location.hash==='#desk'?'consultant':location.hash.slice(1))))
+const fromHash=()=>Math.max(0,slides.findIndex(el=>el.id===(location.hash==='#wizard'?'draft':location.hash==='#desk'?'consultant':location.hash==='#inspection'?'security':location.hash.slice(1))))
 let current=0
 slides.forEach((el,k)=>{
   el.setAttribute('aria-label',num(k+1)+' '+el.dataset.title)
@@ -913,7 +1103,7 @@ for (const modal of [panel,zoom,memoDialog])modal.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
   const k=e.key.toLowerCase()
-  if($('#desk').open||$('#wizard').open||zoom.open||memoDialog.open||e.target.closest('input,textarea,select,[contenteditable]'))return
+  if($('#inspection').open||$('#desk').open||$('#wizard').open||zoom.open||memoDialog.open||e.target.closest('input,textarea,select,[contenteditable]'))return
   if(panel.open){
     if((k==='m'&&panel.dataset.kind==='menu')||(k==='n'&&panel.dataset.kind==='notes'))panel.close()
     else if(panel.dataset.kind==='notes'&&['arrowright','arrowleft'].includes(k)){
@@ -931,9 +1121,9 @@ document.addEventListener('keydown',e=>{
   if(k==='f'&&!full.hidden)fullscreen()
 })
 let start
-document.addEventListener('touchstart',e=>{start=e.touches.length===1&&!$('#desk').open&&!$('#wizard').open&&!panel.open&&!zoom.open&&!memoDialog.open&&!e.target.closest('input,textarea,select,dialog')?e.touches[0]:null},{passive:true})
+document.addEventListener('touchstart',e=>{start=e.touches.length===1&&!$('#inspection').open&&!$('#desk').open&&!$('#wizard').open&&!panel.open&&!zoom.open&&!memoDialog.open&&!e.target.closest('input,textarea,select,dialog')?e.touches[0]:null},{passive:true})
 document.addEventListener('touchend',e=>{
-  if($('#desk').open||$('#wizard').open||!start||e.touches.length||panel.open||zoom.open||memoDialog.open)return
+  if($('#inspection').open||$('#desk').open||$('#wizard').open||!start||e.touches.length||panel.open||zoom.open||memoDialog.open)return
   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
   start=null
   if(Math.abs(dx)>58&&Math.abs(dx)>Math.abs(dy)*1.7)go(current+(dx<0?1:-1))
@@ -1187,9 +1377,9 @@ const intake=(()=>{
  function ticketPage(){
    if(s.ticket){
      show(head('首張示範工單已建立',`${esc(s.project)}　ISO ${s.code}　已發布 1 / ${checkedNum()} 份文件`)+
-      `<div class="wrecord">${flat('示範工單','DEMO-001　'+activeCase().job)}${flat('派單時間',pretty(s.ticket)+'　09:00　'+s.rule)}${flat('承辦人',who()+'　待處理')}${flat('文件版本',mainDoc().name+'　正式版 1.0')}</div>`+
+      `<div class="wrecord">${flat('示範工單','DEMO-001　'+activeCase().job)}${flat('派單時間',pretty(s.ticket)+'　09:00　'+s.rule)}${flat('承辦人',who()+'　'+(s.inspectionStatus||'待處理'))}${flat('文件版本',mainDoc().name+'　正式版 1.0')}</div>`+
       hint('這張工單已連到正式版 1.0。可查看送審、退回與簽核歷程，或重設後示範其他場景。'),
-      btn('history','查看歷程')+btn('reset','重新示範')+primary('close','回到簡報'))
+      btn('history','查看歷程')+(s.code==='27001'?btn('close','回到簡報')+primary('inspection','開啟巡檢管理 '+icon('next')):btn('reset','重新示範')+primary('close','回到簡報')))
      return
    }
    show(head('預覽首張工單',`${mainDoc().name} 已發布為正式版 1.0。請確認派單規則與第一次執行時間。`)+
@@ -1272,6 +1462,7 @@ const intake=(()=>{
     log(who(),rev()+' 發問',s.question)
     display()
   },
+  inspection(){w.close();go(slides.indexOf($('#security')));openInspection(true)},
   desk(){w.close();go(slides.indexOf($('#consultant')));openConsultant('linked')},
   quick(){answerIssue(activeCase().answer);display()},
   solved(){s.issue.solved=true;log(who(),'草稿 '+num(s.issue.version)+' 問題已解決');display()},
@@ -1627,6 +1818,373 @@ const intake=(()=>{
  })
  seed()
  if(location.hash==='#desk')open()
+ return open
+})()
+
+;const openInspection=(()=>{
+ const modal=$('#inspection'),overview=$('#ipOverview'),panel=$('#ipPanel'),shell=$('.ipBody')
+ const mobile=matchMedia('(max-width:920px), (max-aspect-ratio:5/4)')
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ const ds=iso=>iso.slice(5).replace('-','/'), full=iso=>iso.replaceAll('-','/')
+ const day=(key,n)=>new Date(Date.parse(key)+n*86400000).toISOString().slice(0,10)
+ const weekday=key=>(new Date(key).getUTCDay()+6)%7
+ const time=t=>num(Math.floor(t/60))+':'+num(t%60)
+ const asMin=s=>s?Number(s.slice(0,2))*60+Number(s.slice(3,5)):NaN
+ const mins=()=>asMin(r.start)
+ const current=()=>r.tickets.get(r.selected)
+ const dateTime=(iso,t)=>full(iso)+' '+time(t)
+ const status={pending:'待填報',ok:'有效',missing:'缺佐證',pendingReview:'待覆核',late:'已補交',missed:'漏做',rest:'免巡檢',planned:'預定派單'}
+ const good=t=>['ok','late'].includes(t?.state)
+ const short=key=>r.linked?ds(key):String(Number(key.slice(-2)))
+ const allTickets=()=>Array.from(r.tickets.values())
+ const gaps=()=>allTickets().filter(t=>['missing','pendingReview','missed'].includes(t.state))
+ const btn=(id,text,cl='')=>`<button type="button" data-ip="${id}" class="wa ${cl}">${text}</button>`
+ const main=(id,text)=>btn(id,text,'mainact')
+ const hint=(t,c='')=>`<p class="ipHint ${c}">${t}</p>`
+ const field=(key,title,element)=>`<label class="ipField"><span>${title}</span>${element}</label>`
+ const opts=(key,val,choices)=>`<select data-in="${key}">${choices.map(([v,title])=>`<option value="${esc(v)}"${v===val?' selected':''}>${esc(title)}</option>`).join('')}</select>`
+ const input=(key,val,type='text',props='')=>`<input autocomplete="off" data-in="${key}" type="${type}" value="${esc(val)}" ${props}>`
+ const note=(key,val)=>`<textarea rows="2" maxlength="260" data-in="${key}">${esc(val)}</textarea>`
+ const pairs=rows=>`<dl class="ipPairs">${rows.map(([label,val])=>`<div><dt>${label}</dt><dd>${esc(val)}</dd></div>`).join('')}</dl>`
+ const stages=['自動派單','巡檢填報','缺件追蹤','補交與覆核']
+ let r,solo,joined,overlay='',notice=''
+ const linked=()=>{const w=intake.state();return w?.code==='27001'&&w.ticket&&w.published?w:null}
+ function seed(src){
+   const base=src?.ticket||'2026-09-01',rule=src?.rule||'工作日'
+   const dates=Array.from({length:30},(_,i)=>day(base,i))
+   const work=dates.filter((d,i)=>rule==='工作日'?weekday(d)<5:rule==='每週'?i%7===0:i===0)
+   return {linked:src,rule,dates,work,start:'09:00',owner:src?.docs[2].owner||'王小安',
+      project:src?.project||'甲公司',tickets:new Map(),selected:work[0],phase:'setup',log:[],complete:false,
+      stamp:dateTime(base,475)}
+ }
+ function log(t,person,action,info=''){
+   const item={at:r.stamp,id:t?.id||'排程',person,action,info}
+   r.log.push(item)
+   if(r.linked&&t===r.tickets.get(r.work[0])&&t){
+     r.linked.inspectionStatus=status[t.state]
+     r.linked.log.push({time:item.at,role:person,action:'巡檢　'+action,description:info})
+   }
+ }
+ function advance(n=5){
+    const stamp=new Date(r.stamp.slice(0,10).replaceAll('/','-')+'T'+r.stamp.slice(-5)+':00Z')
+    stamp.setUTCMinutes(stamp.getUTCMinutes()+n)
+    r.stamp=full(stamp.toISOString().slice(0,10))+' '+stamp.toISOString().slice(11,16)
+ }
+ function ticket(key,i){
+   return {key,id:i===0&&r.linked?'DEMO-001':'INS-'+key.slice(2).replaceAll('-',''),state:'pending',
+      owner:r.owner,form:{at:time(mins()+15),temp:'23.5',humid:'50',condition:'normal',fix:'已調整空調，並通知值班主管。',retest:'複測 23.5 °C，設備運轉正常。',proof:'record'},
+      why:'已完成巡檢，當日漏附紀錄，現補交原始量測表。',asked:false,history:[]}
+ }
+ function runUntil(last){
+   let added=0
+   r.work.forEach((d,i)=>{
+      if(d>last||r.tickets.has(d))return
+      const t=ticket(d,i);r.tickets.set(d,t);added++
+      log(t,'系統','自動派單',d+' '+r.start+'　'+r.owner+'　正式版 1.0')
+   })
+   return added
+ }
+ function activate(){
+   if(!r.work.length)return error('請在月表選擇至少一個巡檢日。')
+   r.selected=r.work[0]
+   r.stamp=dateTime(r.selected,mins())
+   log(null,'楊幹事',r.linked?'接續精靈工單':'啟用排程',r.owner+'　'+r.rule+' '+r.start+'　預計 '+r.work.length+' 張')
+   runUntil(r.selected)
+   r.phase='form';notice=r.linked?'已帶入第 4 頁的首張工單。':'已到派單時間，系統自動建立 1 張工單。'
+   draw(true)
+ }
+ function record(t){
+   const f=t.form
+   return f.temp+' °C　'+f.humid+' %RH　'+(f.condition==='normal'?'設備正常':'設備異常，'+f.fix+'　'+f.retest)
+ }
+ const evidence=t=>t.form.proof==='photo'?'現場照片_'+t.key+'.jpg':'量測紀錄_'+t.key+'.pdf'
+ function closeTicket(t){
+   const empty=t.form.proof==='none'
+   t.state=empty?'missing':'ok';t.closed=r.stamp
+   if(!empty)t.uploaded=r.stamp
+   log(t,t.owner,'巡檢填報並結案',t.key+' '+t.form.at+'　'+record(t)+'　'+(empty?'缺少佐證':evidence(t)))
+ }
+ function validate(t){
+    const f=t.form,a=asMin(f.at)
+    if(!Number.isFinite(a)||a<mins()||a>mins()+55)return error('巡檢時間請填 '+r.start+' 至 '+time(mins()+55)+'，預留 5 分鐘送件。','at')
+    if(f.temp.trim()===''||!Number.isFinite(+f.temp)||+f.temp< -50||+f.temp>100)return error('請輸入有效溫度。','temp')
+    if(f.humid.trim()===''||!Number.isFinite(+f.humid)||+f.humid<0||+f.humid>100)return error('溼度請填 0 到 100。','humid')
+    if(f.condition==='abnormal'){
+       if(!f.fix.trim())return error('請記錄異常處置方式。','fix')
+       if(!f.retest.trim())return error('請填寫複測結果。','retest')
+    }
+    return true
+ }
+ function submit(t){
+    if(t.state!=='pending'||!validate(t))return
+    r.stamp=dateTime(t.key,asMin(t.form.at)+5)
+    closeTicket(t)
+    r.phase='first';notice=t.state==='ok'?'巡檢紀錄與佐證已一起送出。':'已結案但缺佐證，仍須補件。'
+    draw(true)
+ }
+ function finish(){
+   if(r.complete)return
+   const gap=r.tickets.get(r.work[0]).state==='missing'?null:r.work.find(d=>d>=r.dates[15]&&d!==r.work[0])||(r.work.length>1?r.work.at(-1):null)
+   for(const [i,key] of r.work.entries()){
+      if(r.tickets.has(key))continue
+      r.stamp=dateTime(key,mins());runUntil(key)
+      const t=r.tickets.get(key)
+      t.form.temp=(23+((i*3)%12)/10).toFixed(1);t.form.humid=String(48+i%6)
+      if(key===gap)t.form.proof='none'
+      r.stamp=dateTime(key,mins()+20);closeTicket(t)
+   }
+   r.complete=true;r.stamp=dateTime(r.dates.at(-1),17*60)
+   const missing=gaps()
+   log(null,'黃主管','核對巡檢紀錄','應巡 '+r.work.length+' 次，已結案 '+r.tickets.size+' 張，缺件 '+missing.length+' 筆。')
+   r.selected=missing[0]?.key||r.work[0];r.phase='check'
+   notice=missing.length?'工單已結案，但仍缺 '+missing.length+' 筆有效紀錄。':'本期工單均有有效紀錄。'
+   draw();shell.scrollTop=0
+ }
+ function overviewView(){
+   const setup=r.phase==='setup',all=allTickets(),valid=all.filter(good).length,closed=all.filter(t=>t.closed).length
+   const stats=[['應巡',r.work.length],['已派',all.length],['已結案',closed],['有效紀錄',valid],['待追蹤',gaps().length]]
+   const items=r.dates.map((d,i)=>{
+      const t=r.tickets.get(d),planned=r.work.includes(d)
+      const state=t?.state||(planned?'planned':'rest')
+      const label=full(d)+' '+status[state]+(setup?(planned?'，點選改為休假':'，點選改為上班'):'')
+      return `<button class="ipDay ip-${state}" data-day="${d}" aria-label="${label}" title="${label}" ${i===0?'style="grid-column:'+(weekday(d)+1)+'"':''} ${!setup&&!r.complete||!planned&&!setup?'disabled':''} aria-pressed="${setup?planned:d===r.selected}">${short(d)}</button>`
+   }).join('')
+   const legend=setup?['planned','rest']:[...new Set(['pending','ok','missing','pendingReview','late','missed'].filter(s=>all.some(t=>t.state===s)).concat(r.complete?[]:['planned'],['rest']))]
+   const src=linked()
+   overview.innerHTML=`<div class="ipHeading"><h3>${r.linked?'30 天巡檢表':'2026 年 9 月巡檢表'}</h3>
+       ${src?btn('switch',r.linked?'切到 9 月範例':'接續第 4 頁工單'):'<span>甲公司　機房 A</span>'}</div>
+     <div class="ipStats">${stats.map(([key,value])=>`<div class="${key==='待追蹤'&&value?'ipDanger':''}"><small>${key}</small><b>${value}</b></div>`).join('')}</div>
+     <div id="ipCalendar" class="${setup?'ipPlan':''} ${r.linked?'ipLinked':''}" aria-label="巡檢日曆">${Array.from('一二三四五六日').map(w=>'<span>'+w+'</span>').join('')}${items}</div>
+     <div class="ipLegend">${legend.map(s=>`<span><i class="ip-${s}"></i>${status[s]}</span>`).join('')}</div>
+     <div class="ipCaption">${setup?'點選日期可切換休假或補班，預計派單數會同步更新。':r.complete?'點選已派單日期，可查閱當天的紀錄、表單版本和佐證。':'灰色日期免巡檢。系統依日期及規則比對，避免重複派單。'}</div>
+     <button class="ipJump" data-ip="details">${r.phase==='setup'?'設定自動派單':r.complete&&gaps().length?'查看待追蹤紀錄':'查看工單'} ${icon('next')}</button>
+     <div class="ipClock"><span>示範時間　<b>${r.stamp}</b></span>${setup?'':btn('rerun',icon('reset')+' 重跑排程')}</div>
+     ${r.linked?'<div class="ipSource">'+esc(r.project)+'　'+r.rule+'巡檢　'+btn('wizard','回到精靈')+'</div>':''}`
+ }
+ function render(title,role,body,actions){
+    panel.innerHTML=`<div class="ipIntro"><button class="ipUp" data-ip="up">${icon('prev')} 月表</button><b>${role}</b><h3 tabindex="-1">${title}</h3></div>
+      <div class="ipContent">${notice?hint(esc(notice),'ipNotice'):''}${body}</div>
+      <div class="ipFooter"><div role="alert" id="ipError"></div><div class="ipActions">${actions}</div></div>`
+ }
+ const buttonText=(s)=>s+' '+icon('next')
+ function setupView(){
+   const choose=arr=>arr.map(v=>[v,v])
+   render('設定工作日自動派單','文件管理者　楊幹事',
+     `<div class="ipDocument">${icon('file')} 機房日常巡檢表　正式版 1.0</div>
+     <div class="ipFields">
+     ${field('owner','承辦人',opts('owner',r.owner,choose(['王小安','李佳蓉','周明哲','陳怡君'])))}
+     ${field('start','派單時間',opts('start',r.start,choose(['08:00','09:00','10:00','13:00'])))}
+     </div>
+     ${pairs([['執行規則','週一至週五，依月表調整'],['首次派單',r.work.length?ds(r.work[0])+'　'+r.start:'尚未選擇巡檢日'],['填報期限','派單當天 '+time(mins()+60)]])}${hint('先預覽 30 天排程。啟用後，示範時間會自動快轉到第一個巡檢日。')}`,
+     main('activate',buttonText('啟用排程並自動派單')))
+ }
+ function formView(t){
+   const f=t.form
+   render('填寫機房巡檢表',t.owner+'　待辦工單 '+t.id,
+     `<div class="ipSub">${ds(t.key)}　${r.start} 派單　·　${time(mins()+60)} 前送出　·　正式版 1.0</div>
+      <div class="ipFields">
+      ${field('at','實際巡檢時間',input('at',f.at,'time','min="'+r.start+'" max="'+time(mins()+55)+'"'))}
+      ${field('condition','設備狀態',opts('condition',f.condition,[['normal','運作正常'],['abnormal','發現異常']]))}
+      ${field('temp','溫度（°C）',input('temp',f.temp,'number','step="0.1"'))}
+      ${field('humid','相對溼度（%）',input('humid',f.humid,'number','min="0" max="100"'))}
+      </div>
+      <div id="ipAbnormal" ${f.condition==='abnormal'?'':'hidden'}>
+      ${field('fix','異常處置',input('fix',f.fix,'text','maxlength="180"'))}
+      ${field('retest','複測結果',input('retest',f.retest,'text','maxlength="180"'))}
+      </div>
+      ${field('proof','附加佐證（示範檔）',opts('proof',f.proof,[['record','原始量測紀錄.pdf'],['photo','巡檢現場照片.jpg'],['none','未附佐證，模擬缺件']]))}
+      ${hint('已預填範例，可直接送出。若選擇異常，需保留處置和複測紀錄。')}`,
+     main('submit',buttonText('送出填報並結案')))
+ }
+ function summary(t){
+    const missing=t.state==='missing',missed=t.state==='missed'
+    return pairs([['工單',t.id+'　已結案'],['表單版本','機房日常巡檢表 1.0'],['實際巡檢',missed?'未執行':ds(t.key)+' '+t.form.at+'　'+t.owner],
+      ...missed?[]:[['量測結果',record(t)]],
+      ['巡檢佐證',missed?'無紀錄':missing?'尚未檢附':evidence(t)],
+      ...t.uploaded?[['上傳時間',t.uploaded]]:[],
+      ...['late','pendingReview','missed'].includes(t.state)?[['說明',t.why]]:[]])
+ }
+ function firstView(t){
+    const gap=r.work.slice(1).find(d=>d>=r.dates[15])||r.work.slice(1).at(-1)
+    const text=t.state==='missing'?'主管將核對這張工單的缺件情形。':gap?'接著模擬其餘工作日的派單及填報，其中 '+ds(gap)+' 的工單結案時漏附佐證。':'本期僅一張工單，可改用 9 月範例示範缺件。'
+    render('首張工單已結案','承辦人　'+t.owner,summary(t)+hint(text),main('finish',buttonText(r.linked?'快轉到期末核對':'快轉到月底核對')))
+ }
+ function checkView(t){
+    const title=ds(t.key)+'　'+({ok:'紀錄齊全',late:'補交已確認',missing:'結案但缺少佐證',missed:'已記錄漏做',pendingReview:'待主管覆核'})[t.state]
+    const target=gaps().find(x=>x!==t)
+    const more=target?btn('gap','查看缺件'):''
+    let extra='',actions=''
+    if(t.state==='missing'){
+       extra=hint(t.asked?'已通知'+t.owner+'。請切換承辦人，補交當日的原始紀錄。':'請'+t.owner+'補交原始巡檢紀錄。若當天未執行，應保留漏做事實。','ipWarning')
+       actions=t.asked?main('supply',buttonText('承辦人補交')):btn('supply','直接補交')+main('remind',buttonText('模擬催補'))
+    }else if(t.state==='pendingReview'){
+       extra=hint('請核對日期、執行人與佐證。確認後才列入有效紀錄，並保留遲交註記。')
+       actions=btn('giveBack','退回補正','reject')+main('accept','確認補件 '+icon('check'))
+    }else{
+       extra=hint(t.state==='late'?'已列入有效紀錄。原始缺件、催補和遲交時間都保留在歷程。':t.state==='missed'?'保留漏做及原工單紀錄，不列入有效巡檢次數。':'此筆已納入有效紀錄，可點選其他工作日抽查。',t.state==='missed'?'ipWarning':'')
+       actions=more+btn('history','查看歷程')+main('export','下載紀錄')
+    }
+    render(title,'主管核對　黃主管',summary(t)+extra,actions)
+ }
+ function supplyView(t){
+   render('補交 '+ds(t.key)+' 的巡檢佐證','承辦人　'+t.owner,
+      `<div class="ipSub">${t.id}　·　機房日常巡檢表 1.0</div>
+      ${field('actual','當天是否有執行巡檢？',opts('actual',t.actual||'done',[['done','有，補交原始佐證'],['miss','沒有，登記漏做']]))}
+      ${t.actual==='miss'?hint('原工單的量測資料會標為無效，月表仍保留缺口。','ipWarning'):pairs([['原巡檢時間',full(t.key)+' '+t.form.at],['量測結果',record(t)]])+field('file','選擇示範佐證',opts('file',t.file||'record',[['record','原始量測紀錄.pdf'],['photo','當日現場照片.jpg'],['','尚未附檔']]))}
+      ${field('why',t.actual==='miss'?'漏做原因（必填）':'補交說明（必填）',note('why',t.why))}`,
+      btn('back','回到追蹤')+main('attach',t.actual==='miss'?'確認登記漏做':'送出補件 '+icon('next')))
+ }
+ function draw(jump=false){
+   const t=current(),idx=r.phase==='setup'?0:!r.complete?1:r.phase==='supply'||['late','missed','pendingReview'].includes(t?.state)?3:2
+   $('.ipStages').innerHTML=stages.map((item,i)=>`<span class="${i===idx?'ipNow':i<idx?'ipDone':''}"><i>${i<idx?icon('check'):num(i+1)}</i>${item}</span>`).join('')
+   overviewView()
+   if(overlay==='reset'){
+     render('重新開始巡檢示範？','重設示範',hint(r.linked?'回到第 4 頁首張工單剛派出時的狀態，清除這次巡檢填報與補交資料。其他精靈紀錄、9 月範例與會議筆記都會保留。':'清除 9 月示範的工單、填報與補交紀錄。第 4 頁的精靈專案、其他頁面和會議筆記都會保留。'),btn('back','取消')+main('restart','重新示範'))
+   }else if(overlay==='history'){
+     render('巡檢歷程','依示範時間排序',r.log.length?`<ol class="ipLog">${[...r.log].reverse().map(e=>`<li><small>${e.at}　${e.id}</small><b>${esc(e.person)}　${esc(e.action)}</b><p>${esc(e.info)}</p></li>`).join('')}</ol>`:hint('啟用排程後會保留派單、填報及補交紀錄。'),btn('back','回到操作')+(r.log.length?main('export','下載紀錄'):''))
+   }else ({setup:setupView,form:formView,first:firstView,check:checkView,supply:supplyView})[r.phase](t)
+   $('#ipStatus').textContent=notice||panel.querySelector('h3').textContent
+   if(jump&&mobile.matches)shell.scrollTop=panel.offsetTop
+ }
+ function error(text,key){
+   $('#ipError').textContent=text
+   const el=panel.querySelector('[data-in="'+key+'"]')
+   if(el){el.setAttribute('aria-invalid','true');el.focus();el.scrollIntoView({block:'nearest'})}
+   return false
+ }
+ function update(t,person,action,info,text){
+   advance();log(t,person,action,info)
+   notice=text;r.phase='check';draw(true)
+ }
+ function attach(t){
+    if(!t.why.trim())return error('請填寫原因。','why')
+    const missed=t.actual==='miss'
+    if(!missed&&t.file==='')return error('請選擇當天的佐證。','file')
+    if(missed){
+       t.state='missed';t.uploaded=''
+       update(t,r.owner,'登記當日漏做',t.why+'　原工單量測紀錄無效。','已保留漏做原因，未計入有效紀錄。')
+    }else{
+       t.form.proof=t.file||'record';t.state='pendingReview'
+       advance();t.uploaded=r.stamp
+       log(t,r.owner,'逾期補交，待主管覆核',evidence(t)+'　'+t.why+'　原巡檢 '+t.key+' '+t.form.at)
+       notice='補件已送出，等待主管確認。';r.phase='check';draw(true)
+    }
+ }
+ function exportLog(){
+   const lines=['N-Ticket　ISO 27001 巡檢示範','僅供內部操作練習，未傳送至正式系統。',r.project+'　機房日常巡檢表　正式版 1.0',
+      '期間　'+r.dates[0]+' 至 '+r.dates.at(-1),'排程　'+r.rule+'　'+r.start+'　承辦人 '+r.owner,
+      '應巡 '+r.work.length+' 次　已派 '+r.tickets.size+' 張　已結案 '+allTickets().filter(t=>t.closed).length+' 張　有效 '+allTickets().filter(good).length+' 筆　待追蹤 '+gaps().length+' 筆',
+      '','巡檢明細']
+   r.work.forEach(d=>{
+     const t=r.tickets.get(d)
+     if(!t)return lines.push(d+'　尚未派單')
+     lines.push([d,t.id,t.owner,status[t.state],t.closed?'結案 '+t.closed:'未結案',t.state==='missed'?'未執行':t.closed?'巡檢 '+t.form.at+'　'+record(t):'',t.uploaded?'上傳 '+t.uploaded+'　'+evidence(t):'無佐證'].filter(Boolean).join('　'))
+   })
+   lines.push('','操作歷程')
+   r.log.forEach(e=>lines.push([e.at,e.id,e.person,e.action,e.info].join('　')))
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob(['\ufeff',lines.join('\r\n')],{type:'text/plain;charset=utf-8'}))
+   a.download='N-Ticket-機房巡檢紀錄-'+r.dates[0]+'.txt';modal.append(a);a.click();a.remove()
+   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ function process(e){
+   const el=e.target,k=el.dataset.in,v=el.value
+   if(!k)return
+   $('#ipError').textContent='';el.removeAttribute('aria-invalid')
+   if(el.tagName==='SELECT'&&e.type==='input')return
+   const t=current()
+   if(k==='start'||k==='owner'){r[k]=v;draw();return}
+   if(r.phase==='form'){
+      t.form[k]=v
+      if(k==='condition'){$('#ipAbnormal').hidden=v!=='abnormal';if(!mobile.matches)panel.querySelector('.ipContent').scrollTop=0}
+   }else if(r.phase==='supply'){
+      if(k==='actual'&&v!==t.actual){
+        if(v==='miss'){t.prevReason=t.why;t.why=t.missedReason||'交班時遺漏巡檢，請主管追蹤改善。'}
+        else {t.missedReason=t.why;t.why=t.prevReason||''}
+        t.actual=v;draw(true);return
+      }
+      t[k]=v
+   }
+ }
+ modal.addEventListener('input',process);modal.addEventListener('change',process)
+ function choose(src){
+   overlay='';notice=''
+   if(src){
+      if(joined?.linked!==src){joined=seed(src);r=joined;activate();return}
+      r=joined
+   }else r=solo
+   draw()
+ }
+ function select(key){
+    overlay='';notice=''
+    if(r.phase==='setup'){
+       r.work=r.work.includes(key)?r.work.filter(d=>d!==key):[...r.work,key].sort()
+       draw()
+    }else if(r.complete&&r.tickets.has(key)){r.selected=key;r.phase='check';draw(true)}
+ }
+ function back(){
+   if(overlay)overlay=''
+   else if(r.phase==='supply')r.phase='check'
+   notice='';draw(true)
+ }
+ modal.addEventListener('click',e=>{
+   const b=e.target.closest('button')
+   if(!b||!modal.contains(b))return
+   const k=b.dataset.ip,t=current()
+   if(b.dataset.day)return select(b.dataset.day)
+   switch(k){
+     case 'close':modal.close();break
+     case 'up':shell.scrollTop=0;break
+     case 'details':if(r.complete&&gaps().length)select(gaps()[0].key);else shell.scrollTop=panel.offsetTop;break
+     case 'wizard':modal.close();intake.open();break
+     case 'switch':choose(r.linked?null:linked());shell.scrollTop=0;break
+     case 'history':overlay=overlay==='history'?'':'history';draw(true);break
+     case 'reset':overlay='reset';draw(true);break
+     case 'back':back();break
+     case 'restart':{
+       const src=r.linked
+       if(src){src.log=src.log.filter(e=>!e.action.startsWith('巡檢　'));joined=null}
+       else {solo=seed();if(late)$('#repair').click()}
+       choose(src);shell.scrollTop=0;overview.scrollTop=0;break
+     }
+     case 'activate':if(r.phase==='setup')activate();break
+     case 'rerun':{
+        const n=runUntil(r.complete?r.dates.at(-1):r.work[0])
+        notice='重跑排程，新增 '+n+' 張，略過 '+(r.tickets.size-n)+' 張既有工單。'
+        log(null,'系統','排程重跑',notice);overlay='';draw(true);break
+     }
+     case 'submit':submit(t);break
+     case 'finish':finish();break
+     case 'gap':select(gaps()[0].key);break
+     case 'remind':t.asked=true;update(t,'黃主管','模擬催補',t.owner+' 請補交 '+ds(t.key)+' 的原始量測紀錄。','已記錄催補時間與承辦人。');break
+     case 'supply':r.phase='supply';notice='';draw(true);break
+     case 'attach':if(t.state==='missing')attach(t);break
+     case 'giveBack':
+        t.state='missing';t.asked=true;t.uploaded='';t.form.proof='none'
+        update(t,'黃主管','退回補正','請重新核對日期並附上正確佐證。','已退回，請核對日期並重新補交。');break
+     case 'accept':if(t.state==='pendingReview'){
+       t.state='late';update(t,'黃主管','確認補件',evidence(t)+'　保留遲交紀錄。','已確認補件，有效紀錄 '+allTickets().filter(good).length+' / '+r.work.length+'。')
+       if(r===solo&&t.key==='2026-09-16'&&r.work.length===22&&r.work.every(d=>weekday(d)<5)&&!late)$('#repair').click()
+     }break
+     case 'export':exportLog();break
+   }
+ })
+ function anchor(hash){try{history.replaceState(null,'',hash)}catch{}}
+ function open(fromWizard=false){
+    if(modal.open)return
+    modal.showModal();anchor('#inspection')
+    choose(fromWizard||r?.linked?linked():null)
+    shell.scrollTop=0;overview.scrollTop=0
+ }
+ modal.addEventListener('cancel',e=>{if(overlay){e.preventDefault();back()}})
+ modal.addEventListener('close',()=>{if(location.hash==='#inspection')anchor('#security')})
+ $('#launchInspection').onclick=()=>open()
+ window.addEventListener('hashchange',()=>{
+    if(location.hash==='#inspection')open()
+    else if(modal.open)modal.close()
+ })
+ solo=seed()
+ if(location.hash==='#inspection')open()
  return open
 })()
 </script>
