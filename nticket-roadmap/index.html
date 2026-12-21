@@ -275,6 +275,137 @@ body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 @media screen and (max-width:375px) and (orientation:portrait){
   .route button{grid-template-columns:2.55rem 1fr 1.5rem}
 }
+
+.wizard-start{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.wizard-start h2{font-size:2.6rem}
+.wizard-start .solid{padding:.6rem 1.24rem;gap:.9rem;min-height:3.1rem}
+#draft .lead{margin-bottom:1.05rem}
+#wizard{width:74rem;max-width:96vw;max-height:96vh;max-height:96dvh;height:41.7rem;overflow:hidden;padding:0;border-radius:.92rem;background:#fafdff;--wblue:#112e44;--wteal:#006e65;color:#102e45;line-height:1.5}
+body:has(#wizard[open]){overflow:hidden}
+#wizard button{line-height:1.32}
+.wiz-shell{display:grid;grid-template-columns:16.7rem 1fr;height:100%}
+.wiz-left{background:#09293d;color:#fff;padding:2rem 1.55rem;display:flex;flex-direction:column;min-height:0}
+.wiz-brand{font-size:1.9rem;font-weight:750;letter-spacing:-.04em}
+#wizTitle{color:#b9d3de;font-size:1.12rem;letter-spacing:.02em}
+#wizSteps{list-style:none;margin:1.9rem -.4rem 0;padding:0;display:grid;gap:.38rem}
+#wizSteps li{display:flex;align-items:center;gap:.95rem;color:#c6d9e6;border-radius:.44rem;padding:.58rem .7rem;font-size:1.18rem}
+#wizSteps li>span{border:1px solid #547082;font-size:.91rem;font-weight:600;display:grid;place-items:center;border-radius:50%;width:2rem;height:2rem}
+#wizSteps .wpast span{color:#8cf2d7;border-color:#40837f}
+#wizSteps [aria-current]{background:#16465a;color:white;font-weight:600}
+#wizSteps [aria-current]>span{background:#80eed0;color:#042837;border-color:transparent}
+.wiz-disclosure{margin-top:auto;font-size:.97rem;line-height:1.72;color:#b4cdda}
+.wiz-main{display:grid;grid-template-rows:4.2rem 1fr auto;min-height:0;min-width:0;overflow:hidden}
+.wiz-tools,.wbetween,.wreturn,.wask,.wpair,#wizNav,.wiz-bottom,.wtrack{display:flex;align-items:center;gap:1.1rem}
+.wiz-tools,.wiz-bottom{padding:0 2.1rem}
+.wiz-tools{border-bottom:1px solid #dce6eb;font-size:1.03rem}
+.wiz-tools button{font-size:1rem;color:#35586b;display:flex;align-items:center;gap:.4rem;padding:.4rem}
+.wiz-tools button:hover{color:var(--wteal);background:#e1f6f1}
+.wiz-tools .wiz-close{background:#edf3f6;padding:.45rem;border-radius:50%}
+#wizStage{margin-right:auto;color:var(--wteal);font-weight:650}
+#wizPage{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:1.45rem 2.1rem 1.35rem;overflow-wrap:anywhere}
+#wizPage,#wHeading{outline:none}
+#wHeading{font-size:1.98rem;letter-spacing:-.025em;color:#082b3c}
+#wizPage h4{font-size:1.26rem;margin:1.2rem 0 .3rem}
+.wlead{color:#446374;font-size:1.14rem;line-height:1.55;margin:.48rem 0 1.24rem}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.45rem}
+.wf{display:flex;flex-direction:column;gap:.38rem;min-width:0}
+.wf>span{font-size:1.12rem;font-weight:600}
+#wizard input:not([type=checkbox]),#wizard select,#wizard textarea{font:inherit;font-size:1.13rem;padding:.52rem .75rem;line-height:1.5;border:1px solid #a9c1ce;border-radius:.4rem;color:#133145;background:white}
+#wizard input:not([type=checkbox]),#wizard select{height:3.02rem}
+#wizard input[type=checkbox]{accent-color:var(--wteal);margin:0 .73rem 0 0;height:1.27rem;width:1.27rem;cursor:pointer;flex-shrink:0}
+#wizard [aria-invalid=true]{border-color:#b33627!important}
+#wizard input:disabled,#wizard select:disabled{opacity:.54}
+.wroute,.whint,.wanswer,.wreturn{background:#e5f3f1;padding:.94rem 1.15rem;border-radius:.44rem;color:#13584f;line-height:1.55;font-size:1.12rem;margin-top:1.36rem}
+.wroute label,.wrow label{display:flex;align-items:center;cursor:pointer;font-weight:650;font-size:1.15rem}
+.wroute p,.wanswer p,.wreturn p{margin-top:.4rem;font-size:1.06rem}
+.wsmall{font-size:1.01rem;color:#496475;line-height:1.5;margin-top:.87rem}
+.wiz-bottom{min-height:4.9rem;border-top:1px solid #d2e1e7;background:white;padding-block:.66rem;justify-content:space-between}
+#wizMsg{font-size:1.02rem;color:#a2311c;font-weight:600}
+#wizNav{margin-left:auto;gap:.75rem;flex-shrink:0}
+.wa{background:white;border:1px solid #aec5cf;display:inline-flex;align-items:center;justify-content:center;gap:.61rem;color:#1f4557;font-size:1.08rem;font-weight:600;padding:.64rem 1.1rem;min-height:2.88rem;border-radius:.42rem;white-space:nowrap}
+.wa:hover{background:#e4f2f0;color:#005e54;border-color:#68a49b}
+.wa.mainact{background:var(--wteal);color:#fff;border-color:transparent}
+.wa.mainact:hover{background:#064d4a}
+.wa.reject{border-color:#cf8968;color:#9c3514;background:#fff9f5}
+.wrow{display:grid;grid-template-columns:1fr 10.5rem 13.5rem;gap:1.2rem;align-items:center;border-bottom:1px solid #cfdde6;padding:.54rem .45rem}
+.wrow.wh{color:#486375;font-size:1rem;padding-top:0}
+.wrow.wfeatured{background:#def3ee;color:#005e55}
+.wrow small{display:block;font-size:.92rem;color:#547080;font-weight:500}
+.wfeatured small{color:#006458}
+.wrow strong{font-size:1.14rem;font-weight:600}
+.wrow:has(input[type=checkbox]:not(:checked)) strong{color:#607c8b}
+.wask{align-items:flex-end;margin-top:1.25rem}
+.wask .wf{flex:1}
+.wask .wa{height:3rem}
+.wreturn{background:#fff1df;color:#883913;margin:0 0 1rem;justify-content:space-between}
+.wanswer{margin-top:1rem}
+.wbetween{justify-content:space-between}
+.wanswer .wa,.wreturn .wa{padding:.4rem .75rem;min-height:2.2rem;font-size:1.02rem}
+.wanswer p,.wreturn p,.wlog p,.wreview{white-space:pre-wrap}
+.wiz-tag{font-weight:650;font-size:1rem}
+.wtrack span{font-size:1.1rem;font-weight:600;color:#436271}
+.wtrack .wcurrent{color:var(--wteal);background:#dbf3ec;padding:.4rem .89rem;border-radius:.25rem}
+.wreview{margin:1rem 0;background:#eaf1f6;padding:1rem 1.15rem;font-size:1.18rem;color:#163747;border-left:.23rem solid #648da6;line-height:1.6}
+.wrecord{margin-top:1.15rem}
+.wpair,.wsummary>div{font-size:1.17rem;padding:.91rem .3rem;border-bottom:1px solid #d3e0e7;display:grid;grid-template-columns:10rem 1fr;gap:1rem;align-items:start}
+.wpair span,.wsummary span{color:#506a79}
+.wpair b{font-weight:600}
+.wpair:last-child b{color:var(--wteal)}
+.wsummary>div{font-size:1.07rem;grid-template-columns:1.1fr 1fr 4.25rem;padding:.6rem .28rem}
+.wsummary span:last-child{font-weight:650;color:var(--wteal)}
+.wlog{list-style:none;margin:.32rem 0;padding:0}
+.wlog li{display:grid;grid-template-columns:6.2rem 1fr;gap:.7rem;padding:.7rem .2rem;font-size:1.07rem;border-bottom:1px solid #d6e2e6}
+.wlog time{color:#566f7c;font-size:1rem}
+.wlog p{font-size:1.04rem;color:#35566a;margin-top:.23rem}
+@media screen and (max-aspect-ratio:5/4),screen and (max-width:740px) and (orientation:portrait){
+.wizard-start{flex-direction:column;align-items:flex-start;gap:.8rem}
+.wizard-start h2{font-size:clamp(1.72rem,7vw,2.25rem);text-wrap:balance}
+.wizard-start .solid{font-size:1.03rem;min-height:2.8rem}
+#wizard{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border-radius:0;margin:0;position:fixed;inset:0}
+.wiz-shell{display:flex;flex-direction:column}
+.wiz-left{flex:none;padding:calc(.85rem + env(safe-area-inset-top)) 1.15rem .93rem;display:grid;grid-template-columns:1fr auto;align-items:center}
+.wiz-brand{font-size:1.36rem}
+#wizTitle{font-size:1rem}
+.wiz-disclosure{display:none}
+#wizSteps{grid-column:1/-1;display:flex;margin:.6rem 0 0;gap:.4rem}
+#wizSteps li{display:block;height:.23rem;overflow:hidden;flex:1;padding:0;background:#466474;font-size:0}
+#wizSteps li span{display:none}
+#wizSteps li.wpast,#wizSteps [aria-current]{background:#80eed0}
+.wiz-main{grid-template-rows:3.8rem 1fr auto;flex:1;width:100%}
+.wiz-tools,.wiz-bottom{padding-inline:1.08rem;gap:.38rem}
+.wiz-tools,.wiz-tools button{font-size:.96rem}
+.wiz-tools button{padding:.3rem}
+#wizPage{padding:1.25rem 1.12rem}
+#wHeading{font-size:1.56rem;line-height:1.31}
+.wlead{font-size:1.04rem;margin:.52rem 0 1.14rem}
+.wgrid{grid-template-columns:minmax(0,1fr);gap:.86rem}
+.wf>span,.wroute label,.wrow label,.wrow strong{font-size:1.02rem}
+#wizard input:not([type=checkbox]),#wizard select,#wizard textarea{font-size:max(16px,1rem);padding:.45rem .54rem}
+#wizard input[type=date]{appearance:none;-webkit-appearance:none}
+.wroute,.whint,.wanswer,.wreturn{padding:.82rem;margin-top:1rem;font-size:1.02rem}
+.wroute p,.wanswer p,.wreturn p,.wsmall{font-size:.96rem}
+.wiz-bottom{flex-direction:column;align-items:flex-start;padding-bottom:calc(.75rem + env(safe-area-inset-bottom));min-height:0}
+#wizMsg:empty{display:none}
+#wizNav{margin:0;width:100%;justify-content:space-between;flex-wrap:wrap;gap:.55rem}
+#wizNav .wa:only-child{margin-left:auto}
+.wa{font-size:.98rem;padding:.54rem .78rem;min-height:2.8rem;gap:.4rem}
+.wrow{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:.55rem;padding:.8rem .42rem}
+.wrow.wh{display:none}
+.wrow label{grid-column:1/-1}
+.wask,.wbetween,.wreturn,.wtrack{gap:.6rem;flex-wrap:wrap}
+.wask .wf{flex-basis:100%}
+.wask .wa{margin-left:auto}
+.wpair,.wlog li{grid-template-columns:5.5rem minmax(0,1fr);gap:.6rem;font-size:1.04rem}
+.wsummary>div{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.99rem;justify-content:space-between}
+.wsummary b{width:100%}
+.wreview{font-size:1.1rem}
+}
+@media screen and (max-width:360px) and (orientation:portrait){
+.wiz-tools button:not(.wiz-close) .icon,.wa .icon{display:none}
+.wiz-tools{gap:.21rem}
+.wa{padding:.54rem .62rem;font-size:.94rem}
+}
+@media print{#launchWizard{display:none}}
 </style>
 </head>
 <body class="dark cover">
@@ -323,9 +454,9 @@ body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 <p class="qualify">正式環境是否已部署、是否已啟用排程，仍需分別確認。</p>
 </div><aside><h4>講者提示</h4><ul><li>先從畫面上方兩個入口講起。即使文件管理與派單各有入口，第一次導入的企業仍需要知道今天要準備什麼、可以請誰看。</li><li>建議新增的導入清單連回同一份正式文件。已有排程的作業沿用舊設定，避免重複開單。</li><li>這張圖來自 N-Ticket 本機測試。首版暫緩逐項日檢與週檢驗證，以及單張組織名冊更換簽署人。</li></ul><small>依據　例行派單試辦紀錄　顧問會談紀錄</small></aside></section>
 
-<section id="draft" class="slide " data-title="草稿退回與正式發布" data-name="P0　初次導入"><div class="sheet">
-<h2>顧問確認草稿後，由企業決定何時發布</h2>
-<p class="lead">以機房巡檢表為例，看看退回修改後，哪個版本可以用來派單。</p>
+<section id="draft" class="slide " data-title="初次導入引導精靈" data-name="P0　初次導入"><div class="sheet">
+<div class="wizard-start"><h2>初次導入，如何從草稿走到派單？</h2><button id="launchWizard" class="solid" aria-haspopup="dialog">啟動引導精靈 <svg aria-hidden="true" class="icon"><use href="#i-next"/></svg></button></div>
+<p class="lead">以機房巡檢表為例，顧問確認後仍是草稿。企業正式發布後，才可派出第一張工單。</p>
 <div class="split flow">
 <div class="steps" aria-label="選擇草稿階段">
 <button data-phase="0"><span>01</span>引導精靈列出應備文件 <svg aria-hidden="true" class="icon"><use href="#i-right"/></svg></button>
@@ -341,7 +472,7 @@ body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   <button class="link" id="advance"></button>
 </div>
 </div>
-</div><aside><h4>講者提示</h4><ul><li>先選「顧問退回」示範版本歷程。確認完成後，文件仍是草稿，企業授權人另行啟動電子簽核與發布。正式關卡和重審起點須由企業與顧問確認。</li><li>若是改版，企業在新版發布前繼續使用原正式版。歷史工單保留各自當時使用的版本。</li><li>請確認誰可以正式發布、修改後應回到哪一關，以及哪些文件需要顧問確認。</li></ul><small>依據　N-Ticket 產品規劃與開發優先順序　顧問會談紀錄</small></aside></section>
+</div><aside><h4>講者提示</h4><ul><li>點「啟動引導精靈」，沿用範例或修改專案資料。示範時可以先發問，請執行幹事確認，再以顧問身分退回補正。套用範例並重新送審，從「歷程」比較前後兩版。</li><li>確認完成後，文件仍是草稿，企業授權人另行啟動電子簽核與發布。正式關卡和重審起點須由企業與顧問確認。</li><li>若是改版，企業在新版發布前繼續使用原正式版。歷史工單保留各自當時使用的版本。</li><li>請確認誰可以正式發布、修改後應回到哪一關，以及哪些文件需要顧問確認。示範採重送後重新確認，實際關卡由企業決定。重設精靈不會清除會議筆記。</li></ul><small>依據　N-Ticket 產品規劃與開發優先順序　顧問會談紀錄</small></aside></section>
 <section id="consultant" class="slide night" data-title="導入進度與卡點" data-name="P1　顧問後台"><div class="sheet">
 <h2>哪份文件落後？下一步該找誰？</h2>
 <p class="lead">顧問從甘特圖點進落後的工作，就能看到待確認的版本、卡住的原因和負責人。</p>
@@ -453,6 +584,29 @@ body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   <p class="fine">內容僅留在本分頁。請在關閉或重新整理前下載，檔案包含各頁筆記與最後一頁的決議。</p>
   <div class="controls"><button class="link export"><svg aria-hidden="true" class="icon"><use href="#i-file"/></svg> 下載會議紀錄</button><button class="solid" id="backTalk">回到簡報</button></div>
 </dialog>
+<dialog id="wizard" aria-labelledby="wizTitle">
+<div class="wiz-shell">
+<div class="wiz-left">
+  <div class="wiz-brand">N-Ticket</div>
+  <div id="wizTitle">初次導入引導精靈</div>
+  <ol id="wizSteps" aria-label="導入步驟"></ol>
+  <div class="wiz-disclosure">互動原型<br>僅使用示範資料，不連線至正式系統。</div>
+</div>
+<div class="wiz-main">
+  <div class="wiz-tools">
+    <span id="wizStage"></span>
+    <button data-w="history" id="wizHistory"><svg aria-hidden="true" class="icon"><use href="#i-notes"/></svg> 歷程</button>
+    <button data-w="reset" id="wizReset"><svg aria-hidden="true" class="icon"><use href="#i-reset"/></svg> 重設</button>
+    <button data-w="close" aria-label="關閉引導精靈" title="關閉並回到簡報" class="wiz-close"><svg aria-hidden="true" class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="wizPage" tabindex="-1"></div>
+  <div class="wiz-bottom">
+    <div id="wizMsg" role="alert"></div>
+    <div id="wizNav"></div>
+  </div>
+</div>
+</div>
+</dialog>
 <div class="sr" role="status" id="live"></div>
 <script>'use strict'
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
@@ -460,7 +614,7 @@ const slides=all('.slide'),num=x=>String(x).padStart(2,'0'),last=slides.length-1
 const panel=$('#info'),zoom=$('#imageView'),contents=$('#contents'),title=$('#panelTitle')
 const memoDialog=$('#memoDialog')
 const icon=s=>'<svg class="icon" aria-hidden="true"><use href="#i-'+s+'"/></svg>'
-const fromHash=()=>Math.max(0,slides.findIndex(el=>el.id===location.hash.slice(1)))
+const fromHash=()=>Math.max(0,slides.findIndex(el=>el.id===(location.hash==='#wizard'?'draft':location.hash.slice(1))))
 let current=0
 slides.forEach((el,k)=>{
   el.setAttribute('aria-label',num(k+1)+' '+el.dataset.title)
@@ -546,7 +700,7 @@ for (const modal of [panel,zoom,memoDialog])modal.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
   const k=e.key.toLowerCase()
-  if(zoom.open||memoDialog.open||e.target.closest('input,textarea,select,[contenteditable]'))return
+  if($('#wizard').open||zoom.open||memoDialog.open||e.target.closest('input,textarea,select,[contenteditable]'))return
   if(panel.open){
     if((k==='m'&&panel.dataset.kind==='menu')||(k==='n'&&panel.dataset.kind==='notes'))panel.close()
     else if(panel.dataset.kind==='notes'&&['arrowright','arrowleft'].includes(k)){
@@ -564,16 +718,16 @@ document.addEventListener('keydown',e=>{
   if(k==='f'&&!full.hidden)fullscreen()
 })
 let start
-document.addEventListener('touchstart',e=>{start=e.touches.length===1&&!panel.open&&!zoom.open&&!memoDialog.open&&!e.target.closest('input,textarea,select,dialog')?e.touches[0]:null},{passive:true})
+document.addEventListener('touchstart',e=>{start=e.touches.length===1&&!$('#wizard').open&&!panel.open&&!zoom.open&&!memoDialog.open&&!e.target.closest('input,textarea,select,dialog')?e.touches[0]:null},{passive:true})
 document.addEventListener('touchend',e=>{
-  if(!start||e.touches.length||panel.open||zoom.open||memoDialog.open)return
+  if($('#wizard').open||!start||e.touches.length||panel.open||zoom.open||memoDialog.open)return
   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
   start=null
   if(Math.abs(dx)>58&&Math.abs(dx)>Math.abs(dy)*1.7)go(current+(dx<0?1:-1))
 },{passive:true})
 
 const phases=[
-['列出本階段應備文件','執行幹事選定 ISO 場景，指派巡檢表負責人、原定完成日與確認關卡。','尚未建立草稿','等待首次發布','承辦人起草'],
+['列出本階段應備文件','執行幹事選定 ISO 場景，指派巡檢表負責人、原定完成日與確認關卡。','尚未建立草稿','等待首次發布','試用引導精靈'],
 ['草稿 01 已送交確認','「溫度異常要附什麼紀錄？」承辦人向顧問發問，按「完成」後由執行幹事先確認。','草稿 01，保留問答與送件時間','等待首次發布','查看顧問回覆'],
 ['退回補正','顧問請承辦人加上處置結果與附件欄。承辦人另存草稿 02，回覆原問題後重新送審。','草稿 01 退回，草稿 02 重送','等待首次發布','模擬兩關確認'],
 ['已確認草稿','執行幹事與顧問依序確認。草稿 02 已定稿，接下來由企業授權人啟動正式文件的電子簽核。','保留各關人員、時間及意見','企業尚未發布，不能派單','模擬企業簽核與發布'],
@@ -583,9 +737,9 @@ function phase(i){
  const a=phases[i];all('[data-phase]').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
  ;['phaseName','phaseDesc','historyLine','dispatch'].forEach((id,j)=>$('#'+id).textContent=a[j])
  $('#advance').innerHTML=a[4]+icon(i===4?'reset':'next')
- $('#advance').onclick=()=>phase((i+1)%phases.length)
+ $('#advance').onclick=()=>i===0?$('#launchWizard').click():phase((i+1)%phases.length)
 }
-all('[data-phase]').forEach((b,i)=>b.onclick=()=>phase(i));phase(3)
+all('[data-phase]').forEach((b,i)=>b.onclick=()=>phase(i));phase(0)
 const gantt=[
  ['應備文件盤點',1,2,1,'超前 1 天','已完成盤點','執行幹事提前一天確認清單，並指定各份文件的負責人與期限。'],
  ['巡檢表起草',2,4,4,'如期完成','草稿 01 已送審','承辦人第 4 日送件。顧問能從這一版的提問看到承辦人對異常處置的疑問。'],
@@ -687,5 +841,287 @@ function exportMinutes(){
 all('.export').forEach(b=>b.onclick=exportMinutes)
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
 go(fromHash(),false)
+
+;(()=>{
+
+ const w=$('#wizard'),body=$('#wizPage'),launch=$('#launchWizard')
+ const steps=['建立專案','安排文件','編寫草稿','逐關確認','簽核與發布','首次派單']
+ const cases={
+ '27001':{name:'資訊安全管理',docs:['資訊資產清冊','機房管理程序書','機房日常巡檢表','每週備份核對表'],job:'機房巡檢',base:'檢查機房溫溼度與設備狀態，填寫巡檢時間及量測結果。',q:'溫度異常時，還需要附什麼紀錄？',answer:'建議加上異常處置欄，並附上處理後的量測紀錄。',revise:'請補上異常處置與複測紀錄。',extra:'如有異常，請記下處置方式，並附上複測結果。',frequency:'工作日'},
+ '27017':{name:'雲端服務安全',docs:['雲端服務清冊','備份責任分工表','雲端備份核對單','供應商異常追蹤表'],job:'雲端備份核對',base:'企業窗口每週附上供應商備份報告及執行結果。',q:'供應商提供報告後，企業還要確認什麼？',answer:'企業管理者要對照清冊，確認備份範圍並留下核對結果。',revise:'請補上企業核對結果與缺件窗口。',extra:'企業管理者核對本週備份範圍。缺件時填寫追件窗口及補交期限。',frequency:'每週'},
+ '27701':{name:'隱私資訊管理',docs:['個資處理活動清冊','資料保存管理程序','客服資料用途複查表','受託方檢視紀錄'],job:'客服資料用途複查',base:'核對客服聯絡欄位的使用目的與組織角色，僅記錄欄位類別。',q:'新增聯絡電話欄位，要補充哪些資料？',answer:'請確認電話使用目的、可存取人員與保存安排，不填寫真實電話。',revise:'請列出回電條件、存取角色與複查項目。',extra:'限客服專員於緊急案件回電。複查時確認結案後已依規定處理電話資料。',frequency:'每月'}
+ }
+ const team=['王小安','李佳蓉','周明哲','陳怡君'],advisors=['林顧問','高顧問'],staff='楊幹事',boss='黃主管'
+ const stageNames=['範圍盤點','制度建立','執行紀錄','延伸作業']
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ const iso=d=>[d.getFullYear(),num(d.getMonth()+1),num(d.getDate())].join('-')
+ const pretty=day=>day.replaceAll('-','/')
+ function plus(day,n){const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)}
+ function nextRun(date,rule){
+   if(rule!=='工作日'||!date)return date
+   const d=new Date(date+'T12:00:00').getDay();return plus(date,d===0?1:d===6?2:0)
+ }
+ const opt=(k,v,t=k)=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`
+ const options=(arr,v)=>arr.map(a=>opt(a,v)).join('')
+ const btn=(id,title,cls='')=>`<button type="button" class="wa ${cls}" data-w="${id}">${title}</button>`
+ const primary=(id,title)=>btn(id,title,'mainact')
+ const tag=t=>`<span class="wiz-tag">${esc(t)}</span>`
+ const head=(h,lead)=>`<h3 id="wHeading" tabindex="-1">${h}</h3><p class="wlead">${lead}</p>`
+ const flat=(a,b)=>`<div class="wpair"><span>${a}</span><b>${esc(b)}</b></div>`
+ const field=(k,title,ctrl)=>`<label class="wf" for="${k}"><span>${title}</span>${ctrl}</label>`
+ const hint=txt=>`<div class="whint">${txt}</div>`
+ const rev=()=>`草稿 ${num(s.ver)}`
+ const mainDoc=()=>s.docs[2]
+ const activeCase=()=>cases[s.code]
+ const who=()=>mainDoc().owner
+ const chain=()=>s.two?[staff,s.advisor]:[s.advisor]
+ const checkedNum=()=>s.docs.filter(d=>d.on).length
+ const clock=()=>new Date().toLocaleTimeString('zh-TW',{hour12:false})
+ const log=(role,action,description='')=>s.log.push({time:clock(),role,action,description})
+ let s,overlay='',begun=false
+ function init(){
+   s={step:0,code:'27001',project:'甲公司 ISO 初次導入',day:iso(new Date()),advisor:advisors[0],two:true,docs:[],ver:1,log:[],submitted:[],gate:0,issue:null,comment:'',reject:null,signed:false,published:false,ticket:null}
+   setupCase();overlay='';begun=false
+ }
+ function setupCase(){
+   const spec=activeCase()
+   s.docs=spec.docs.map((name,i)=>({name,on:i!==3,owner:team[[1,2,0,3][i]],due:plus(s.day,[3,7,10,14][i])}))
+   s.question=spec.q;s.text=spec.base;s.rule=spec.frequency;s.first=mainDoc().due;s.comment=spec.revise
+ }
+ function fail(msg,el){
+   $('#wizMsg').textContent=msg
+   if(el){el.setAttribute('aria-invalid','true');el.focus();el.scrollIntoView({block:'nearest'})}
+ }
+ function show(content,nav){
+   $('#wizMsg').textContent=''
+   body.innerHTML=content;$('#wizNav').innerHTML=nav
+   body.scrollTop=0
+   $('#wHeading')?.focus({preventScroll:true})
+ }
+ function docsSummary(){
+   return `<div class="wsummary">${s.docs.filter(d=>d.on).map(d=>`<div><b>${esc(d.name)}</b><span>${esc(d.owner)}　${pretty(d.due)}</span><span>${d===mainDoc()?(s.published?'已發布':s.step>1?'處理中':'待準備'):'待準備'}</span></div>`).join('')}</div>`
+ }
+ function display(){
+   const n=s.step
+   $('#wizStage').textContent=overlay?'導入示範':`步驟 ${n+1} / 6　${steps[n]}`
+   $('#wizSteps').innerHTML=steps.map((st,i)=>`<li ${i===n?'aria-current="step"':''} class="${i<n||s.ticket?'wpast':''}"><span>${i<n||s.ticket?icon("check"):num(i+1)}</span>${st}</li>`).join('')
+   $('#wizHistory').hidden=!!overlay;$('#wizReset').hidden=!!overlay
+   if(overlay==='reset'){
+     show(head('要重新開始這次示範嗎？','這會清除精靈內的範例與歷程。簡報筆記和第 12 頁的會議決議都會保留。')+hint('重設後會回到預填的 ISO 27001 範例，你可以再選擇其他場景。'),btn('resume','保留進度')+primary('restart','重設示範'))
+   }else if(overlay==='history'){
+     show(head('專案與操作歷程',`${esc(s.project)}　ISO ${s.code}　${pretty(s.day)} 啟動`)+docsSummary()+
+       `<h4>歷程紀錄</h4>`+(s.log.length?`<ol class="wlog">${s.log.map(e=>`<li><time>${e.time}</time><div><b>${esc(e.role)}　${esc(e.action)}</b><p>${esc(e.description)}</p></div></li>`).join('')}</ol>`:hint('確認文件清單後，這裡會依序顯示草稿、問答、確認與發布紀錄。')),
+        (s.log.length?btn('export','下載示範歷程'):'')+primary('resume','回到操作'))
+   }else [projectPage,planPage,writePage,reviewPage,releasePage,ticketPage][n]()
+ }
+
+
+ function projectPage(){
+   const codes=Object.entries(cases).map(([k,x])=>opt(k,s.code,'ISO '+k+'　'+x.name)).join('')
+   show(head('建立第一個 ISO 專案','已填入示範資料，可直接繼續。選擇場景後，精靈會依階段列出建議文件。')+
+    `<div class="wgrid">
+    ${field('wProject','專案名稱',`<input id="wProject" maxlength="46" autocomplete="off" value="${esc(s.project)}">`)}
+    ${field('wCode','導入場景',`<select id="wCode">${codes}</select>`)}
+    ${field('wStart','專案啟動日',`<input type="date" id="wStart" min="2000-01-01" max="2099-12-01" value="${s.day}">`)}
+    ${field('wAdvisor','協作顧問',`<select id="wAdvisor">${options(advisors,s.advisor)}</select>`)}
+    </div>
+    <div class="wroute"><label><input id="wTwo" type="checkbox" ${s.two?'checked':''}>送顧問前，先由執行幹事確認</label><p id="wPath"></p></div>
+    <p class="wsmall">請使用虛構資料。精靈只在本分頁運作，不會傳送通知。</p>`,
+    btn('close','回到簡報')+primary('plan','下一步，安排文件 '+icon('next')))
+   refreshPath()
+ }
+ function refreshPath(){
+   $('#wPath').textContent=activeCase().docs[2]+'　'+(s.two?'楊幹事初審，':'')+s.advisor+'確認，最後由企業簽核發布。'
+ }
+ function planPage(){
+   show(head('每個階段要準備哪些文件？',`ISO ${s.code} 示範清單。勾選本案需要的文件，指定承辦人和原定期限。`)+
+     `<div class="wdocs"><div class="wrow wh"><span>階段與文件</span><span>負責人</span><span>原定完成日</span></div>`+
+      s.docs.map((d,i)=>`<div class="wrow ${i===2?'wfeatured':''}" data-row="${i}">
+        <label><input type="checkbox" data-plan="on" ${d.on?'checked':''} ${i===2?'disabled':''}><span><small>${stageNames[i]}${i===2?'　示範主文件':''}</small><strong>${esc(d.name)}</strong></span></label>
+        <select aria-label="${esc(d.name)}負責人" data-plan="owner" ${d.on?'':'disabled'}>${options(team,d.owner)}</select>
+        <input type="date" aria-label="${esc(d.name)}原定完成日" data-plan="due" value="${d.due}" min="${s.day}" max="2099-12-31" ${d.on?'':'disabled'}>
+      </div>`).join('')+`</div><p id="wPending" class="wsmall"></p>`,
+      btn('back','上一步')+primary('write','建立清單並起草 '+icon('next')))
+   pending()
+ }
+ function pending(){
+   $('#wPending').textContent=`已選 ${checkedNum()} 份文件。本次由${who()}示範「${mainDoc().name}」，其他文件保留為待準備。`
+ }
+ function writePage(){
+   const back=s.ver>1,issue=s.issue
+   show(head(`${esc(mainDoc().name)}　${rev()}`,`${who()} 負責，原定 ${pretty(mainDoc().due)} 完成。${back?'原版已保留，修訂後請重新送審。':'可以先向顧問發問，也可以直接完成送審。'}`)+
+    (back?`<div class="wreturn"><div><b>${esc(s.reject.by)} 退回${' '+s.reject.version}</b><p>${esc(s.reject.reason)}</p></div>${btn('fix','套用補正範例')}</div>`:'')+
+    field('wDraft','草稿內容',`<textarea id="wDraft" rows="3" maxlength="900" spellcheck="false">${esc(s.text)}</textarea>`)+
+    (issue?`<div class="wanswer"><div class="wbetween"><b>${s.advisor} 的模擬回覆</b>${issue.solved?tag('已解決'):btn('solved','標記已解決')}</div><p>${activeCase().answer}</p></div>`:
+     `<div class="wask">${field('wQuestion','向'+s.advisor+'發問（選填）',`<input id="wQuestion" maxlength="135" value="${esc(s.question)}" autocomplete="off">`)}${btn('ask','送出問題')}</div>`) +
+    (back?'':'<p class="wsmall">每次送審都會保留這一版的內容、承辦人和送件時間。</p>'),
+    (s.ver===1&&!s.issue?btn('back','上一步'):'')+primary('submitDraft',back?'完成補正並重送':'完成並送審'))
+ }
+ function reviewPage(){
+   const role=chain()[s.gate]
+   const path=chain().map((v,k)=>`<span class="${k===s.gate?'wcurrent':''}">${v}　${k<s.gate?'已確認':k===s.gate?'待確認':'待前關'}</span>`).join('')
+   show(head(`${role}確認${rev()}`,`${mainDoc().name}　${who()}送審。切換為${role}的角色，確認內容或退回修改。`)+
+     `<div class="wtrack">${path}</div><div class="wreview">${esc(s.text)}</div>`+
+     field('wReason','退回原因（退回時必填）',`<input id="wReason" value="${esc(s.comment)}" maxlength="100">`)+
+     `<p class="wsmall">退回時保留原版與意見。補正重送後，從${chain()[0]}這一關重新確認。</p>`,
+     btn('reject','退回補正','reject')+primary('pass',role+'確認 '+icon('check')))
+ }
+ function releasePage(){
+   show(head(s.signed?'企業已簽核，等待正式發布':'草稿已確認，尚未正式發布',s.signed?'企業授權人發布後，管理者才能設定第一張工單。':'顧問已完成確認。現在請企業授權人覆核文件，模擬電子簽核。')+
+     `<div class="wrecord">${flat('文件',mainDoc().name+'　'+rev())}${flat('草稿確認',chain().join('、')+' 已確認')}${flat('企業電子簽核',s.signed?boss+' 已簽核　'+s.signed:boss+' 待簽核')}${flat('派單狀態','尚未發布，不能派單')}</div>`+
+     hint(s.signed?'正式版將保留草稿及簽核歷程，發布後版號為 1.0。':'此步只模擬企業簽核，不需要輸入真實簽名。'),
+     btn('history','查看歷程')+(s.signed?primary('publish','發布正式版 1.0'):primary('sign',icon('pen')+' 模擬電子簽核')))
+ }
+ function ticketPage(){
+   if(s.ticket){
+     show(head('首張示範工單已建立',`${esc(s.project)}　ISO ${s.code}　已發布 1 / ${checkedNum()} 份文件`)+
+      `<div class="wrecord">${flat('示範工單','DEMO-001　'+activeCase().job)}${flat('派單時間',pretty(s.ticket)+'　09:00　'+s.rule)}${flat('承辦人',who()+'　待處理')}${flat('文件版本',mainDoc().name+'　正式版 1.0')}</div>`+
+      hint('這張工單已連到正式版 1.0。可查看送審、退回與簽核歷程，或重設後示範其他場景。'),
+      btn('history','查看歷程')+btn('reset','重新示範')+primary('close','回到簡報'))
+     return
+   }
+   show(head('預覽首張工單',`${mainDoc().name} 已發布為正式版 1.0。請確認派單規則與第一次執行時間。`)+
+     `<div class="wgrid">${field('wRule','派單頻率',`<select id="wRule">${options(['工作日','每週','每月'],s.rule)}</select>`)}${field('wFirst','排程起日',`<input type="date" id="wFirst" value="${s.first}" min="${s.day}" max="2099-12-31">`)}</div>
+      <div class="wrecord">${flat('工單',activeCase().job+'　正式版 1.0')}${flat('承辦人',who())}<div class="wpair"><span>首次派單</span><b id="wPreview"></b></div></div>
+      <p class="wsmall" id="wRuleNote"></p>`,btn('history','查看歷程')+primary('dispatch','模擬啟用並派單 '+icon('next')))
+   preview()
+ }
+ function preview(){
+   const valid=s.first&&$('#wFirst').checkValidity()
+   $('#wPreview').textContent=valid?pretty(nextRun(s.first,s.rule))+'　09:00':'請選擇有效日期'
+   $('#wRuleNote').textContent=s.rule==='工作日'?'工作日示例以週一至週五計算，遇週末順延到週一。':'首次按排程起日派單，本次示範只產生第一張。'
+ }
+
+
+ function exportTrail(){
+   const lines=['N-Ticket 初次導入示範紀錄','本檔僅供內部示範，未建立正式資料。','',s.project,'ISO '+s.code+'　'+activeCase().name,'專案啟動日　'+s.day,'','應備文件']
+   s.docs.forEach((d,i)=>{if(d.on)lines.push([stageNames[i],d.name,d.owner,d.due,d===mainDoc()?(s.published?'已發布':'處理中'):'待準備'].join('　'))})
+   lines.push('','操作歷程')
+   s.log.forEach(e=>lines.push([e.time,e.role,e.action,e.description].filter(Boolean).join('　')))
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob(['\ufeff',lines.join('\r\n')],{type:'text/plain;charset=utf-8'}))
+   a.download='N-Ticket-ISO'+s.code+'-導入示範歷程.txt';w.append(a);a.click();a.remove()
+   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ function sync(e){
+   const el=e.target,k=el.id,v=el.value
+   if(!el.matches('input,select,textarea'))return
+   $('#wizMsg').textContent='';el.removeAttribute('aria-invalid');begun=true
+   if(k==='wProject')s.project=v
+   if(k==='wAdvisor'){s.advisor=v;refreshPath()}
+   if(k==='wTwo'){s.two=el.checked;refreshPath()}
+   if(k==='wCode'&&s.code!==v){
+      const dates=s.docs.map(d=>d.due)
+      s.code=v;setupCase();s.docs.forEach((d,i)=>{d.due=dates[i]})
+      refreshPath()
+   }
+   if(k==='wStart'){
+     s.day=v
+     if(v&&el.validity.valid)s.docs.forEach((d,i)=>{d.due=plus(v,[3,7,10,14][i])})
+   }
+   if(el.dataset.plan){
+     const row=el.closest('[data-row]'),d=s.docs[Number(row.dataset.row)]
+     d[el.dataset.plan]=el.type==='checkbox'?el.checked:v
+     if(el.type==='checkbox')row.querySelectorAll('select,input[type="date"]').forEach(x=>x.disabled=!d.on)
+     pending()
+   }
+   if(k==='wDraft')s.text=v
+   if(k==='wQuestion')s.question=v
+   if(k==='wReason')s.comment=v
+   if(k==='wRule'){s.rule=v;preview()}
+   if(k==='wFirst'){s.first=v;preview()}
+ }
+ w.addEventListener('input',sync)
+ w.addEventListener('change',sync)
+ const actions={
+  close:()=>w.close(),
+  reset:()=>{overlay='reset';display()},
+  restart:()=>{init();display()},
+  history:()=>{overlay='history';display()},
+  resume:()=>{overlay='';display()},
+  export:exportTrail,
+  back:()=>{if(s.step===2)s.log=[];s.step--;display()},
+  plan(){
+    if(!s.project.trim())return fail('請填寫示範專案名稱。',$('#wProject'))
+    if(!s.day||!$('#wStart').checkValidity())return fail('請選擇有效的專案啟動日。',$('#wStart'))
+    s.project=s.project.trim();s.step=1;begun=true;display()
+  },
+  write(){
+    for(const el of body.querySelectorAll('input[type=date]:enabled')){
+      if(!el.value||!el.checkValidity())return fail('請確認期限，不能早於專案啟動日。',el)
+    }
+    s.first=mainDoc().due
+    log(staff,'建立專案與文件清單',`ISO ${s.code}，已選 ${checkedNum()} 份文件。${mainDoc().name} 由${who()}起草，原定 ${s.first} 完成。`)
+    s.step=2;display()
+  },
+  ask(){
+    if(!s.question.trim())return fail('請先填寫問題。',$('#wQuestion'))
+    s.issue={solved:false}
+    log(who(),rev()+' 發問',s.question)
+    log(s.advisor,rev()+' 模擬回覆',activeCase().answer)
+    display()
+  },
+  solved(){s.issue.solved=true;log(who(),rev()+' 問題已解決');display()},
+  submitDraft(){
+    const t=s.text.trim(),el=$('#wDraft')
+    if(!t)return fail('請先填寫草稿。',el)
+    if(s.ver>1&&t===s.submitted.at(-1))return fail('請先修訂，或按「套用補正範例」。',el)
+    s.text=t;s.submitted.push(t)
+    log(who(),rev()+(s.ver===1?' 完成送審':' 補正重送'),t)
+    s.gate=0;s.step=3;display()
+  },
+  reject(){
+    if(!s.comment.trim())return fail('請填入退回原因。',$('#wReason'))
+    s.reject={by:chain()[s.gate],version:rev(),reason:s.comment.trim()}
+    log(s.reject.by,'退回'+rev(),s.reject.reason)
+    s.ver++;s.issue=null;s.step=2;display()
+  },
+  fix(){
+    const last=s.submitted.at(-1),add=activeCase().extra
+    s.text=last.includes(add)?last+'\n補正說明　'+s.reject.reason:last+'\n'+add
+    $('#wDraft').value=s.text;$('#wDraft').removeAttribute('aria-invalid')
+    $('#wizMsg').textContent=''
+    $('#wDraft').scrollTop=$('#wDraft').scrollHeight
+  },
+  pass(){
+    log(chain()[s.gate],rev()+' 確認通過')
+    if(++s.gate===chain().length){
+       log(staff,'已確認草稿',rev()+' 尚未發布');s.step=4
+    }
+    display()
+  },
+  sign(){if(s.step!==4||s.signed)return;s.signed=clock();log(boss,'模擬電子簽核',rev());display()},
+  publish(){
+    if(!s.signed||s.published)return
+    s.published=true;log(boss,'正式發布 1.0',mainDoc().name+'，來自'+rev());s.step=5;display()
+  },
+  dispatch(){
+    if(!s.published||s.ticket)return
+    if(!s.first||!$('#wFirst').checkValidity())return fail('請選擇不早於啟動日的日期。',$('#wFirst'))
+    s.ticket=nextRun(s.first,s.rule)
+    log(staff,'啟用示範排程',s.rule+'，起日 '+s.first)
+    log(staff,'派出 DEMO-001',`${s.ticket} 09:00　${activeCase().job}　${who()}　正式版 1.0`);display()
+  }
+ }
+ w.addEventListener('click',e=>{const t=e.target.closest('button[data-w]');if(t&&w.contains(t))actions[t.dataset.w]()})
+ w.addEventListener('cancel',e=>{if(overlay){e.preventDefault();actions.resume()}})
+ function anchor(hash){try{history.replaceState(null,'',hash)}catch{}}
+ function openWizard(){
+    if(w.open)return
+    overlay='';w.showModal();display();anchor('#wizard')
+ }
+ launch.onclick=openWizard
+ w.addEventListener('close',()=>{
+   if(location.hash==='#wizard')anchor('#draft')
+   launch.innerHTML=(s.ticket?'查看示範結果':begun?'繼續引導精靈':'啟動引導精靈')+' '+icon('next')
+ })
+ window.addEventListener('hashchange',()=>{
+   if(location.hash==='#wizard')openWizard()
+   else if(w.open)w.close()
+ })
+ init()
+ if(location.hash==='#wizard')openWizard()
+
+})()
 </script>
 </body></html>
